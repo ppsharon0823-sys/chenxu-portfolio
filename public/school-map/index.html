@@ -1145,7 +1145,7 @@ button{font-family:inherit;cursor:pointer}
     <div class="school-list" id="schoolList"></div>
     <details class="disclaimer">
       <summary>口径与免责说明（点击展开）</summary>
-      排名口径：文理学院用 U.S. News 2027 National Liberal Arts Colleges，综合大学用 2027 National Universities（均 2026-09 发布），“并列”为名次并列；规模与排名属两类榜单，不可横向比较。★ = 对国际生 Need-blind 且全额；「按需全奖」= Need-aware 但满足 100% 需求；「无按需资助」= 官方不向国际生提供按需资助；「国际生零资助」= 官方明确国际生无资格获得任何大学资助（含 merit），按全自费预算。未标注≠无资助，以官网为准。<br>资助两维度：①录取看不看钱——Need-blind（盲审，申资助不影响录取）vs Need-aware（需求敏感，申资助会降低录取率）；②录取后给不给够——Full-need met（100% 满足需求）vs 部分/不承诺。<b>申请时点：need-based 资助（★及按需全奖类）一律须与入学申请同步提交（CSS Profile 等，截止≈申请截止），录取后再申基本不受理；Merit 奖学金多数随申请自动考虑，少数大额项目（范德堡/华大圣路易斯/杜克/埃默里/UVA/UNC/俄亥俄州立等）需单独申请或高中校方提名。</b><br>生物强项分三档（研究型 / 临床·医工 / 生态·海洋）为编辑判断，依据专业布局、科研平台与升学走向，非官方排名；一校可占多档。<br>夏校口径（2026-11 核实官网）：<b>零费用</b>＝所有录取者免学费食宿；<b>按需全奖</b>＝按需资助最高覆盖 100%，国际生同等可申。仅限美国公民/绿卡、故未收录：MITES、Anson L. Clark Scholars（德州理工）、NIH 暑期项目。PROMYS 国际生资助为个案审核、不保证全额，已单独标注。营地/站点每年可能变动，报名前请核对官网当年信息。
+      排名口径：文理学院用 U.S. News 2027 National Liberal Arts Colleges，综合大学用 2027 National Universities（均 2026-09 发布），“并列”为名次并列；规模与排名属两类榜单，不可横向比较。★ = 对国际生 Need-blind 且全额；「按需全奖」= Need-aware 但满足 100% 需求；「无按需资助」= 官方不向国际生提供按需资助；「国际生零资助」= 官方明确国际生无资格获得任何大学资助（含 merit），按全自费预算。未标注≠无资助，以官网为准。📊 获奖统计（比例/均奖/人数）仅收录学校官网或 US News 2024-25 有披露的学校，口径为获奖国际生，非全体国际生。<br>资助两维度：①录取看不看钱——Need-blind（盲审，申资助不影响录取）vs Need-aware（需求敏感，申资助会降低录取率）；②录取后给不给够——Full-need met（100% 满足需求）vs 部分/不承诺。<b>申请时点：need-based 资助（★及按需全奖类）一律须与入学申请同步提交（CSS Profile 等，截止≈申请截止），录取后再申基本不受理；Merit 奖学金多数随申请自动考虑，少数大额项目（范德堡/华大圣路易斯/杜克/埃默里/UVA/UNC/俄亥俄州立等）需单独申请或高中校方提名。</b><br>生物强项分三档（研究型 / 临床·医工 / 生态·海洋）为编辑判断，依据专业布局、科研平台与升学走向，非官方排名；一校可占多档。<br>夏校口径（2026-11 核实官网）：<b>零费用</b>＝所有录取者免学费食宿；<b>按需全奖</b>＝按需资助最高覆盖 100%，国际生同等可申。仅限美国公民/绿卡、故未收录：MITES、Anson L. Clark Scholars（德州理工）、NIH 暑期项目。PROMYS 国际生资助为个案审核、不保证全额，已单独标注。营地/站点每年可能变动，报名前请核对官网当年信息。
     </details>
   </aside>
 
@@ -2190,11 +2190,39 @@ const AID_W_LABEL = {
   sep:"⏱ 申请时点：Need-based 随申请同步提交；大额 Merit 需单独申请或高中校方提名",
   na:"⏱ 申请时点：无面向国际生的资助可申"
 };
+/* 国际生获奖统计（pct=获奖比例% · avg=获奖国际生均奖$/年 · n=获奖人数 · src=来源年度）
+   数据来源：学校官网明示 / US News 2024-25 均奖榜；仅收录有可靠披露的学校，未披露不显示 */
+const AID_STATS = {
+  williams:{pct:70,avg:88400,n:123,src:"官网/US News 2024-25"},
+  brown:{pct:40,avg:82300,n:310,src:"US News 2024-25"},
+  wesleyan:{avg:90100,n:108,src:"US News 2024-25"},
+  duke:{avg:88300,n:190,src:"US News 2024-25"},
+  wellesley:{avg:88100,n:80,src:"US News 2024-25"},
+  haverford:{avg:87500,n:56,src:"US News 2024-25"},
+  pomona:{avg:86900,n:98,src:"US News 2024-25"},
+  vassar:{avg:86300,n:54,src:"US News 2024-25"},
+  stanford:{avg:84900,n:260,src:"US News 2024-25"},
+  cornell:{avg:84400,n:349,src:"US News 2024-25"},
+  dartmouth:{avg:84200,n:501,src:"US News 2024-25"},
+  yale:{avg:83900,n:489,src:"US News 2024-25"},
+  smith:{avg:83300,n:164,src:"US News 2024-25"},
+  caltech:{avg:82700,n:63,src:"US News 2024-25"},
+  amherst:{avg:82600,n:212,src:"US News 2024-25"}
+};
+function aidStatsLine(s){
+  var st = s.aid && s.aid.stats;
+  if(!st) return "";
+  var parts = [];
+  if(st.pct) parts.push("约"+st.pct+"% 国际生获奖");
+  if(st.avg) parts.push("均奖 $"+st.avg.toLocaleString()+"/年");
+  if(st.n) parts.push(st.n+"人");
+  return '📊 国际生获奖：'+parts.join(" · ")+'（'+st.src+'）';
+}
 SCHOOLS.forEach(s=>{ s.type = s.type || "lac"; });
 UNIS.forEach(s=>{ s.type = "u"; });
 UNIS.forEach(s=>SCHOOLS.push(s));
 SCHOOLS.forEach(s=>{ var a=(s.type==="u" ? AID_U[s.id] : AID[s.id]) || {t:"",n:""};
-  s.aid = {t:a.t, n:a.n, w: AID_W[s.id] || (a.t==="blind"||a.t==="need" ? "sync" : a.t==="none"||a.t==="zero"||a.t==="" ? "na" : "auto")}; });
+  s.aid = {t:a.t, n:a.n, w: AID_W[s.id] || (a.t==="blind"||a.t==="need" ? "sync" : a.t==="none"||a.t==="zero"||a.t==="" ? "na" : "auto"), stats: AID_STATS[s.id] || null}; });
 
 /* 生物强项三档（编辑判断，非官方排名）
    research = 研究型生物学（冲 PhD）
@@ -2657,7 +2685,7 @@ function selectSchool(id, fly){
          s.aid.t==="merit" ? "Merit 优秀奖学金为主 · 凭成绩/才能竞争，不看家境" :
          s.aid.t==="zero" ? "国际生零资助 · 官方明确不提供任何大学资助（含 merit），按全自费预算" :
          s.aid.t==="none" ? "无按需资助 · 需自筹全额（个别学校有极窄 merit 通道，以官网为准）" : "部分资助 · 无法承诺满足 100% 需求")+
-        '</span><span class="aid-w">'+AID_W_LABEL[s.aid.w]+'</span></div>' : '')+
+        '</span><span class="aid-w">'+AID_W_LABEL[s.aid.w]+'</span>'+(aidStatsLine(s) ? '<span class="aid-w">'+aidStatsLine(s)+'</span>' : '')+'</div>' : '')+
    '</div>'+
    '<div class="d-body">'+
      '<div class="sec"><h3><b>01</b>学校特色</h3>'+
@@ -2818,7 +2846,8 @@ function openModal(){
            s.aid.t==="need"?"Need-aware，申资助影响录取；100% 满足需求<br>资助须随申请同步提交":
            s.aid.t==="merit"?"Merit 奖学金为主，随申请自动考虑":
            s.aid.t==="zero"?"国际生零资助：官方明确不提供任何资助，按全自费预算":
-           s.aid.t==="none"?"无按需资助，需自筹全额（极窄 merit 例外通道）":"仅部分资助，需自筹大头")+'</span>'
+           s.aid.t==="none"?"无按需资助，需自筹全额（极窄 merit 例外通道）":"仅部分资助，需自筹大头")
+        + (aidStatsLine(s) ? '<br>'+aidStatsLine(s) : '')+'</span>'
         : '未标注')],
     ["特色标签", list.map(s=>s.tags.join(" / "))],
     ["核心专业", list.map(s=>s.majors.join("、"))],
