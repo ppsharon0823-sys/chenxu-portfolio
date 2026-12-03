@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中国博物馆旅游地图 · 镇馆之宝导览</title>
+<link rel="stylesheet" href="https://fastly.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+  :root{
+    --ink:#1c2430; --paper:#f6f2e9; --card:#fffdf8; --line:#e3dac6;
+    --s:#9b2d20; --s2:#c8553d; --a:#2b5a8f; --b:#3f8a72;
+    --gold:#b8860b; --muted:#6b7280;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:"Noto Sans SC",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    color:var(--ink); background:var(--paper); display:flex; flex-direction:column;
+  }
+  /* ===== 顶部 ===== */
+  header{
+    padding:16px 22px 12px; border-bottom:1px solid var(--line); background:var(--card);
+  }
+  header h1{
+    font-family:"Noto Serif SC",serif; font-weight:900; font-size:22px; letter-spacing:1px;
+    display:flex; align-items:center; gap:10px;
+  }
+  header h1 .seal{
+    display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px;
+    background:var(--s); color:#fff; border-radius:6px; font-size:16px;
+  }
+  header p{margin-top:6px; font-size:13px; color:var(--muted); line-height:1.7; max-width:880px}
+  header .meta{margin-top:4px; font-size:12px; color:#9a8f76}
+  /* ===== 主体 ===== */
+  .layout{flex:1; display:flex; min-height:0}
+  /* 侧栏 */
+  aside{
+    width:340px; min-width:300px; display:flex; flex-direction:column;
+    border-right:1px solid var(--line); background:var(--paper);
+  }
+  .toolbar{padding:12px 14px; border-bottom:1px solid var(--line); background:var(--card)}
+  .search{
+    width:100%; padding:9px 12px; border:1px solid var(--line); border-radius:8px; font-size:14px;
+    background:#fff; outline:none;
+  }
+  .search:focus{border-color:var(--a)}
+  .filters{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px}
+  .chip{
+    border:1px solid var(--line); background:#fff; border-radius:999px; padding:6px 11px; font-size:12.5px;
+    cursor:pointer; color:var(--ink); transition:.15s;
+  }
+  .chip.active{color:#fff; border-color:transparent}
+  .chip[data-t="all"].active{background:var(--ink)}
+  .chip[data-t="S"].active{background:var(--s)}
+  .chip[data-t="A"].active{background:var(--a)}
+  .chip[data-t="B"].active{background:var(--b)}
+  .count{font-size:12px; color:var(--muted); margin-top:9px}
+  .list{flex:1; overflow-y:auto; padding:10px 12px; display:flex; flex-direction:column; gap:10px}
+  .m-card{
+    background:var(--card); border:1px solid var(--line); border-left:4px solid #ccc; border-radius:10px;
+    padding:12px 13px; cursor:pointer; transition:.15s;
+  }
+  .m-card:hover{box-shadow:0 4px 14px rgba(28,36,48,.10); transform:translateY(-1px)}
+  .m-card.tier-S{border-left-color:var(--s)}
+  .m-card.tier-A{border-left-color:var(--a)}
+  .m-card.tier-B{border-left-color:var(--b)}
+  .m-card .top{display:flex; justify-content:space-between; align-items:baseline; gap:8px}
+  .m-card .name{font-weight:700; font-size:14.5px}
+  .m-card .city{font-size:12px; color:var(--muted)}
+  .tag{font-size:11px; padding:2px 8px; border-radius:6px; color:#fff; white-space:nowrap}
+  .tag.S{background:var(--s)} .tag.A{background:var(--a)} .tag.B{background:var(--b)}
+  .m-card .treasures{margin-top:7px; font-size:12.5px; color:#3d4756; line-height:1.6}
+  .m-card .treasures b{color:var(--gold)}
+  .m-card .level{margin-top:6px; font-size:11px; color:#9a8f76}
+  .m-card .visit{margin-top:6px; display:flex; flex-wrap:wrap; gap:3px 10px; font-size:11px; color:#4b5563}
+  .m-card .visit .v{display:inline-flex; align-items:center; gap:3px}
+  .m-card .visit .v b{color:var(--ink); font-weight:600}
+  .kind{display:inline-block; font-size:11px; color:#5b6b7d; background:#eef2f6; border-radius:6px; padding:1px 7px}
+  /* 地图 */
+  .map-wrap{flex:1; position:relative; min-width:0}
+  #map{position:absolute; inset:0}
+  .legend{
+    position:absolute; bottom:22px; left:18px; z-index:1000; background:rgba(255,253,248,.96);
+    border:1px solid var(--line); border-radius:10px; padding:12px 14px; box-shadow:0 4px 14px rgba(0,0,0,.12);
+  }
+  .legend h3{font-size:13px; margin-bottom:8px; font-family:"Noto Serif SC",serif}
+  .legend .row{display:flex; align-items:center; gap:8px; font-size:12.5px; margin:5px 0}
+  .dot{width:13px; height:13px; border-radius:50%; display:inline-block; border:2px solid #fff; box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+  .dot.S{background:var(--s)} .dot.A{background:var(--a)} .dot.B{background:var(--b)}
+  /* 弹窗 */
+  .leaflet-popup-content{margin:14px 16px; font-family:"Noto Sans SC",sans-serif}
+  .popup h2{font-family:"Noto Serif SC",serif; font-size:16px; margin-bottom:3px}
+  .popup .p-city{font-size:12px; color:var(--muted); margin-bottom:8px}
+  .popup .p-level{display:inline-block; font-size:11px; background:#f0ead9; color:#6b5b2e; border-radius:6px; padding:2px 8px; margin-bottom:8px}
+  .popup .p-img{
+    width:100%; max-height:210px; object-fit:contain; background:#f3ecdc;
+    border-radius:8px; margin:8px 0 2px; display:block;
+  }
+  .popup .p-img-cap{font-size:11px; color:var(--muted); margin-top:4px}
+  .popup .p-treasure{font-size:13px; line-height:1.7; margin-top:4px}
+  .popup .p-treasure b{color:var(--gold)}
+  .popup .p-desc{font-size:12px; color:#4b5563; line-height:1.7; margin-top:8px; border-top:1px dashed var(--line); padding-top:8px}
+  .popup .p-visit{margin-top:10px; border-top:1px dashed var(--line); padding-top:8px; display:flex; flex-direction:column; gap:5px; font-size:12.5px}
+  .popup .p-visit .v{display:flex; gap:6px; align-items:baseline}
+  .popup .p-visit .v .k{color:var(--muted); min-width:62px}
+  .popup .p-visit .v b{color:var(--ink); font-weight:600}
+  /* 响应式 */
+  @media (max-width:820px){
+    .layout{flex-direction:column}
+    aside{width:100%; min-width:0; height:46%; border-right:none; border-bottom:1px solid var(--line)}
+    .map-wrap{height:54%}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="seal">博</span>中国博物馆旅游地图 · 镇馆之宝导览</h1>
+  <p>收录全国代表性博物馆与纪念馆，按官方定级与馆藏影响力分级标注；涵盖综合历史馆、考古遗址馆及红色 / 事件 / 名人纪念馆、行业专题馆。点击地图标记或左侧卡片，即可查看各馆看点与参观信息。</p>
+  <p class="meta">分级口径：官方等级依据国家文物局 / 中国博物馆协会全国博物馆定级评估名录（国家一级博物馆）；地图展示分档为「殿堂级 · 镇国重器」「国家一级 · 省级龙头」「国家一级 · 特色专题」，为便于旅游导览的展示性归类。坐标为馆址所在城市大致经纬度。</p>
+  <p class="meta">参观信息：开放时间、预约与门票为参考基准（故宫、国博等头部馆已按官方公告核实）；节假日、特展及淡旺季可能调整，出行前请以各博物馆官方渠道（官网 / 官方公众号 / 小程序）最新公告为准。</p>
+</header>
+
+<div class="layout">
+  <aside>
+    <div class="toolbar">
+      <input id="search" class="search" type="text" placeholder="搜索博物馆 / 城市 / 镇馆之宝…">
+      <div class="filters">
+        <button class="chip active" data-t="all">全部</button>
+        <button class="chip" data-t="S">殿堂级 · 镇国重器</button>
+        <button class="chip" data-t="A">省级龙头</button>
+        <button class="chip" data-t="B">特色专题</button>
+      </div>
+      <div class="count" id="count"></div>
+    </div>
+    <div class="list" id="list"></div>
+  </aside>
+  <div class="map-wrap">
+    <div id="map"></div>
+    <div class="legend">
+      <h3>图例 · 分级</h3>
+      <div class="row"><span class="dot S"></span>殿堂级 · 镇国重器</div>
+      <div class="row"><span class="dot A"></span>国家一级 · 省级龙头</div>
+      <div class="row"><span class="dot B"></span>国家一级 · 特色专题</div>
+    </div>
+  </div>
+</div>
+
+<script src="https://fastly.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+/* ================= 数据 =================
+   tier: S=殿堂级  A=省级龙头  B=特色专题
+   level: 官方定级 */
+/* 镇馆之宝图片（稳定挂载链接，key 为馆名） */
+const IMG = {
+  "故宫博物院":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/F92fbCtFFolvWtxRSzKcsecHnve",
+  "中国国家博物馆":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/K73lbuRnOoto8mxsIEQc6g3WnVg",
+  "上海博物馆":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/A1ieb0fawo5hSKx2KzTcr1YInHd",
+  "南京博物院":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DhKNbdgZzokFTYxp8NlcxIUOnnh",
+  "河南博物院":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FJpMbawByoAtU2x0oSVcfdcnnRh",
+  "湖北省博物馆":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/F6sRb71iQoqIHfxxh2sco3UHnrv",
+  "湖南博物院":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FWY2bx2H7ohC1lxtWRXcXIS0nlc",
+  "三星堆博物馆":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WTXSbS14soKspgxcqHTcj91JniR",
+  "陕西历史博物馆":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/H579b0S8SoqJyTxUoGicLwKjndb",
+  "秦始皇帝陵博物院":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/K4jMbLqePoEBgaxQv4VcqCfvnBc",
+  "甘肃省博物馆":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PEndbXvrJoXU2oxLuZ1cHfexn0c",
+  "河北博物院":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/I0Y2bKFIOoCQpfxNW0UcMqUHn7d",
+  "山西博物院":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SMsAbPPMeoTamhxkvz3cgZvJnSc",
+  "浙江省博物馆":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GGiQbMoVJo5Y3oxk4BrcFyRonWg",
+  "云南省博物馆":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/M0RabBwbnocT4xxG0Jkc8Wwrnah",
+  "新疆维吾尔自治区博物馆":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WTJtbbf7houSXLxZamLcBSPrnDh",
+  "宝鸡青铜器博物院":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UubCbH68UoAH7SxDy3ccxdjan3g",
+  "成都博物馆":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WPtYb3p2So5HNJxRFJkcgLvrnjd",
+  "南京市博物馆":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FnGhbyXNkoXZodxyE7XciJdrnbc",
+  "苏州博物馆":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NcErbKIJFonNIrxH4g7cBtqOnue",
+  "洛阳博物馆":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IFi3bqrE0o2oIDxY0B6cqtOUnrd",
+  "山东博物馆":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TIJOb1Zh1oTUgmxtrbxclSYjnoa",
+  "广西壮族自治区博物馆":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TDZJbOiDvoCJ4Lx26TFc8lpBnMg",
+  "天津博物馆":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FrrwbPpJRoiG8LxdwsPcKk4sn4c",
+  "安徽博物院":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HmtPb46ldomx3AxNxracC1FSnNq",
+  "首都博物馆":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XpyRb2oSqo6Ga8xcmTncbapinMh",
+  "辽宁省博物馆":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KKDVbuJYloFGtDxvcoxc23tWnlh",
+  "江西省博物馆":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Uaj8b498hoVGGMxV2lwcyEXGnUf",
+  "海南省博物馆":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OaknbW7hXoKkq2xZpaIcM8sYnKe",
+  "重庆中国三峡博物馆":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/K03QbpfuRoW8kQxp2kiczFHSnid",
+  "宁夏回族自治区博物馆":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PfAPbn5PCotyFexTPmWcvmTBnaf",
+  "西藏博物馆":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WNp6bp3DOoePA3xjjwrc6gNZnlc",
+  "青海省博物馆":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SrWFbMe2codIU6x760YcXWGNn5e",
+  "西汉南越王博物馆":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Iqgdbv0qCoHwu4x6siRcXgSqnWb",
+  "西安碑林博物馆":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VKxmb6JcLojFACxYuSBcl9Rinzg",
+  "内蒙古博物院":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NOKcbs59ooLssSxTbENcSgLhnRb",
+  "广东省博物馆":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JT6hbQi3EoxF3lx1y7eczQMWnEd"
+};
+
+/* 参观信息：默认基准 + 已核实特例覆盖 */
+const DEFAULT_VISIT = {
+  hours:"周二—周日 9:00–17:00（16:00 停止入馆），周一闭馆",
+  reserve:"需实名预约（官网 / 官方公众号 / 小程序）",
+  ticket:"常设展免费，特展另购票"
+};
+const VISIT_OVERRIDE = {
+  "故宫博物院":{hours:"旺季 8:30–17:00（16:00 止入）／淡季 8:30–16:30；周一闭馆（法定节假日除外）", reserve:"需实名预约购票，可提前 7 日 20:00 订票", ticket:"大门票旺季 60 元／淡季 40 元；珍宝馆、钟表馆各 10 元"},
+  "中国国家博物馆":{hours:"9:00–17:00（16:00 停止入馆），周一闭馆（法定节假日除外）", reserve:"需实名预约，免费", ticket:"免费"},
+  "侵华日军南京大屠杀遇难同胞纪念馆":{hours:"8:30–17:30（16:30 停止入馆），周一闭馆（法定节假日除外）", reserve:"须实名预约，官方微信公众号为唯一预约渠道", ticket:"免费"},
+  "扬州中国大运河博物馆":{hours:"周二—周日 9:00–17:00（16:00 停止入场），周一闭馆（法定节假日除外）", reserve:"全员实名分时段预约，官方微信公众号预约", ticket:"常设展免费，部分特展 / 展演另购票"}
+};
+
+const MUSEUMS = [
+  // —— 华北 · 北京 ——
+  {name:"故宫博物院", city:"北京", prov:"北京市", lat:39.9163, lng:116.3972, tier:"S", level:"国家一级博物馆",
+   treasures:["《清明上河图》卷（北宋·张择端）","《千里江山图》卷（北宋·王希孟）","郎窑红釉穿带直口瓶","石鼓"],
+   desc:"中国明清两代皇家宫殿旧藏，馆藏文物逾百万件，是中国规模最大、收藏最丰的古代文化艺术博物馆之一。"},
+  {name:"中国国家博物馆", city:"北京", prov:"北京市", lat:39.9045, lng:116.3975, tier:"S", level:"国家一级博物馆",
+   treasures:["后母戊鼎（商）","四羊方尊（商）","红山文化玉龙","大盂鼎"],
+   desc:"代表中华文明收藏的国家级综合性博物馆，藏品系统贯穿古代至当代，后母戊鼎为已知最重的青铜礼器。"},
+  {name:"首都博物馆", city:"北京", prov:"北京市", lat:39.9320, lng:116.3400, tier:"A", level:"国家一级博物馆",
+   treasures:["元青花凤首扁壶","北京辽金壁画","历代书画精品"],
+   desc:"立足北京地区历史文化的大型综合博物馆，展现古都建城与定都脉络及燕蓟地域文物。"},
+  // —— 天津 ——
+  {name:"天津博物馆", city:"天津", prov:"天津市", lat:39.0950, lng:117.2050, tier:"A", level:"国家一级博物馆",
+   treasures:["西周太保鼎","玉壶冰（书法）","乾隆款珐琅彩芍药雉鸡纹玉壶春瓶"],
+   desc:"天津综合性历史艺术类博物馆，青铜、书画、陶瓷为馆藏特色，太保鼎为西周重器。"},
+  // —— 河北 ——
+  {name:"河北博物院", city:"石家庄", prov:"河北省", lat:38.0480, lng:114.5100, tier:"A", level:"国家一级博物馆",
+   treasures:["金缕玉衣（中山靖王刘胜）","长信宫灯","错金银四龙四凤铜方案座","中山国文物"],
+   desc:"以满城汉墓、中山国出土文物为核心，金缕玉衣与长信宫灯代表汉代工艺与用器巅峰。"},
+  // —— 山西 ——
+  {name:"山西博物院", city:"太原", prov:"山西省", lat:37.8730, lng:112.5520, tier:"A", level:"国家一级博物馆",
+   treasures:["晋侯鸟尊（西周）","侯马盟书","虞弘墓石椁","晋侯稣钟"],
+   desc:"三晋文明收藏中心，青铜重器、晋国墓地文物与北朝石椁为馆藏亮点。"},
+  // —— 内蒙古 ——
+  {name:"内蒙古博物院", city:"呼和浩特", prov:"内蒙古自治区", lat:40.8220, lng:111.7480, tier:"A", level:"国家一级博物馆",
+   treasures:["鹰顶金冠饰（匈奴王冠）","查干诺尔龙","鲜卑金银器"],
+   desc:"展现北方草原文明与民族历史，匈奴王金冠为战国时期草原游牧民族最高等级冠饰。"},
+  // —— 辽宁 ——
+  {name:"辽宁省博物馆", city:"沈阳", prov:"辽宁省", lat:41.7870, lng:123.4570, tier:"A", level:"国家一级博物馆",
+   treasures:["唐摹《万岁通天帖》","红山文化玉龙","宋摹《簪花仕女图》","曹娥诔辞卷"],
+   desc:"新中国首座大型公立博物馆，以晋唐宋元书画、北方红山与辽代文物著称。"},
+  {name:"沈阳故宫博物院", city:"沈阳", prov:"辽宁省", lat:41.8030, lng:123.4560, tier:"B", level:"国家一级博物馆",
+   treasures:["清初宫廷文物","八旗甲胄","清代珐琅器"],
+   desc:"清代入关前皇宫旧址，馆藏清宫原藏文物与清初宫廷史迹。"},
+  // —— 吉林 / 黑龙江 ——
+  {name:"吉林省博物院", city:"长春", prov:"吉林省", lat:43.8900, lng:125.3120, tier:"A", level:"国家一级博物馆",
+   treasures:["契丹小字铜镜","高句丽文物","东北革命文物"],
+   desc:"综合性历史艺术博物馆，集东北古代民族、近现代史迹与书画收藏于一体。"},
+  {name:"黑龙江省博物馆", city:"哈尔滨", prov:"黑龙江省", lat:45.7570, lng:126.6350, tier:"A", level:"国家一级博物馆",
+   treasures:["金代铜坐龙","猛犸象化石","渤海国文物"],
+   desc:"地方综合性博物馆，金源文化、边疆考古与古生物化石为馆藏特色。"},
+  // —— 上海 ——
+  {name:"上海博物馆", city:"上海", prov:"上海市", lat:31.2320, lng:121.4730, tier:"S", level:"国家一级博物馆",
+   treasures:["大克鼎（西周）","晋侯稣钟","商鞅方升","王献之《鸭头丸帖》"],
+   desc:"中国古代艺术收藏重镇，青铜、陶瓷、书画、玉器、家具门类齐备，大克鼎为青铜重器之一。"},
+  // —— 江苏 ——
+  {name:"南京博物院", city:"南京", prov:"江苏省", lat:32.0450, lng:118.8280, tier:"S", level:"国家一级博物馆",
+   treasures:["《竹林七贤与荣启期》模印砖画","大报恩寺琉璃塔拱门","广陵王玺金印","错金银铜牛灯"],
+   desc:"中国三大博物馆之一，一院六馆格局，文物贯通远古至民国，江南考古与宫廷文物积淀深厚。"},
+  {name:"南京市博物馆", city:"南京", prov:"江苏省", lat:32.0400, lng:118.7780, tier:"B", level:"国家一级博物馆",
+   treasures:["元青花萧何月下追韩信图梅瓶","六朝青瓷","明代功臣墓文物"],
+   desc:"设于朝天宫古建筑群，以南朝、明代南京出土文物为特色，元青花梅瓶为馆藏国宝。"},
+  {name:"苏州博物馆", city:"苏州", prov:"江苏省", lat:31.3240, lng:120.6160, tier:"B", level:"国家一级博物馆",
+   treasures:["五代秘色瓷莲花碗","吴地书画","瑞光塔文物"],
+   desc:"贝聿铭设计的地方历史艺术博物馆，江南吴地文物与苏州工艺美术收藏见长。"},
+  // —— 浙江 ——
+  {name:"浙江省博物馆", city:"杭州", prov:"浙江省", lat:30.2560, lng:120.1480, tier:"A", level:"国家一级博物馆",
+   treasures:["良渚玉琮王","越窑青瓷","《富春山居图》（剩山图）","河姆渡骨耜"],
+   desc:"浙江历史文物收藏中心，良渚玉器、越窑青瓷与浙派书画为三大特色。"},
+  // —— 安徽 ——
+  {name:"安徽博物院", city:"合肥", prov:"安徽省", lat:31.8200, lng:117.2600, tier:"A", level:"国家一级博物馆",
+   treasures:["铸客大鼎（楚大鼎）","楚国金银器","徽州古建筑构件"],
+   desc:"集安徽古代文明与徽文化于一体，楚文化青铜重器与徽州文物为馆藏亮点。"},
+  // —— 福建 ——
+  {name:"福建博物院", city:"福州", prov:"福建省", lat:26.0780, lng:119.2800, tier:"A", level:"国家一级博物馆",
+   treasures:["青铜大铙","闽越文化文物","宋代海丝陶瓷"],
+   desc:"福建综合博物馆，海洋文明、闽越考古与侨乡文化藏品丰富。"},
+  // —— 江西 ——
+  {name:"江西省博物馆", city:"南昌", prov:"江西省", lat:28.6560, lng:115.8750, tier:"A", level:"国家一级博物馆",
+   treasures:["商兽面纹鹿耳四足青铜甗","海昏侯墓金器与竹简","景德镇早期瓷器"],
+   desc:"江西历史考古收藏重镇，新干大洋洲青铜与南昌西汉海昏侯墓出土文物为核心。"},
+  // —— 山东 ——
+  {name:"山东博物馆", city:"济南", prov:"山东省", lat:36.6700, lng:117.0450, tier:"A", level:"国家一级博物馆",
+   treasures:["蛋壳黑陶杯（大汶口·龙山文化）","鲁国青铜器","明代鲁王墓文物"],
+   desc:"齐鲁文明综合性博物馆，史前陶器、商周青铜与曲阜鲁地文物积淀深厚。"},
+  {name:"孔子博物馆", city:"曲阜", prov:"山东省", lat:35.5850, lng:116.9700, tier:"B", level:"国家一级博物馆",
+   treasures:["孔府旧藏文物","衍圣公服饰","儒家文献与礼器"],
+   desc:"依托曲阜孔庙孔府孔林，系统展示孔子生平、儒家思想与孔府传世珍藏。"},
+  // —— 河南 ——
+  {name:"河南博物院", city:"郑州", prov:"河南省", lat:34.7850, lng:113.6620, tier:"S", level:"国家一级博物馆",
+   treasures:["贾湖骨笛（新石器时代）","春秋莲鹤方壶","武则天金简","四神云气图"],
+   desc:"中原文明收藏代表，文物序列贯通八千年，贾湖骨笛为已知最早可吹奏乐器之一。"},
+  {name:"洛阳博物馆", city:"洛阳", prov:"河南省", lat:34.6750, lng:112.4520, tier:"A", level:"国家一级博物馆",
+   treasures:["东汉石辟邪","唐三彩骆驼载乐俑","曹魏白玉杯"],
+   desc:"十三朝古都历史博物馆，汉唐墓葬出土文物与唐三彩为馆藏特色。"},
+  // —— 湖北 ——
+  {name:"湖北省博物馆", city:"武汉", prov:"湖北省", lat:30.5570, lng:114.3700, tier:"S", level:"国家一级博物馆",
+   treasures:["越王勾践剑（春秋）","曾侯乙编钟","曾侯乙尊盘","郧县人头骨化石"],
+   desc:"楚文化与先秦考古重镇，越王勾践剑被誉为「天下第一剑」，曾侯乙编钟为先秦礼乐重器。"},
+  // —— 湖南 ——
+  {name:"湖南博物院", city:"长沙", prov:"湖南省", lat:28.1900, lng:112.9850, tier:"S", level:"国家一级博物馆",
+   treasures:["马王堆T形帛画","素纱襌衣","皿方罍","马王堆汉墓漆器"],
+   desc:"以长沙马王堆汉墓文物为核心，保存完整西汉墓葬资料，T形帛画与素纱襌衣闻名世界。"},
+  // —— 广东 ——
+  {name:"广东省博物馆", city:"广州", prov:"广东省", lat:23.1220, lng:113.3980, tier:"A", level:"国家一级博物馆",
+   treasures:["潮州金漆木雕","端砚","南海Ⅰ号出水文物"],
+   desc:"岭南历史文化综合性博物馆，端砚、木雕与海上丝绸之路出水文物为特色。"},
+  {name:"西汉南越王博物馆", city:"广州", prov:"广东省", lat:23.1340, lng:113.2580, tier:"B", level:"国家一级博物馆",
+   treasures:["文帝行玺金印","丝缕玉衣","南越王墓玉器"],
+   desc:"依托西汉南越王墓原址建立，展示岭南早期王国墓葬与汉代岭南文明。"},
+  // —— 广西 / 海南 ——
+  {name:"广西壮族自治区博物馆", city:"南宁", prov:"广西壮族自治区", lat:22.8170, lng:108.3260, tier:"A", level:"国家一级博物馆",
+   treasures:["翔鹭纹铜鼓","花山岩画相关文物","广西史前陶器"],
+   desc:"广西历史与民族文化收藏中心，铜鼓收藏为国内重要门类之一。"},
+  {name:"海南省博物馆", city:"海口", prov:"海南省", lat:20.0200, lng:110.3500, tier:"A", level:"国家一级博物馆",
+   treasures:["越王亓北古剑","海南黎族织锦","南海沉船瓷器"],
+   desc:"海岛历史与海洋文明博物馆，黎族非遗、南海水下文物为馆藏亮点。"},
+  // —— 重庆 ——
+  {name:"重庆中国三峡博物馆", city:"重庆", prov:"重庆市", lat:29.5640, lng:106.5500, tier:"A", level:"国家一级博物馆",
+   treasures:["青铜虎钮錞于","三峡考古文物","川渝近现代史迹"],
+   desc:"综合性历史博物馆，三峡库区考古出土文物与巴渝文化为收藏主线。"},
+  // —— 四川 ——
+  {name:"三星堆博物馆", city:"德阳广汉", prov:"四川省", lat:30.9980, lng:104.2110, tier:"S", level:"国家一级博物馆",
+   treasures:["青铜神树","青铜大立人像","戴金面罩青铜人头像","青铜纵目面具"],
+   desc:"古蜀文明遗址博物馆，青铜造型独特神秘，被誉为「世界铜像之王」的大立人像镇馆。"},
+  {name:"成都博物馆", city:"成都", prov:"四川省", lat:30.6580, lng:104.0660, tier:"A", level:"国家一级博物馆",
+   treasures:["石犀","东汉说唱俑","唐代金银器"],
+   desc:"成都城市历史通史博物馆，秦汉陶俑与蜀地出土文物生动再现锦城生活。"},
+  {name:"四川博物院", city:"成都", prov:"四川省", lat:30.6570, lng:104.0520, tier:"A", level:"国家一级博物馆",
+   treasures:["张大千临摹敦煌壁画","汉代陶石","巴蜀青铜器"],
+   desc:"西南地区综合性博物馆，张大千临摹敦煌壁画与四川汉代画像石为特色。"},
+  {name:"自贡恐龙博物馆", city:"自贡", prov:"四川省", lat:29.3380, lng:104.7800, tier:"B", level:"国家一级博物馆",
+   treasures:["恐龙化石骨架","侏罗纪遗址化石群"],
+   desc:"在世界著名恐龙化石埋藏遗址上建成的专题遗址博物馆，侏罗纪恐龙化石富集。"},
+  // —— 贵州 / 云南 ——
+  {name:"贵州省博物馆", city:"贵阳", prov:"贵州省", lat:26.6140, lng:106.6250, tier:"A", level:"国家一级博物馆",
+   treasures:["开元投龙铜简","西南民族文物","夜郎考古遗存"],
+   desc:"贵州历史与多民族文化综合性博物馆，民族服饰、银饰与史前遗存为特色。"},
+  {name:"云南省博物馆", city:"昆明", prov:"云南省", lat:25.0200, lng:102.7600, tier:"A", level:"国家一级博物馆",
+   treasures:["牛虎铜案（战国）","滇国青铜器","古滇国贮贝器"],
+   desc:"滇文明收藏中心，石寨山滇墓出土青铜器造型生动，牛虎铜案为青铜艺术珍品。"},
+  // —— 西藏 ——
+  {name:"西藏博物馆", city:"拉萨", prov:"西藏自治区", lat:29.6700, lng:91.1300, tier:"A", level:"国家一级博物馆",
+   treasures:["双体陶罐","藏传佛教造像","历代藏文文献"],
+   desc:"西藏历史文化综合性博物馆，系统展示高原文明、藏传艺术与民族交流史。"},
+  // —— 陕西 ——
+  {name:"陕西历史博物馆", city:"西安", prov:"陕西省", lat:34.2250, lng:108.9420, tier:"S", level:"国家一级博物馆",
+   treasures:["镶金兽首玛瑙杯","舞马衔杯纹银壶","青釉提梁倒注壶","皇后之玺"],
+   desc:"周秦汉唐文明收藏重镇，馆藏文物密度与等级居全国前列，何家村窖藏金银器为代表。"},
+  {name:"秦始皇帝陵博物院", city:"西安临潼", prov:"陕西省", lat:34.3850, lng:109.2520, tier:"S", level:"国家一级博物馆",
+   treasures:["秦始皇陵兵马俑一、二、三号坑","铜车马","秦陵出土兵器"],
+   desc:"秦始皇陵及陪葬坑遗址博物馆，兵马俑被誉为「世界第八大奇迹」，铜车马为青铜工艺杰作。"},
+  {name:"西安碑林博物馆", city:"西安", prov:"陕西省", lat:34.2500, lng:108.9450, tier:"B", level:"国家一级博物馆",
+   treasures:["昭陵六骏石刻","开成石经","颜柳欧赵书法碑刻"],
+   desc:"以收藏历代碑石、墓志著称的专题艺术博物馆，是中国书法石刻艺术宝库。"},
+  {name:"宝鸡青铜器博物院", city:"宝鸡", prov:"陕西省", lat:34.3610, lng:107.2380, tier:"B", level:"国家一级博物馆",
+   treasures:["何尊（西周）","西周金文青铜器","石鼓山出土铜器"],
+   desc:"国内唯一以青铜器为主题的综合性博物院，何尊铭文中「宅兹中国」为「中国」一词最早记载之一。"},
+  // —— 甘肃 ——
+  {name:"甘肃省博物馆", city:"兰州", prov:"甘肃省", lat:36.0630, lng:103.8350, tier:"S", level:"国家一级博物馆",
+   treasures:["铜奔马（马踏飞燕）","驿使图画像砖","马家窑彩陶","佛教艺术造像"],
+   desc:"丝绸之路文明收藏重镇，铜奔马为中国旅游标志，马家窑彩陶与魏晋壁画砖闻名。"},
+  // —— 青海 / 宁夏 / 新疆 ——
+  {name:"青海省博物馆", city:"西宁", prov:"青海省", lat:36.6250, lng:101.7780, tier:"A", level:"国家一级博物馆",
+   treasures:["彩陶舞蹈纹盆","铜鎏金观音造像","青海史前玉器"],
+   desc:"青海历史文化综合博物馆，史前彩陶与唐蕃古道文物为馆藏特色。"},
+  {name:"宁夏回族自治区博物馆", city:"银川", prov:"宁夏回族自治区", lat:38.4750, lng:106.2700, tier:"A", level:"国家一级博物馆",
+   treasures:["鎏金铜牛","西夏文文物","西夏王陵出土器物"],
+   desc:"以西夏历史与回族文化为主线，西夏王陵文物与古代丝路遗存为收藏重点。"},
+  {name:"新疆维吾尔自治区博物馆", city:"乌鲁木齐", prov:"新疆维吾尔自治区", lat:43.8250, lng:87.6170, tier:"A", level:"国家一级博物馆",
+   treasures:["「五星出东方利中国」锦护膊","楼兰/尼雅出土织物","干尸与汉唐文书"],
+   desc:"西域文明综合博物馆，丝绸之路上的纺织品、文书与多民族文物保存极为丰富。"},
+
+  /* ===== 系列：纪念馆 · 遗址 · 专题馆 ===== */
+  {name:"侵华日军南京大屠杀遇难同胞纪念馆", city:"南京", prov:"江苏省", lat:32.0370, lng:118.7460, tier:"A", level:"国家一级博物馆", kind:"历史事件纪念馆",
+   treasures:["南京大屠杀史实陈列","遇难同胞丛葬地遗址","幸存者证言与馆藏文物"],
+   desc:"纪念1937年南京大屠杀惨案的专题纪念馆，依托遇难同胞丛葬地建立，馆藏史料、影像与文物规模居同类场馆前列。"},
+  {name:"中国人民抗日战争纪念馆", city:"北京", prov:"北京市", lat:39.8520, lng:116.2230, tier:"B", level:"国家一级博物馆", kind:"历史事件纪念馆",
+   treasures:["抗日战争综合史实陈列","卢沟桥抗战史料","抗战时期文物与文献"],
+   desc:"位于卢沟桥畔，全面展示中国人民抗日战争历程的专题纪念馆，是了解华北抗战史的重要场所。"},
+  {name:"井冈山革命博物馆", city:"吉安·井冈山", prov:"江西省", lat:26.5750, lng:114.0220, tier:"B", level:"国家一级博物馆", kind:"红色纪念馆",
+   treasures:["井冈山革命斗争史陈列","红军文物与旧址复原","毛泽东朱德革命活动史料"],
+   desc:"系统展示井冈山革命根据地创建与发展历程的革命纪念馆，配套茨坪、黄洋界等革命旧址群。"},
+  {name:"延安革命纪念馆", city:"延安", prov:"陕西省", lat:36.6240, lng:109.4960, tier:"B", level:"国家一级博物馆", kind:"红色纪念馆",
+   treasures:["延安时期革命史陈列","陕甘宁边区文物","党中央在延安的文献实物"],
+   desc:"陈列党中央在延安十三年革命历程的大型革命纪念馆，周边配套枣园、杨家岭、王家坪等旧址。"},
+  {name:"遵义会议会址纪念馆", city:"遵义", prov:"贵州省", lat:27.6860, lng:106.9270, tier:"B", level:"国家一级博物馆", kind:"红色纪念馆",
+   treasures:["遵义会议会址复原","会议史实陈列","长征文物与文献"],
+   desc:"以遵义会议会址为核心的革命纪念馆，再现长征转折关头的关键历史会议与相关史实。"},
+  {name:"西柏坡纪念馆", city:"石家庄·平山", prov:"河北省", lat:38.3200, lng:114.0100, tier:"B", level:"国家一级博物馆", kind:"红色纪念馆",
+   treasures:["解放战争末期中央工委旧址","中共七届二中全会史料","革命文物与影像陈列"],
+   desc:"展示中国革命最后一个农村指挥所历史的纪念馆，背靠西柏坡中共中央旧址，是解放战争史重要纪念地。"},
+  {name:"八路军太行纪念馆", city:"长治·武乡", prov:"山西省", lat:36.8350, lng:112.8650, tier:"B", level:"国家一级博物馆", kind:"红色纪念馆",
+   treasures:["八路军抗战史陈列","太行根据地文物","百团大战等战役史料"],
+   desc:"全国唯一全面反映八路军抗战史实的大型革命纪念馆，位于太行抗日根据地核心区。"},
+  {name:"南昌八一起义纪念馆", city:"南昌", prov:"江西省", lat:28.6780, lng:115.8870, tier:"B", level:"国家一级博物馆", kind:"红色纪念馆",
+   treasures:["南昌起义总指挥部旧址","起义史实陈列","人民军队创建史料"],
+   desc:"依托南昌起义总指挥部旧址建立的纪念馆，展示1927年南昌起义与人民军队诞生历程。"},
+  {name:"中共一大纪念馆", city:"上海", prov:"上海市", lat:31.2210, lng:121.4860, tier:"B", level:"国家一级博物馆", kind:"红色纪念馆",
+   treasures:["建党历史陈列","一大会议旧址复原","早期党组织文献文物"],
+   desc:"展示中国共产党创建历史的纪念馆，与中共一大会址（兴业路）相邻，是了解建党史的核心场所。"},
+  {name:"东北烈士纪念馆", city:"哈尔滨", prov:"黑龙江省", lat:45.7680, lng:126.6280, tier:"B", level:"国家一级博物馆", kind:"红色纪念馆",
+   treasures:["东北抗日联军史料","革命烈士事迹陈列","东北革命文物"],
+   desc:"展示东北抗日斗争与革命烈士事迹的纪念馆，馆藏东北抗联及解放战争时期文物文献。"},
+  {name:"殷墟博物馆", city:"安阳", prov:"河南省", lat:36.1350, lng:114.3180, tier:"A", level:"国家一级博物馆", kind:"考古遗址博物馆",
+   treasures:["商代都城遗址与车马坑","甲骨文与青铜器","妇好墓出土文物"],
+   desc:"建在殷墟商代都城遗址之上的考古遗址博物馆，集中展示商代晚期都城、甲骨与青铜文明。"},
+  {name:"良渚博物院", city:"杭州", prov:"浙江省", lat:30.3520, lng:119.9880, tier:"B", level:"考古遗址博物馆", kind:"考古遗址博物馆",
+   treasures:["良渚古城与玉器陈列","玉琮王相关文物","史前城址模型"],
+   desc:"围绕良渚古城遗址建立的史前文明专题博物馆，展示良渚文化的城址、玉器与社会形态。"},
+  {name:"周口店北京人遗址博物馆", city:"北京·房山", prov:"北京市", lat:39.6970, lng:115.9230, tier:"B", level:"国家一级博物馆", kind:"考古遗址博物馆",
+   treasures:["北京人化石与遗址剖面","古人类用火遗迹","史前动物化石"],
+   desc:"依托周口店古人类遗址建立的遗址博物馆，展示直立人化石、用火遗迹与旧石器时代考古成果。"},
+  {name:"敦煌研究院（莫高窟）", city:"敦煌", prov:"甘肃省", lat:40.0390, lng:94.8090, tier:"A", level:"国家一级博物馆", kind:"石窟遗址博物馆",
+   treasures:["莫高窟壁画与彩塑","藏经洞出土文献","敦煌艺术与经变画"],
+   desc:"依托莫高窟石窟群建立的石窟艺术保护研究与展示机构，保存了北朝至元代连续千年的壁画彩塑。"},
+  {name:"扬州中国大运河博物馆", city:"扬州", prov:"江苏省", lat:32.3780, lng:119.4020, tier:"A", level:"国家一级博物馆", kind:"历史文化专题馆",
+   treasures:["大运河发展史陈列","运河出土文物与漕运史料","运河非遗与水韵剧场"],
+   desc:"以中国大运河为主题的大型专题博物馆，系统展示运河开凿、漕运、城市与沿线文化遗产。"},
+  {name:"中国航海博物馆", city:"上海", prov:"上海市", lat:30.8880, lng:121.9130, tier:"B", level:"专题博物馆", kind:"行业专题博物馆",
+   treasures:["中国航海史陈列","船舶与航海装备模型","海事与航海技术文物"],
+   desc:"综合性航海主题博物馆，展示中国航海历史、造船技术、海事活动与当代航海成就。"},
+  {name:"中国航空博物馆", city:"北京·昌平", prov:"北京市", lat:40.1970, lng:116.3570, tier:"B", level:"专题博物馆", kind:"行业专题博物馆",
+   treasures:["各型飞机装备陈列","航空史与航空装备实物","空军历史文物"],
+   desc:"依托空军基地建立的大型航空专题博物馆，露天与室内陈列各型飞机及航空装备。"},
+  {name:"旅顺博物馆", city:"大连", prov:"辽宁省", lat:38.8070, lng:121.1580, tier:"B", level:"国家一级博物馆", kind:"历史艺术博物馆",
+   treasures:["历代青铜器与陶瓷","新疆出土文物","近代馆藏书画玉器"],
+   desc:"大连旅顺的历史艺术博物馆，馆藏涵盖北方古代文物、丝绸之路出土物与近代艺术藏品。"},
+  {name:"孙中山故居纪念馆", city:"中山", prov:"广东省", lat:22.5170, lng:113.3800, tier:"B", level:"国家一级博物馆", kind:"名人纪念馆",
+   treasures:["孙中山故居复原","孙中山生平事迹陈列","近代民主革命史料"],
+   desc:"依托孙中山故居建立的名人纪念馆，展示其生平、革命活动与近代民主革命历史。"},
+  {name:"绍兴鲁迅纪念馆", city:"绍兴", prov:"浙江省", lat:30.0040, lng:120.5760, tier:"B", level:"专题博物馆", kind:"名人纪念馆",
+   treasures:["鲁迅生平与作品陈列","鲁迅故里故居复原","近现代文学文献"],
+   desc:"围绕鲁迅生平、创作与绍兴故里建立的文学名人纪念馆，毗邻鲁迅故里历史街区。"}
+];
+
+/* ================= 地图初始化 ================= */
+const map = L.map("map", {zoomControl:true, minZoom:3, maxZoom:12}).setView([35.5, 105.5], 4);
+L.tileLayer("https://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x={x}&y={y}&z={z}", {
+  attribution:'© 高德地图', subdomains:["1","2","3","4"], maxZoom:12
+}).addTo(map);
+
+/* 中国省界轮廓（失败不影响底图与标记） */
+fetch("https://geo.datav.aliyun.com/areas_v3/bound/100000_full.json")
+  .then(r=>r.ok?r.json():null)
+  .then(geo=>{
+    if(geo) L.geoJSON(geo, {
+      style:{color:"#c9bd9d", weight:1, fillColor:"#efe9d8", fillOpacity:.35}
+    }).addTo(map);
+  }).catch(()=>{});
+
+const TIER = {
+  S:{color:"#9b2d20", label:"殿堂级 · 镇国重器", size:18},
+  A:{color:"#2b5a8f", label:"国家一级 · 省级龙头", size:13},
+  B:{color:"#3f8a72", label:"国家一级 · 特色专题", size:11}
+};
+
+const markers = {};
+function makeIcon(tier){
+  const t = TIER[tier];
+  return L.divIcon({
+    className:"",
+    html:`<div style="width:${t.size}px;height:${t.size}px;border-radius:50%;background:${t.color};border:2.5px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.35);"></div>`,
+    iconSize:[t.size,t.size], iconAnchor:[t.size/2,t.size/2], popupAnchor:[0,-t.size/2]
+  });
+}
+
+MUSEUMS.forEach((m,i)=>{
+  const visit = VISIT_OVERRIDE[m.name] || DEFAULT_VISIT;
+  const popup = `
+    <div class="popup">
+      <h2>${m.name}</h2>
+      <div class="p-city">${m.prov} · ${m.city}</div>
+      <span class="p-level">${m.level}</span>
+      ${m.kind?` <span class="kind">${m.kind}</span>`:""}
+      ${IMG[m.name]?`<img class="p-img" src="${IMG[m.name]}" alt="${m.treasures[0]}"><div class="p-img-cap">${m.treasures[0]}</div>`:""}
+      <div class="p-treasure">镇馆之宝：<b>${m.treasures.join("、")}</b></div>
+      <div class="p-desc">${m.desc}</div>
+      <div class="p-visit">
+        <div class="v"><span class="k">开放时间</span><b>${visit.hours}</b></div>
+        <div class="v"><span class="k">预约</span><b>${visit.reserve}</b></div>
+        <div class="v"><span class="k">门票</span><b>${visit.ticket}</b></div>
+      </div>
+    </div>`;
+  const marker = L.marker([m.lat,m.lng],{icon:makeIcon(m.tier)}).addTo(map).bindPopup(popup);
+  markers[i] = marker;
+});
+
+/* ================= 列表与筛选 ================= */
+const listEl = document.getElementById("list");
+const countEl = document.getElementById("count");
+const searchEl = document.getElementById("search");
+let activeFilter = "all";
+let keyword = "";
+
+function render(){
+  const kw = keyword.trim().toLowerCase();
+  const items = MUSEUMS.map((m,i)=>({m,i})).filter(({m})=>{
+    const okT = activeFilter==="all" || m.tier===activeFilter;
+    const okK = !kw || [m.name,m.city,m.prov,m.treasures.join(""),m.desc].join(" ").toLowerCase().includes(kw);
+    return okT && okK;
+  });
+  countEl.textContent = `共 ${items.length} 家博物馆`;
+  listEl.innerHTML = "";
+  items.forEach(({m,i})=>{
+    const visit = VISIT_OVERRIDE[m.name] || DEFAULT_VISIT;
+    const card = document.createElement("div");
+    card.className = `m-card tier-${m.tier}`;
+    card.innerHTML = `
+      <div class="top">
+        <span class="name">${m.name}</span>
+        <span class="tag ${m.tier}">${TIER[m.tier].label.split(" · ")[0]}</span>
+      </div>
+      <div class="city">${m.prov} · ${m.city}</div>
+      ${m.kind?`<div style="margin-top:4px"><span class="kind">${m.kind}</span></div>`:""}
+      <div class="treasures">镇馆之宝：<b>${m.treasures[0]}</b>${m.treasures.length>1?" 等":""}</div>
+      <div class="level">${m.level}</div>
+      <div class="visit">
+        <span class="v">🕐 <b>${visit.hours}</b></span>
+        <span class="v">🎫 <b>${visit.reserve}</b></span>
+        <span class="v">💰 <b>${visit.ticket}</b></span>
+      </div>`;
+    card.addEventListener("click",()=>{
+      map.setView([m.lat,m.lng], Math.max(map.getZoom(),6));
+      markers[i].openPopup();
+    });
+    listEl.appendChild(card);
+  });
+}
+
+document.querySelectorAll(".chip").forEach(chip=>{
+  chip.addEventListener("click",()=>{
+    document.querySelectorAll(".chip").forEach(c=>c.classList.remove("active"));
+    chip.classList.add("active");
+    activeFilter = chip.dataset.t;
+    render();
+  });
+});
+searchEl.addEventListener("input",e=>{keyword=e.target.value; render();});
+render();
+</script>
+</body>
+</html>
