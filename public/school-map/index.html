@@ -864,6 +864,9 @@ button{font-family:inherit;cursor:pointer}
   box-shadow:0 2px 8px rgba(70,52,12,.26), 0 0 0 2px rgba(255,255,255,.95);
 }
 .sum-pin.need{border-style:dashed}
+.sum-pin{position:relative}
+.sum-pin.intl::after{content:"";position:absolute;top:-3px;right:-3px;width:9px;height:9px;border-radius:50%;background:#3F7A52;border:1.5px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.28)}
+.sum-pin.us{background:#F2F0EB;border-color:#ABA69C;color:#A09A8F}
 .sum-pin.is-active{box-shadow:0 0 0 3px #fff, 0 0 0 6px rgba(201,162,39,.55), 0 3px 10px rgba(70,52,12,.3)}
 #map.small .sum-pin{transform:scale(.72)}
 .sum-wrap{background:none;border:0}
@@ -1153,7 +1156,7 @@ button{font-family:inherit;cursor:pointer}
     <div id="map"></div>
     <div class="map-head">
       <div class="map-title">
-        <b>87 所 · 36 文理 + 51 综合 · 20 夏校站点</b>
+        <b>87 所 · 36 文理 + 51 综合 · 20 夏校站点（国际生可申 9）</b>
         <span>数字＝各自榜单排名</span>
       </div>
       <div class="legend" id="legend"></div>
@@ -2074,6 +2077,7 @@ const state = {
   bio: null,
   sum: true,
   sumTier: null,
+  sumIntl: null,
   q: "",
   selected: null,
   compare: []
@@ -2254,7 +2258,7 @@ SCHOOLS.forEach(s=>{ s.bio = Object.keys(BIO).filter(k=>BIO[k].includes(s.id)); 
    tier "free" = 对所有录取者零费用（含住宿餐饮）
    tier "need" = 按需资助，最高可覆盖 100%（国际生同等可申） */
 const SUMMERS = [
-  {id:"rsi", zh:"RSI 科学研究暑期学院", en:"Research Science Institute", host:"MIT", city:"Cambridge", state:"Massachusetts",
+  {id:"rsi",i:1, zh:"RSI 科学研究暑期学院", en:"Research Science Institute", host:"MIT", city:"Cambridge", state:"Massachusetts",
    lat:42.3596, lng:-71.0831, tier:"free", span:"6 周",
    money:"对录取学生零费用：学费、住宿、餐饮全免（CEE 官方 FAQ）",
    who:"11 年级在读、项目开始时满 16 岁；美国学生 + 参与国国际学生（多数由本国机构提名/赞助，需先确认所在国是否参与）",
@@ -2262,7 +2266,7 @@ const SUMMERS = [
    points:["一周高强度 STEM 课程 + 五周 MIT/哈佛/波士顿医院实验室一对一科研","产出论文与正式答辩，录取率低于 2.5%（全球约 3000+ 申请、录取约 100 人）；⏰ 每年 12 月 9 日截止","国际名额约占 1/3，但按国家分配，中国大陆学生每年名额很少"],
    fit:"目标是顶级科研履历、且本国确有 RSI 通道的学生；只把它当保底会踩空。",
    url:"https://www.cee.org/programs/research-science-institute"},
-  {id:"tass-cornell", zh:"TASS 暑期研讨班（康奈尔站）", en:"Telluride Association Summer Seminar", host:"Cornell University", city:"Ithaca", state:"New York",
+  {id:"tass-cornell",i:1, zh:"TASS 暑期研讨班（康奈尔站）", en:"Telluride Association Summer Seminar", host:"Cornell University", city:"Ithaca", state:"New York",
    lat:42.4512, lng:-73.8912, tier:"free", span:"5 周",
    money:"全员全额奖学金：学费、书本、食宿、参访、设施费全免；可另申请差旅补助与“暑期工资替代”补助；⚠️ TASS 官方公告 2027 年暂停招生，恢复时间未定",
    who:"10 或 11 年级（国际学生仅限 10 年级申请）；年龄 15–17 岁；不看标化与成绩单",
@@ -2270,7 +2274,7 @@ const SUMMERS = [
    points:["每周研讨课 + 民主社群自治，写作量极大","选拔几乎只看文书，适合文科强、会写反思型文章的学生","同项目另有马里兰大学站，可填报志愿"],
    fit:"适合写作强、对权力与社会议题真有兴趣的 10 年级学生；国际生只能 10 年级申请，错过就没有第二次。",
    url:"https://tellurideassociation.org/our-programs/"},
-  {id:"tass-umd", zh:"TASS 暑期研讨班（马里兰站）", en:"Telluride Association Summer Seminar", host:"University of Maryland", city:"College Park", state:"Maryland",
+  {id:"tass-umd",i:1, zh:"TASS 暑期研讨班（马里兰站）", en:"Telluride Association Summer Seminar", host:"University of Maryland", city:"College Park", state:"Maryland",
    lat:38.9869, lng:-76.9426, tier:"free", span:"5 周",
    money:"同项目：全员全额奖学金，含学费、食宿、书本；差旅补助可申请；⚠️ TASS 官方公告 2027 年暂停招生，恢复时间未定",
    who:"10/11 年级，国际生仅限 10 年级；15–17 岁",
@@ -2278,7 +2282,7 @@ const SUMMERS = [
    points:["与康奈尔站同一申请、同一评审，按站点分配","近华盛顿特区，可顺带看博物馆与政策机构"],
    fit:"站点在申请时可表态，但最终由协会分配；两个站点的课程与强度基本一致。",
    url:"https://tellurideassociation.org/our-programs/"},
-  {id:"yygs", zh:"YYGS 耶鲁全球青年学者", en:"Yale Young Global Scholars", host:"Yale University", city:"New Haven", state:"Connecticut",
+  {id:"yygs",i:1, zh:"YYGS 耶鲁全球青年学者", en:"Yale Young Global Scholars", host:"Yale University", city:"New Haven", state:"Connecticut",
    lat:41.3135, lng:-72.9230, tier:"need", span:"2 周",
    money:"按需资助最高 100% 学费（$7,500/期），国际生与美国学生同等评审；2026 年对申请者满足了 99% 的资助请求；机票不含",
    who:"10/11 年级，全球招生；需在申请时同步提交资助申请，录取后不能再补",
@@ -2286,7 +2290,7 @@ const SUMMERS = [
    points:["耶鲁教授讲座 + 小班研讨 + Capstone 小组研究","国际生占比高，是“先体验美国课堂、再决定申请”的低风险选项","资助不含机票，实际自付通常是往返机票"],
    fit:"适合想先体验美国名校课堂、且需要资助的家庭；资助必须在申请时同步提交，录取后无法补申。",
    url:"https://globalscholars.yale.edu/tuition/financial-aid"},
-  {id:"ssp", zh:"SSP 暑期科学项目", en:"Summer Science Program", host:"New Mexico Tech（多校区）", city:"Socorro", state:"New Mexico",
+  {id:"ssp",i:1, zh:"SSP 暑期科学项目", en:"Summer Science Program", host:"New Mexico Tech（多校区）", city:"Socorro", state:"New Mexico",
    lat:34.0658, lng:-106.9054, tier:"need", span:"6 周",
    money:"承诺覆盖 100% 的“已证明需求”，含往返机票；家庭收入约 14 万美元以下通常可获全额或大额减免；另有 3000 美元“误工”津贴",
    who:"10/11 年级（项目开始前满 15 岁、结束未满 20 岁）；国际生可申请，需在截止日前拿到签证",
@@ -2294,7 +2298,7 @@ const SUMMERS = [
    points:["三人小组从零做真实科研：观测小行星轨道或合成药物分子","校区每年分布在科罗拉多、佐治亚、印第安纳、新墨西哥、北卡、俄克拉荷马、华盛顿特区等地","录取不看资助需求（need-blind），先录取再申资助"],
    fit:"适合确定读理工、想要一段完整科研经历的学生；国际生注意签证截止时间早于美国学生。",
    url:"https://ssp.org/fees-financial-aid/"},
-  {id:"mathcamp", zh:"Canada/USA Mathcamp", en:"Canada/USA Mathcamp", host:"Champlain College（营地每年轮换）", city:"Burlington", state:"Vermont",
+  {id:"mathcamp",i:1, zh:"Canada/USA Mathcamp", en:"Canada/USA Mathcamp", host:"Champlain College（营地每年轮换）", city:"Burlington", state:"Vermont",
    lat:44.4735, lng:-73.2045, tier:"need", span:"5 周",
    money:"国际生可获全额或部分奖学金，含差旅补助；美加家庭收入 10 万美元以下全免；录取不看是否申请资助",
    who:"13–19 岁，覆盖到大学入学前的夏天；需通过入学测试（两个月的开卷题集）",
@@ -2302,7 +2306,7 @@ const SUMMERS = [
    points:["自选课表，师生比约 4:1，学术强度接近大学数学系","每年换校园，2026 年在佛蒙特州伯灵顿","国际生约占 10–15%，签证由项目协助"],
    fit:"数学极强、愿意花两个月啃入学题集的学生；国际生全额奖学金按家庭情况个案评定，不设公式。",
    url:"https://mathcamp.org/admission/scholarships/"},
-  {id:"sumac", zh:"SUMaC 斯坦福数学营", en:"Stanford University Mathematics Camp", host:"Stanford University", city:"Stanford", state:"California",
+  {id:"sumac",i:1, zh:"SUMaC 斯坦福数学营", en:"Stanford University Mathematics Camp", host:"Stanford University", city:"Stanford", state:"California",
    lat:37.4300, lng:-122.1660, tier:"need", span:"3–4 周",
    money:"按需资助可覆盖全额或部分学费，明确对国际申请者开放；申请资助不影响录取",
    who:"10/11 年级；需具备读写数学证明的能力；住宿营仅 40 人",
@@ -2310,7 +2314,7 @@ const SUMMERS = [
    points:["线下住宿 40 人、线上 64 人，规模极小","课程非学分，纯数学兴趣导向","资助申请需提交家庭收入与资产证明（英文翻译件）"],
    fit:"数学方向明确、需要住宿营体验的学生；资助申请截止通常晚于录取申请一周。",
    url:"https://spcs.stanford.edu/programs/stanford-university-mathematics-camp-sumac"},
-  {id:"promys", zh:"PROMYS 青年数学家项目", en:"PROMYS", host:"Boston University", city:"Boston", state:"Massachusetts",
+  {id:"promys",i:1, zh:"PROMYS 青年数学家项目", en:"PROMYS", host:"Boston University", city:"Boston", state:"Massachusetts",
    lat:42.3505, lng:-71.1054, tier:"need", span:"6 周",
    money:"国际生资助为个案审核，可覆盖全额学费+食宿；另设 Breakout Fellowship（不分国籍的全额奖学金，每年 1 名）",
    who:"10/11 年级或刚毕业；需完成一套有难度的申请题",
@@ -2342,7 +2346,7 @@ const SUMMERS = [
    points:["全美最精选的免费科研之一，师生比 1:12 的极致资源","跨学科：从数学到历史都可选，学生自定研究题目","⏰ 2027 年 2 月 15 日截止"],
    fit:"想要跨学科自由度 + 教授一对一的科研型学生，录取率约 3%，须提前打磨研究计划。",
    url:"https://depts.ttu.edu/clarkscholars"},
-  {id:"ndls", zh:"NDLS 领导力研讨班", en:"Leadership Seminars", host:"University of Notre Dame", city:"Notre Dame", state:"Indiana",
+  {id:"ndls",i:1, zh:"NDLS 领导力研讨班", en:"Leadership Seminars", host:"University of Notre Dame", city:"Notre Dame", state:"Indiana",
    lat:41.7031, lng:-86.2389, tier:"free", span:"10 天",
    money:"全免：学费、住宿、餐饮全包（Notre Dame 官方）",
    who:"11—12 年级在读；国际学生可申（需提交 TOEFL/IELTS/Duolingo 成绩）；每年约 100—150 人",
@@ -2451,9 +2455,11 @@ const typeChips = document.getElementById("typeChips");
 });
 
 const sumChips = document.getElementById("sumChips");
-const SUM_COUNT = {free: SUMMERS.filter(p=>p.tier==="free").length, need: SUMMERS.filter(p=>p.tier==="need").length};
+const SUM_COUNT = {free: SUMMERS.filter(p=>p.tier==="free").length, need: SUMMERS.filter(p=>p.tier==="need").length, intl: SUMMERS.filter(p=>p.i).length};
 [
   {k:"all", label:"夏校 "+SUMMERS.length+" 项"},
+  {k:"intl", label:"国际生可申 "+SUM_COUNT.intl},
+  {k:"us", label:"美国专属 "+(SUMMERS.length-SUM_COUNT.intl)},
   {k:"free", label:"零费用 "+SUM_COUNT.free},
   {k:"need", label:"按需全奖 "+SUM_COUNT.need}
 ].forEach(o=>{
@@ -2464,7 +2470,10 @@ const SUM_COUNT = {free: SUMMERS.filter(p=>p.tier==="free").length, need: SUMMER
   b.onclick = ()=>{
     if (o.k === "all"){
       state.sum = !state.sum;
-      if (!state.sum) state.sumTier = null;
+      if (!state.sum){ state.sumTier = null; state.sumIntl = null; }
+    } else if (o.k==="intl" || o.k==="us"){
+      state.sum = true;
+      state.sumIntl = state.sumIntl===o.k ? null : o.k;
     } else {
       state.sum = true;
       state.sumTier = state.sumTier===o.k ? null : o.k;
@@ -2514,7 +2523,10 @@ function syncChips(){
   typeChips.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on", c.dataset.ty===state.type));
   bioChips.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on", c.dataset.b===state.bio));
   sumChips.querySelectorAll(".chip").forEach(c=>{
-    const on = c.dataset.s==="all" ? state.sum : (state.sum && state.sumTier===c.dataset.s);
+    const k = c.dataset.s;
+    const on = k==="all" ? state.sum
+      : (k==="intl" || k==="us") ? (state.sum && state.sumIntl===k)
+      : (state.sum && state.sumTier===k);
     c.classList.toggle("on", on);
   });
   document.querySelectorAll("#aidChips .chip").forEach(c=>c.classList.toggle("on", c.dataset.a===state.aid));
@@ -2568,8 +2580,12 @@ lgBio.innerHTML = '<i style="background:#35507F;border-radius:50%"></i><i style=
 legend.appendChild(lgBio);
 const lgSum = document.createElement("div");
 lgSum.className = "lg";
-lgSum.innerHTML = '<i style="background:#FFFCF0;border:1.5px solid #C9A227;border-radius:50%"></i>夏 = 国际生可获全额资助的夏校';
+lgSum.innerHTML = '<i style="background:#FFFCF0;border:1.5px solid #C9A227;border-radius:50%"></i>夏校 · 实线=零费用，虚线=按需全奖';
 legend.appendChild(lgSum);
+const lgSumI = document.createElement("div");
+lgSumI.className = "lg";
+lgSumI.innerHTML = '<i style="background:#3F7A52;border-radius:50%"></i>绿角标=国际生可申 · 灰=美国身份专属';
+legend.appendChild(lgSumI);
 
 /* ---------- filtering ---------- */
 function matches(s){
@@ -2664,12 +2680,12 @@ SUMMERS.forEach(p=>{
   const m = L.marker([p.lat,p.lng],{
     icon: L.divIcon({
       className:"sum-wrap",
-      html:'<div class="sum-pin'+(p.tier==="need"?" need":"")+'">夏</div>',
+      html:'<div class="sum-pin'+(p.tier==="need"?" need":"")+(p.i?" intl":" us")+'">夏</div>',
       iconSize:[24,24], iconAnchor:[12,12]
     }),
     riseOnHover:true, keyboard:false
   });
-  m.bindTooltip(p.zh+" · "+SUM_TIER[p.tier].label, {direction:"top", offset:[0,-14]});
+  m.bindTooltip(p.zh+" · "+SUM_TIER[p.tier].label+(p.i?" · ✅国际生可申":" · 美国身份专属"), {direction:"top", offset:[0,-14]});
   m.on("click", ()=> openSummer(p.id));
   sumMarkers[p.id] = m;
 });
@@ -2691,8 +2707,9 @@ window.addEventListener("resize", ()=> map.invalidateSize({animate:false}));
 
 /* ---------- render list ---------- */
 const listEl = document.getElementById("schoolList");
+function sumMatch(p){ return (!state.sumTier || p.tier===state.sumTier) && (!state.sumIntl || ((state.sumIntl==="intl") === !!p.i)); }
 function render(){
-  const onlySum = !!state.sumTier;
+  const onlySum = !!(state.sumTier || state.sumIntl);
   const visible = onlySum ? [] : SCHOOLS.filter(matches);
   listEl.innerHTML = "";
   let lastType = null;
@@ -2723,7 +2740,7 @@ function render(){
     listEl.appendChild(b);
   });
   document.getElementById("resultCount").textContent = onlySum
-    ? "夏校 "+SUMMERS.filter(p=>p.tier===state.sumTier).length+" 项（学校投影已隐藏）"
+    ? "夏校 "+SUMMERS.filter(sumMatch).length+" 项（学校投影已隐藏）"
     : "共 "+visible.length+" 所" + (visible.length===SCHOOLS.length? "" : " / "+SCHOOLS.length);
   Object.entries(markers).forEach(([id,m])=>{
     const s = SCHOOLS.find(x=>x.id===id);
@@ -2732,17 +2749,17 @@ function render(){
   });
 
   /* 夏校分组 */
-  const sums = SUMMERS.filter(p=>state.sum && (!state.sumTier || p.tier===state.sumTier));
+  const sums = SUMMERS.filter(p=>state.sum && sumMatch(p));
   Object.entries(sumMarkers).forEach(([id,m])=>{
     const p = SUMMERS.find(x=>x.id===id);
-    const on = state.sum && (!state.sumTier || p.tier===state.sumTier);
+    const on = state.sum && sumMatch(p);
     if (on) { if(!map.hasLayer(m)) m.addTo(map); }
     else if (map.hasLayer(m)) map.removeLayer(m);
   });
   if (sums.length){
     const head = document.createElement("div");
     head.className = "group-head sum";
-    head.innerHTML = "夏校 <em>Summer Programs · 国际生全额资助</em><span>"+sums.length+" 项</span>";
+    head.innerHTML = "夏校 <em>Summer Programs · 免费与全额资助</em><span>"+sums.length+" 项</span>";
     listEl.appendChild(head);
     sums.forEach(p=>{
       const b = document.createElement("button");
@@ -2750,7 +2767,7 @@ function render(){
       b.innerHTML =
         '<span class="rk sum">夏</span>'+
         '<span class="meta"><span class="cn">'+p.zh+'</span><span class="en">'+p.en+'</span>'+
-        '<span class="loc">'+p.host+' · '+SUM_TIER[p.tier].label+'</span></span>'+
+        '<span class="loc">'+p.host+' · '+SUM_TIER[p.tier].label+(p.i?' · <b style="color:#3F7A52">国际生可申</b>':' · <span style="color:#A09A8F">美国专属</span>')+'</span></span>'+
         '<span class="dot" style="background:'+SUM_TIER[p.tier].hex+'"></span>';
       b.onclick = ()=> openSummer(p.id);
       listEl.appendChild(b);
@@ -2860,14 +2877,16 @@ function openSummer(id){
   sumPanel.innerHTML =
    '<div class="d-top">'+
      '<button class="d-close" id="sClose" aria-label="关闭">×</button>'+
-     '<div class="d-rank"><span class="badge sum">'+SUM_TIER[p.tier].label+'</span><span class="badge plain">'+p.span+'</span></div>'+
+     '<div class="d-rank"><span class="badge sum">'+SUM_TIER[p.tier].label+'</span><span class="badge plain">'+p.span+'</span><span class="badge plain" style="border-color:'+(p.i?'#3F7A52':'#A09A8F')+';color:'+(p.i?'#3F7A52':'#8E877D')+'">'+(p.i?'国际生可申':'美国身份专属')+'</span></div>'+
      '<h2 class="d-name">'+p.zh+'</h2>'+
      '<p class="d-en">'+p.en+' <span class="ty-tag sum">夏校</span></p>'+
      '<div class="d-loc">'+
        '<div><i style="background:#C9A227"></i>'+p.host+' · '+p.city+' · '+p.state+'</div>'+
      '</div>'+
      '<div class="aid-note '+(p.tier==="free"?"blind":"")+'"><b>'+(p.tier==="free"?"零费用":"按需全奖")+'</b><span>'+
-        (p.tier==="free" ? "所有录取者免学费与食宿，不看国籍" : "按需资助，最高可覆盖 100% 费用；国际生同等可申")+'</span></div>'+
+        (p.tier==="free"
+          ? (p.i ? "所有录取者免学费与食宿——国际生录取同样全免" : "对美国身份录取者免费——本项目不收国际生")
+          : (p.i ? "按需资助，最高可覆盖 100% 费用；国际生同等可申" : "按需资助；本项目不收国际生"))+'</span></div>'+
    '</div>'+
    '<div class="d-body">'+
      '<div class="sec"><h3><b>01</b>项目内容</h3>'+
@@ -2973,7 +2992,7 @@ document.getElementById("modal").addEventListener("click", e=>{ if(e.target.id==
 /* ---------- misc controls ---------- */
 document.getElementById("q").addEventListener("input", e=>{ state.q = e.target.value.trim(); render(); });
 document.getElementById("resetBtn").onclick = ()=>{
-  state.region=null; state.tag=null; state.aid=null; state.type=null; state.bio=null; state.sum=true; state.sumTier=null; state.q=""; document.getElementById("q").value="";
+  state.region=null; state.tag=null; state.aid=null; state.type=null; state.bio=null; state.sum=true; state.sumTier=null; state.sumIntl=null; state.q=""; document.getElementById("q").value="";
   syncChips(); render();
 };
 document.getElementById("fitBtn").onclick = ()=>{ map.flyToBounds(schoolBounds, {padding:[46,46], duration:.8}); };
