@@ -1145,7 +1145,7 @@ button{font-family:inherit;cursor:pointer}
     <div class="school-list" id="schoolList"></div>
     <details class="disclaimer">
       <summary>口径与免责说明（点击展开）</summary>
-      排名口径：文理学院用 U.S. News 2027 National Liberal Arts Colleges，综合大学用 2027 National Universities（均 2026-09 发布），“并列”为名次并列；规模与排名属两类榜单，不可横向比较。★ = 对国际生 Need-blind 且全额；「按需全奖」= Need-aware 但满足 100% 需求；「无按需资助」= 官方不向国际生提供按需资助。未标注≠无资助，以官网为准。<br>资助两维度：①录取看不看钱——Need-blind（盲审，申资助不影响录取）vs Need-aware（需求敏感，申资助会降低录取率）；②录取后给不给够——Full-need met（100% 满足需求）vs 部分/不承诺。<b>申请时点：need-based 资助（★及按需全奖类）一律须与入学申请同步提交（CSS Profile 等，截止≈申请截止），录取后再申基本不受理；Merit 奖学金多数随申请自动考虑，少数大额项目（范德堡/华大圣路易斯/杜克/埃默里/UVA/UNC/俄亥俄州立等）需单独申请或高中校方提名。</b><br>生物强项分三档（研究型 / 临床·医工 / 生态·海洋）为编辑判断，依据专业布局、科研平台与升学走向，非官方排名；一校可占多档。<br>夏校口径（2026-11 核实官网）：<b>零费用</b>＝所有录取者免学费食宿；<b>按需全奖</b>＝按需资助最高覆盖 100%，国际生同等可申。仅限美国公民/绿卡、故未收录：MITES、Anson L. Clark Scholars（德州理工）、NIH 暑期项目。PROMYS 国际生资助为个案审核、不保证全额，已单独标注。营地/站点每年可能变动，报名前请核对官网当年信息。
+      排名口径：文理学院用 U.S. News 2027 National Liberal Arts Colleges，综合大学用 2027 National Universities（均 2026-09 发布），“并列”为名次并列；规模与排名属两类榜单，不可横向比较。★ = 对国际生 Need-blind 且全额；「按需全奖」= Need-aware 但满足 100% 需求；「无按需资助」= 官方不向国际生提供按需资助；「国际生零资助」= 官方明确国际生无资格获得任何大学资助（含 merit），按全自费预算。未标注≠无资助，以官网为准。<br>资助两维度：①录取看不看钱——Need-blind（盲审，申资助不影响录取）vs Need-aware（需求敏感，申资助会降低录取率）；②录取后给不给够——Full-need met（100% 满足需求）vs 部分/不承诺。<b>申请时点：need-based 资助（★及按需全奖类）一律须与入学申请同步提交（CSS Profile 等，截止≈申请截止），录取后再申基本不受理；Merit 奖学金多数随申请自动考虑，少数大额项目（范德堡/华大圣路易斯/杜克/埃默里/UVA/UNC/俄亥俄州立等）需单独申请或高中校方提名。</b><br>生物强项分三档（研究型 / 临床·医工 / 生态·海洋）为编辑判断，依据专业布局、科研平台与升学走向，非官方排名；一校可占多档。<br>夏校口径（2026-11 核实官网）：<b>零费用</b>＝所有录取者免学费食宿；<b>按需全奖</b>＝按需资助最高覆盖 100%，国际生同等可申。仅限美国公民/绿卡、故未收录：MITES、Anson L. Clark Scholars（德州理工）、NIH 暑期项目。PROMYS 国际生资助为个案审核、不保证全额，已单独标注。营地/站点每年可能变动，报名前请核对官网当年信息。
     </details>
   </aside>
 
@@ -2122,7 +2122,7 @@ const AID = {
   scripps:{t:"need",n:"满足 100% 需求；另有自动考虑的 merit 奖学金 $15,000–$30,000/年。"},
   spelman:{t:"",n:"资助以 need-based 与校内奖学金为主，是否满足国际生 100% 需求请向招生办核实。"}
 };
-const AID_LABEL = {blind:"全奖 · 盲录", need:"按需全奖", merit:"大额奖学金", partial:"部分资助", none:"无按需资助", "":""};
+const AID_LABEL = {blind:"全奖 · 盲录", need:"按需全奖", merit:"大额奖学金", partial:"部分资助", none:"无按需资助", zero:"国际生零资助", "":""};
 
 /* 综合大学资助（同上口径） */
 const AID_U = {
@@ -2146,42 +2146,43 @@ const AID_U = {
   vanderbilt:{t:"need",n:"满足 100% 需求；另有 Cornelius Vanderbilt Scholarship（merit 全奖，含学费+暑期资助），需单独申请。"},
   washu:{t:"need",n:"满足 100% 需求；国际生 Need-aware，名额有限。"},
   emory:{t:"need",n:"满足 100% 需求；Emory Scholars 为全额 merit 项目（需校内提名），国际生可争取；转学不适用。"},
-  georgetown:{t:"need",n:"满足 100% 需求；国际生 Need-aware，资助名额有限。"},
-  berkeley:{t:"none",n:"官方明确：国际生不能获得联邦、州及校内按需资助，需自筹全额（一年总花费约 $80,000 起）。"},
-  ucla:{t:"none",n:"官方明确：不向非美国公民/绿卡本科生提供奖学金或资助，需证明每年约 $80,000 资金。"},
-  ucsd:{t:"none",n:"UC 系统口径一致：国际生无按需与校内资助，需自筹全额。"},
-  cmu:{t:"none",n:"官方明确：资助仅面向美国公民、绿卡与 DACA 学生，国际生须自担全部费用。"},
+  georgetown:{t:"partial",n:"对国际生仅极有限 need-based 名额（官网口径 extremely limited，非100%需求保证），多数国际生按全自费录取。"},
+  berkeley:{t:"zero",n:"官方明确：国际生不能获得联邦、州及校内按需资助，需自筹全额（一年总花费约 $80,000 起）；唯一例外：Regents' & Chancellor's Scholarship 自动考虑所有申请者（含国际生，金额不等）。"},
+  ucla:{t:"zero",n:"官方明确：不向非美国公民/绿卡本科生提供奖学金或资助，需证明每年约 $80,000 资金。"},
+  ucsd:{t:"zero",n:"UC 系统口径一致：国际生无按需与校内资助，需自筹全额。"},
+  cmu:{t:"zero",n:"官方明确：资助仅面向美国公民、绿卡与 DACA 学生，国际生须自担全部费用。"},
   gatech:{t:"none",n:"公立口径：国际生无按需资助，仅可争取少量外部或院系奖学金。"},
   michigan:{t:"partial",n:"国际生不符合联邦/州及多数校内按需资助，只有少量 merit；需自筹全额。"},
   uva:{t:"partial",n:"国际生按州外标准审核，资助名额极少，不承诺满足全额需求。"},
   unc:{t:"partial",n:"国际生基本无按需资助，可争取 Morehead-Cain 等少数 merit 项目。"},
   usc:{t:"merit",n:"官方口径：国际生无按需资助；但有 Trustee（全学费）、Presidential 等 merit 奖学金，需申请时一并提交。"},
-  bostoncollege:{t:"need",n:"满足 100% 需求；国际生 Need-aware，资助名额有限，需提交 CSS Profile。"},
+  bostoncollege:{t:"merit",n:"need-based 仅面向公民/绿卡，国际生无资格；可竞争 Presidential Scholarships 全额学费 merit（每年约15个名额，基于入学申请材料评选，无单独申请）。"},
   nyu:{t:"need",n:"国际生 Need-aware；NYU Promise 对家庭年收入低于 10 万美元的新生免学费（国际生适用，以官网当年口径为准），其余按需资助名额有限。"},
   tufts:{t:"need",n:"满足 100% 需求；国际生 Need-aware，资助名额有限，需申请时同步提交。"},
-  bu:{t:"need",n:"满足 100% 需求（录取即承诺，无贷款）；国际生 Need-aware，需申请时一并申请。"},
-  ucdavis:{t:"none",n:"UC 系统口径一致：国际生无按需与校内资助，需自筹全额（约 $78,000/年）。"},
-  uci:{t:"none",n:"UC 系统口径一致：国际生无按需与校内资助，需自筹全额（约 $78,000/年）。"},
+  bu:{t:"merit",n:"need-based 不向国际生开放（仅公民/绿卡，极个别政府合作机构例外）；merit 随申请自动考虑（12月1日前递交），近年国际生每年约200人获奖、平均约3.5万美元/年。"},
+  ucdavis:{t:"zero",n:"UC 系统口径一致：国际生无按需与校内资助，需自筹全额（约 $78,000/年）。"},
+  uci:{t:"zero",n:"UC 系统口径一致：国际生无按需与校内资助，需自筹全额（约 $78,000/年）。"},
   uf:{t:"none",n:"公立口径：国际生无按需资助，可争取少量 merit，需自筹大部分费用。"},
   uiuc:{t:"none",n:"公立口径：国际生无按需资助，仅有少量院系 merit 奖学金，需自筹全额。"},
   utaustin:{t:"none",n:"公立口径：国际生无按需资助，需自筹全额；少数 merit 机会竞争激烈。"},
   wisconsin:{t:"none",n:"公立口径：国际生无按需资助，需自筹全额（约 $60,000/年）。"},
-  wakeforest:{t:"need",n:"满足 100% 需求；国际生 Need-aware，名额有限，需 CSS Profile。"},
-  northeastern:{t:"need",n:"满足 100% 需求；国际生 Need-aware，名额有限，Co-op 收入不计入资助核算。"},
-  villanova:{t:"need",n:"满足 100% 需求；国际生 Need-aware，需申请时同步提交 CSS Profile。"},
-  casewestern:{t:"need",n:"满足 100% 需求；国际生 Need-aware，名额有限。"},
+  wakeforest:{t:"merit",n:"官网明示：不向国际生提供任何 need-based 资助；国际生可竞争多个全额 merit（Carswell / Gordon / Reynolds / Stamps），随入学申请自动考虑，无需单独材料。"},
+  northeastern:{t:"merit",n:"官网明示：国际生无资格获得任何 need-based 资助；merit 随录取自动发放（International Scholars Award 最高2.8万美元/年），Co-op 实习收入不计入资助核算。"},
+  villanova:{t:"partial",n:"国际新生可申请有限 need-based（名额有限、不保证满足）；merit（Presidential Scholarship 全额学费×8学期）与公民同场竞争，随申请自动考虑。"},
+  casewestern:{t:"partial",n:"向国际新生提供有限 need-based（limited amount，非100%保证）；另有专项奖学金竞赛（Scholarship Competitions）需单独申请。"},
   lehigh:{t:"need",n:"满足 100% 需求；国际生 Need-aware（候补名单阶段转 need-aware）。"},
   ohiostate:{t:"partial",n:"国际生无按需资助，但可争取国际生 merit 奖学金（如 ICSP 部分减免至全奖），竞争激烈。"},
   rutgers:{t:"none",n:"公立口径：国际生无按需资助，需自筹全额。"},
-  ucsb:{t:"none",n:"UC 系统口径一致：国际生无按需与校内资助，需自筹全额（约 $80,000/年）。"},
+  ucsb:{t:"zero",n:"UC 系统口径一致：国际生无按需与校内资助，需自筹全额（约 $80,000/年）。"},
   umd:{t:"none",n:"公立口径：国际生无按需资助，仅有少量 merit，需自筹全额。"},
-  rochester:{t:"need",n:"满足 100% 需求、资助无贷款；国际生 Need-aware，名额有限。"},
-  uwashington:{t:"none",n:"公立口径：国际生无按需资助，需自筹全额（约 $65,000/年）。"}
+  rochester:{t:"partial",n:"官网明示国际生可申请 need-based，但名额与额度有限，非100%需求保证；另有大额 merit（如国际学生专项奖）需单独申请。"},
+  uwashington:{t:"zero",n:"公立口径：国际生无按需资助资格，Purple & Gold 等校级 merit 原则上不向国际新生开放——按官方口径视为零资助，需自筹全额（约 $65,000/年）。"}
 };
 /* 资助申请时点：sync=须与入学申请同步提交（need-based 默认） auto=随申请自动考虑 sep=need随申请同步+大额merit需单独申请/提名 na=无可申 */
 const AID_W = {
   vanderbilt:"sep", washu:"sep", duke:"sep", emory:"sep",
-  uva:"sep", unc:"sep", ohiostate:"sep"
+  uva:"sep", unc:"sep", ohiostate:"sep",
+  georgetown:"sync", villanova:"sync", rochester:"sync", casewestern:"sep"
 };
 const AID_W_LABEL = {
   sync:"⏱ 申请时点：须与入学申请同步提交资助材料（CSS Profile 等，截止≈申请截止），录取后再申基本不受理",
@@ -2193,7 +2194,7 @@ SCHOOLS.forEach(s=>{ s.type = s.type || "lac"; });
 UNIS.forEach(s=>{ s.type = "u"; });
 UNIS.forEach(s=>SCHOOLS.push(s));
 SCHOOLS.forEach(s=>{ var a=(s.type==="u" ? AID_U[s.id] : AID[s.id]) || {t:"",n:""};
-  s.aid = {t:a.t, n:a.n, w: AID_W[s.id] || (a.t==="blind"||a.t==="need" ? "sync" : a.t==="none"||a.t==="" ? "na" : "auto")}; });
+  s.aid = {t:a.t, n:a.n, w: AID_W[s.id] || (a.t==="blind"||a.t==="need" ? "sync" : a.t==="none"||a.t==="zero"||a.t==="" ? "na" : "auto")}; });
 
 /* 生物强项三档（编辑判断，非官方排名）
    research = 研究型生物学（冲 PhD）
@@ -2396,13 +2397,17 @@ const AID_COUNT = {
   full: SCHOOLS.filter(s=>s.aid.t==="blind"||s.aid.t==="need").length,
   blind: SCHOOLS.filter(s=>s.aid.t==="blind").length,
   merit: SCHOOLS.filter(s=>s.aid.t==="merit").length,
-  none: SCHOOLS.filter(s=>s.aid.t==="none").length
+  partial: SCHOOLS.filter(s=>s.aid.t==="partial").length,
+  none: SCHOOLS.filter(s=>s.aid.t==="none").length,
+  zero: SCHOOLS.filter(s=>s.aid.t==="zero").length
 };
 [
   {k:"full", label:"★ 全额资助 "+AID_COUNT.full+" 所"},
   {k:"blind", label:"Need-blind "+AID_COUNT.blind+" 所"},
   {k:"merit", label:"大额奖学金 "+AID_COUNT.merit+" 所"},
-  {k:"none", label:"无按需资助 "+AID_COUNT.none+" 所"}
+  {k:"partial", label:"部分资助 "+AID_COUNT.partial+" 所"},
+  {k:"none", label:"无按需资助 "+AID_COUNT.none+" 所"},
+  {k:"zero", label:"零资助 "+AID_COUNT.zero+" 所"}
 ].forEach(o=>{
   const b = document.createElement("button");
   b.className = "chip aid";
@@ -2446,7 +2451,9 @@ function matches(s){
   if (state.aid === "full" && !(s.aid.t==="blind" || s.aid.t==="need")) return false;
   if (state.aid === "blind" && s.aid.t !== "blind") return false;
   if (state.aid === "merit" && s.aid.t !== "merit") return false;
+  if (state.aid === "partial" && s.aid.t !== "partial") return false;
   if (state.aid === "none" && s.aid.t !== "none") return false;
+  if (state.aid === "zero" && s.aid.t !== "zero") return false;
   if (state.q){
     const hay = (s.zh+" "+s.en+" "+s.city+" "+s.state+" "+(s.type==="u"?"综合大学":"文理学院")+" "+s.majors.join(" ")+" "+s.tags.join(" ")+" "+
       s.bio.map(k=>BIO_TIER[k].label).join(" ")+" "+
@@ -2648,7 +2655,8 @@ function selectSchool(id, fly){
         (s.aid.t==="blind" ? "Need-blind 盲审 · 申资助不影响录取 · 录取后 100% 满足需求（Full-need met）" :
          s.aid.t==="need" ? "Need-aware · 申资助影响录取 · 录取后 100% 满足需求（Full-need met）" :
          s.aid.t==="merit" ? "Merit 优秀奖学金为主 · 凭成绩/才能竞争，不看家境" :
-         s.aid.t==="none" ? "无按需资助 · 需自筹全额（或外部奖学金）" : "部分资助 · 无法承诺满足 100% 需求")+
+         s.aid.t==="zero" ? "国际生零资助 · 官方明确不提供任何大学资助（含 merit），按全自费预算" :
+         s.aid.t==="none" ? "无按需资助 · 需自筹全额（个别学校有极窄 merit 通道，以官网为准）" : "部分资助 · 无法承诺满足 100% 需求")+
         '</span><span class="aid-w">'+AID_W_LABEL[s.aid.w]+'</span></div>' : '')+
    '</div>'+
    '<div class="d-body">'+
@@ -2809,7 +2817,8 @@ function openModal(){
           (s.aid.t==="blind"?"Need-blind，不看钱录人；100% 满足需求<br>资助须随申请同步提交":
            s.aid.t==="need"?"Need-aware，申资助影响录取；100% 满足需求<br>资助须随申请同步提交":
            s.aid.t==="merit"?"Merit 奖学金为主，随申请自动考虑":
-           s.aid.t==="none"?"无按需资助，需自筹全额":"仅部分资助，需自筹大头")+'</span>'
+           s.aid.t==="zero"?"国际生零资助：官方明确不提供任何资助，按全自费预算":
+           s.aid.t==="none"?"无按需资助，需自筹全额（极窄 merit 例外通道）":"仅部分资助，需自筹大头")+'</span>'
         : '未标注')],
     ["特色标签", list.map(s=>s.tags.join(" / "))],
     ["核心专业", list.map(s=>s.majors.join("、"))],
