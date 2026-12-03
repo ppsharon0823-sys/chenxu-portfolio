@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>美国本科选校地图 · 文理学院 + 综合大学 Top 30</title>
+<title>美国本科选校地图 · 文理学院 + 综合大学 Top 50</title>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
 <style>/* required styles */
 
@@ -1105,9 +1105,9 @@ button{font-family:inherit;cursor:pointer}
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <div class="brand">
-      <div class="kicker">U.S. News 2027 · 66 Schools</div>
+      <div class="kicker">U.S. News 2027 · 86 Schools</div>
       <h1>美国本科<br><em>互动选校地图</em></h1>
-      <p>36 所文理学院 + 30 所综合大学（2027 U.S. News 两榜并列）。圆形 = 文理学院，圆角方点 = 综合大学；带 <b style="color:#8A6A16">★</b> 者为对国际生 Need-blind 且全额资助。</p>
+      <p>36 所文理学院 + 50 所综合大学（2027 U.S. News 两榜并列）。圆形 = 文理学院，圆角方点 = 综合大学；带 <b style="color:#8A6A16">★</b> 者为对国际生 Need-blind 且全额资助。</p>
     </div>
     <div class="searchbox">
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><circle cx="7" cy="7" r="4.6"/><path d="M10.6 10.6L14 14"/></svg>
@@ -1601,7 +1601,7 @@ fit:"适合认同黑人女性领导力传统、想做医学或公共事务方向
 ];
 
 /* ============================================================
-   2027 U.S. News 全美综合大学 Top 30（含并列，共 30 校）
+   2027 U.S. News 全美综合大学 Top 50（含并列，共 50 校）
    ============================================================ */
 const UNIS = [
 {id:"mit",type:"u",zh:"麻省理工学院",en:"Massachusetts Institute of Technology",city:"Cambridge",state:"Massachusetts",stateCode:"MA",region:"ne",lat:42.3601,lng:-71.0942,rank:1,tie:false,size:4561,site:"https://www.mit.edu",
@@ -1872,7 +1872,196 @@ highlights:["六个本科学院各设人文核心课程（college system），�
 "校园临海，气候常年温和。"],
 majors:["生物学","计算机科学","工程","经济学","心理学","海洋科学","政治学","视觉艺术"],
 area:"位于拉霍亚，圣地亚哥北郊海滨；生物科技产业与海滩资源兼具，公共交通较弱。",
-fit:"喜欢海滨气候与理工方向、能适应超大课规模的学生。"}
+fit:"喜欢海滨气候与理工方向、能适应超大课规模的学生。"},
+
+{id:"bostoncollege",type:"u",zh:"波士顿学院",en:"Boston College",city:"Chestnut Hill",state:"Massachusetts",stateCode:"MA",region:"ne",lat:42.3355,lng:-71.1685,rank:31,tie:true,size:9400,site:"https://www.bc.edu",
+tags:["商科·经济","写作·传媒","小镇静谧"],
+highlights:["耶稣会传统，核心课程含哲学与神学，强调全人教育与社会责任。",
+"Carroll 管理学院本科商科口碑强，金融与会计毕业生就业好。",
+"校园为哥特复兴风格，位于栗树山，距波士顿市中心约 20 分钟地铁。"],
+majors:["金融","会计","经济学","传播学","心理学","生物学","政治学","计算机科学"],
+area:"位于波士顿西郊栗树山，Green Line 直达市区；兼具郊区校园与大城市实习资源。",
+fit:"适合目标商科/金融、希望保留人文底色、喜欢 Jesuit 社区氛围的学生。"},
+
+{id:"nyu",type:"u",zh:"纽约大学",en:"New York University",city:"New York",state:"New York",stateCode:"NY",region:"ny",lat:40.7295,lng:-73.9965,rank:31,tie:true,size:29400,site:"https://www.nyu.edu",
+tags:["城市资源","商科·经济","艺术·音乐","国际事务","写作·传媒"],
+highlights:["校园即城市：主校区沿格林尼治村展开，无传统围墙，Stern 商学院与 Tisch 艺术学院全球顶尖。",
+"电影、戏剧、游戏设计、金融、数据科学均强，实习机会密度全美顶级。",
+"NYU Promise：家庭年收入低于 10 万美元的新生免学费（含国际生，以官网当年口径为准）。"],
+majors:["金融","经济学","电影与电视","戏剧","数据科学","计算机科学","国际关系","市场营销"],
+area:"位于曼哈顿下城，消费与生活成本全美最高档；真正的『学校在城市里』体验。",
+fit:"适合自驱极强、目标明确（商科/艺术/传媒）、家庭经济可承受或符合免学费条件的学生。"},
+
+{id:"tufts",type:"u",zh:"塔夫茨大学",en:"Tufts University",city:"Medford",state:"Massachusetts",stateCode:"MA",region:"ne",lat:42.4080,lng:-71.1190,rank:31,tie:true,size:6800,site:"https://www.tufts.edu",
+tags:["国际事务","理工·工程","医学预科","小镇静谧"],
+highlights:["弗莱彻法律与外交学院带动本科国际事务氛围，『全球公民』是鲜明标签。",
+"外交、生物、计算机与工程强，与哈佛、MIT 有交叉注册协议。",
+"位于梅德福山坡，可眺望波士顿天际线，校园氛围友好轻松。"],
+majors:["国际关系","生物学","计算机科学","工程","经济学","心理学","儿童研究","环境科学"],
+area:"距波士顿市区 20 分钟，介于市区与郊区之间；与周边高校资源共享度高。",
+fit:"适合目标外交/国际组织/跨学科方向、希望轻松氛围的学生。"},
+
+{id:"bu",type:"u",zh:"波士顿大学",en:"Boston University",city:"Boston",state:"Massachusetts",stateCode:"MA",region:"ne",lat:42.3505,lng:-71.1054,rank:34,tie:true,size:18400,site:"https://www.bu.edu",
+tags:["城市资源","商科·经济","医学预科","写作·传媒"],
+highlights:["沿联邦大道一字排开的『线性校园』，贯穿波士顿大学城核心区。",
+"传媒（COM）、酒店管理、生物医学工程与精算强；海外项目规模大。",
+"2027 榜单上升 8 位，录取竞争逐年加剧。"],
+majors:["传媒","生物医学工程","经济学","心理学","国际关系","精算科学","计算机科学","酒店管理"],
+area:"位于 Fenway-Allston 区，地铁绿线贯穿，与伯克利音乐学院同城；生活便利、成本较高。",
+fit:"适合喜欢大城市、目标传媒/生医工/商科、需要学校『托底感』的学生。"},
+
+{id:"ucdavis",type:"u",zh:"加州大学戴维斯分校",en:"University of California, Davis",city:"Davis",state:"California",stateCode:"CA",region:"we",lat:38.5382,lng:-121.7617,rank:34,tie:true,size:31100,site:"https://www.ucdavis.edu",
+tags:["理工·工程","环境·户外","医学预科","小镇静谧"],
+highlights:["农学、兽医、环境科学与食品科学全美顶级，校园自带农场与植物园。",
+"自行车之城，校园大而平坦，骑行文化浓郁。",
+"UC 系统中氛围最友好松弛的一所，转专业相对容易。"],
+majors:["生物学","农业与环境科学","兽医预科","心理学","经济学","计算机科学","食品科学","环境政策"],
+area:"位于戴维斯大学城，距萨克拉门托 20 分钟、旧金山 1.5 小时；安全安静的典型大学城。",
+fit:"适合生物/环境/农食方向、喜欢松弛氛围与骑行生活的学生。"},
+
+{id:"uci",type:"u",zh:"加州大学尔湾分校",en:"University of California, Irvine",city:"Irvine",state:"California",stateCode:"CA",region:"we",lat:33.6405,lng:-117.8443,rank:34,tie:true,size:28600,site:"https://www.uci.edu",
+tags:["理工·工程","城市资源","医学预科"],
+highlights:["犯罪学、计算机、生物与护理强，年轻但上升极快的 UC 校区。",
+"位于规划城市尔湾，治安与学区常年位居全美前列。",
+"亚裔学生比例高，周边亚裔生活配套完善。"],
+majors:["计算机科学","生物学","护理","犯罪学","心理学","经济学","工程","公共卫生"],
+area:"尔湾为南加州知名规划新城，社区整洁安全，距洛杉矶约 1 小时车程；实习偏向橙县产业。",
+fit:"适合计算机/生物/护理方向、重视安全与亚裔社区支持的学生。"},
+
+{id:"uf",type:"u",zh:"佛罗里达大学",en:"University of Florida",city:"Gainesville",state:"Florida",stateCode:"FL",region:"so",lat:29.6436,lng:-82.3549,rank:34,tie:true,size:34500,site:"https://www.ufl.edu",
+tags:["理工·工程","商科·经济","小镇静谧"],
+highlights:["公立旗舰中的性价比之王：学费低、排名高，工科与商科均衡强。",
+"体育氛围狂热（Gator 橄榄球），学生生活丰富。",
+" Honors 项目资源密集，本科生科研机会多。"],
+majors:["工程","商科","生物学","心理学","计算机科学","新闻传播","体育管理","农业科学"],
+area:"位于盖恩斯维尔大学城，佛州中北部；气候炎热，生活成本低，离奥兰多约 2 小时。",
+fit:"适合预算敏感（国际生学费相对低）、想要公立大校资源与体育氛围的学生。"},
+
+{id:"uiuc",type:"u",zh:"伊利诺伊大学香槟分校",en:"University of Illinois Urbana-Champaign",city:"Urbana-Champaign",state:"Illinois",stateCode:"IL",region:"mw",lat:40.1020,lng:-88.2272,rank:34,tie:true,size:35400,site:"https://www.illinois.edu",
+tags:["理工·工程","商科·经济","小镇静谧","联盟资源"],
+highlights:["工科殿堂：计算机、电子、土木、机械均居全美前列，硅谷人才输送大户。",
+" Gies 商学院与会计学名声响亮，CS 录取竞争激烈。",
+"玉米地中的双子城，生活成本低，中国学生社群庞大。"],
+majors:["计算机科学","电气工程","土木工程","会计学","机械工程","材料工程","金融","信息系统"],
+area:"位于厄巴纳-香槟双子城，距芝加哥约 2.5 小时车程；典型中西部大学城。",
+fit:"目标工科/CS、重视专业排名与就业、不介意地理位置的学生。"},
+
+{id:"utaustin",type:"u",zh:"德州大学奥斯汀分校",en:"University of Texas at Austin",city:"Austin",state:"Texas",stateCode:"TX",region:"so",lat:30.2849,lng:-97.7341,rank:34,tie:true,size:41300,site:"https://www.utexas.edu",
+tags:["理工·工程","商科·经济","城市资源","艺术·音乐","写作·传媒"],
+highlights:[" McCombs 商学院与 CS、工程均居公立前列，硅谷与德州能源业双通道就业。",
+"奥斯汀是德州科技与音乐之都，『硅丘』创业公司密集。",
+"公立大学中国际生学费仍具性价比，地理位置偏保守州但城市本身自由开放。"],
+majors:["计算机科学","商科","石油工程","电气工程","广告与传媒","经济学","生物","建筑"],
+area:"位于奥斯汀市中心，临 Colorado 河，现场音乐与美食文化盛行；气候炎热。",
+fit:"适合 CS/商科/工程目标明确、喜欢活力城市的学生。"},
+
+{id:"wisconsin",type:"u",zh:"威斯康星大学麦迪逊分校",en:"University of Wisconsin-Madison",city:"Madison",state:"Wisconsin",stateCode:"WI",region:"mw",lat:43.0766,lng:-89.4125,rank:34,tie:true,size:37800,site:"https://www.wisc.edu",
+tags:["理工·工程","商科·经济","医学预科","环境·户外","小镇静谧"],
+highlights:["公立常春藤，研究经费常年居全美公立前列，工科、生命科学、教育学强。",
+"位于门多塔湖畔，校园景致优美，夏季帆船冬季冰球。",
+"录取规模大使其成为前 40 中『较可达』的公立校。"],
+majors:["生物学","工程","经济学","心理学","教育学","计算机科学","传媒","农业科学"],
+area:"麦迪逊为威斯康星州首府兼大学城，政治与文化气息浓；冬季寒冷漫长。",
+fit:"适合想要公立旗舰科研资源、不介意寒冬、预算相对可控的学生。"},
+
+{id:"wakeforest",type:"u",zh:"维克森林大学",en:"Wake Forest University",city:"Winston-Salem",state:"North Carolina",stateCode:"NC",region:"so",lat:36.1332,lng:-80.2760,rank:34,tie:true,size:5400,site:"https://www.wfu.edu",
+tags:["商科·经济","医学预科","小镇静谧"],
+highlights:["小班制私立，师生关系紧密，『Work Forest』学风严谨。",
+"本科商科与会计突出，医学院衔接好，pre-health 指导细致。",
+"2027 榜单暴涨 17 位（51→34），关注度陡增。"],
+majors:["商科","会计","生物学","心理学","经济学","金融学","传播学","政治科学"],
+area:"位于北卡温斯顿-塞勒姆，南方小城氛围，生活安逸成本低。",
+fit:"适合想要小班私立体验、目标商科/医学预科、喜欢安静环境的学生。"},
+
+{id:"northeastern",type:"u",zh:"东北大学",en:"Northeastern University",city:"Boston",state:"Massachusetts",stateCode:"MA",region:"ne",lat:42.3398,lng:-71.0892,rank:42,tie:true,size:22300,site:"https://www.northeastern.edu",
+tags:["城市资源","理工·工程","商科·经济","国际事务"],
+highlights:["Co-op 带薪实习项目全美标杆，本科期间可累积 1 年以上全职工作经验。",
+"计算机、工程、商科与网络安全强，就业导向明确。",
+"波士顿市中心校园，与波士顿大学仅一街之隔。"],
+majors:["计算机科学","工程","商科","网络安全","数据科学","生物工程","国际商务","传媒"],
+area:"位于波士顿 Fenway 区，地铁便利；实习与就业资源密集，是『以就业倒推选校』的代表。",
+fit:"适合目标明确想早就业、看重实习履历与 Co-op 体系的学生。"},
+
+{id:"villanova",type:"u",zh:"维拉诺瓦大学",en:"Villanova University",city:"Villanova",state:"Pennsylvania",stateCode:"PA",region:"pa",lat:40.0370,lng:-75.3430,rank:42,tie:true,size:7100,site:"https://www.villanova.edu",
+tags:["商科·经济","理工·工程","小镇静谧"],
+highlights:["天主教奥古斯丁传统，社区凝聚力强，本科商科（VSB）口碑极佳。",
+"2027 榜单上升 15 位（57→42），行情看涨。",
+"费城主线火车直达市区，校友网络在东海岸商界深厚。"],
+majors:["金融","会计","工程","护理","经济学","计算机科学","传播学","心理学"],
+area:"位于费城西北郊，距费城市中心 25 分钟火车；郊区校园安静规整。",
+fit:"适合目标商科/工程、重视社区归属感与费城实习的学生。"},
+
+{id:"casewestern",type:"u",zh:"凯斯西储大学",en:"Case Western Reserve University",city:"Cleveland",state:"Ohio",stateCode:"OH",region:"mw",lat:41.5042,lng:-81.6085,rank:44,tie:true,size:6000,site:"https://case.edu",
+tags:["理工·工程","医学预科","小镇静谧"],
+highlights:["紧邻克利夫兰医学中心（全美顶级医院），pre-med 与生物医学工程资源独特。",
+"牙科、护理、工程与应用社科强，本科生进实验室机会多。",
+"与 Cleveland Institute of Music 等共享大学城（University Circle）资源。"],
+majors:["生物医学工程","生物学","护理","机械工程","计算机科学","心理学","化学","音乐（双学位）"],
+area:"位于克利夫兰大学圈文化区，艺术场馆密集；城市体量中等，生活成本低。",
+fit:"适合 pre-med/生医工方向、想要医疗资源零距离的学生。"},
+
+{id:"lehigh",type:"u",zh:"里海大学",en:"Lehigh University",city:"Bethlehem",state:"Pennsylvania",stateCode:"PA",region:"pa",lat:40.6070,lng:-75.3790,rank:44,tie:true,size:5600,site:"https://www.lehigh.edu",
+tags:["理工·工程","商科·经济","小镇静谧"],
+highlights:["小型私立，工程与商科双强，师生比约 1:9。",
+"校园位于南山（South Mountain）之上，景致开阔。",
+"校友在制造业与金融业影响力大，『工程师的商学院』气质。"],
+majors:["工程","金融","会计","计算机科学","生物学","供应链管理","经济学","心理学"],
+area:"位于宾州伯利恒，历史上是钢铁城，距纽约 1.5 小时、费城 1 小时。",
+fit:"适合工程/商科导向、想要小而精私立工科体验的学生。"},
+
+{id:"ohiostate",type:"u",zh:"俄亥俄州立大学",en:"Ohio State University",city:"Columbus",state:"Ohio",stateCode:"OH",region:"mw",lat:40.0067,lng:-83.0305,rank:44,tie:true,size:45700,site:"https://www.osu.edu",
+tags:["理工·工程","商科·经济","医学预科"],
+highlights:["巨型公立旗舰，专业覆盖全美最齐全之一，供应链、会计、工程与护理强。",
+"橄榄球文化狂热（Ohio Stadium 十万人主场），体育管理项目随之受益。",
+"录取规模大，国际生有少量 merit 奖学金机会。"],
+majors:["商科","工程","计算机科学","护理","心理学","生物学","传媒","体育管理"],
+area:"位于哥伦布市，俄亥俄首府，实习就业市场稳健；校园巨大，需要自行车/公交。",
+fit:"适合想要大校资源+体育氛围+性价比的组合、目标商科/工程的学生。"},
+
+{id:"rutgers",type:"u",zh:"罗格斯大学新布朗斯维克分校",en:"Rutgers University-New Brunswick",city:"New Brunswick",state:"New Jersey",stateCode:"NJ",region:"nj",lat:40.5008,lng:-74.4474,rank:44,tie:true,size:35800,site:"https://www.rutgers.edu",
+tags:["理工·工程","商科·经济","医学预科","城市资源"],
+highlights:["新泽西州立旗舰，计算机、工程、药学与哲学强，距纽约市 40 分钟火车。",
+"多校区拼合的分布式校园，通勤纽约实习便利。",
+"学费在公立旗舰中具备竞争力，录取规模较大。"],
+majors:["计算机科学","工程","商科","药学","生物学","心理学","经济学","传播学"],
+area:"位于新布朗斯维克，介于纽约与费城之间；可低成本『住新泽西、刷纽约实习』。",
+fit:"适合想蹭纽约资源但预算有限、目标 CS/工程/药学方向的学生。"},
+
+{id:"ucsb",type:"u",zh:"加州大学圣塔芭芭拉分校",en:"University of California, Santa Barbara",city:"Santa Barbara",state:"California",stateCode:"CA",region:"we",lat:34.4140,lng:-119.8489,rank:44,tie:true,size:23400,site:"https://www.ucsb.edu",
+tags:["理工·工程","环境·户外","城市资源"],
+highlights:["物理、材料、化学工程与环境科学顶尖，海中校园两面环太平洋。",
+"Party 文化出名，但理工强度同样很高，『会玩又会学』。",
+"宿舍海景房传说级，冲浪与皮划艇是日常。"],
+majors:["物理学","材料工程","化学工程","环境科学","计算机科学","生物学","经济学","海洋科学"],
+area:"位于戈利塔海滨，距圣塔芭芭拉市区 15 分钟；房价高但学生宿舍保障较好。",
+fit:"适合物理/材料/环境方向、想要海景校园与西海岸生活方式的学生。"},
+
+{id:"umd",type:"u",zh:"马里兰大学帕克分校",en:"University of Maryland, College Park",city:"College Park",state:"Maryland",stateCode:"MD",region:"ne",lat:38.9869,lng:-76.9426,rank:49,tie:true,size:30300,site:"https://www.umd.edu",
+tags:["理工·工程","商科·经济","城市资源","写作·传媒"],
+highlights:["紧邻华盛顿特区，政治学、公共政策与计算机强，联邦机构实习近水楼台。",
+"史密斯商学院本科项目性价比高，工程与 CS 排名靠前。",
+"地铁绿线直达华盛顿市区，实习通勤极便利。"],
+majors:["计算机科学","工程","商科","政治学","新闻学","公共政策","心理学","经济学"],
+area:"位于学院公园市，华盛顿特区东北郊；政治/智库/国际组织资源密度全美顶级。",
+fit:"适合目标政治/公共事务/CS、想进联邦机构或智库实习的学生。"},
+
+{id:"rochester",type:"u",zh:"罗切斯特大学",en:"University of Rochester",city:"Rochester",state:"New York",stateCode:"NY",region:"ny",lat:43.1265,lng:-77.6300,rank:49,tie:true,size:6400,site:"https://www.rochester.edu",
+tags:["商科·经济","医学预科","艺术·音乐","小镇静谧"],
+highlights:["光学（Optics）全美第一，与柯达、施乐渊源深厚，音乐（伊斯曼学院）同为顶级。",
+"无核心课要求（no required core），课程自由度极高。",
+" snowy 冬季漫长，但校园与伊斯曼音乐学院连成一体。"],
+majors:["光学","音乐（伊斯曼）","生物学","经济学","计算机科学","工程","心理学","政治学"],
+area:"位于纽约州罗切斯特，安大略湖南岸；制造业老城北国雪城，生活成本低。",
+fit:"适合光学/音乐/自由选课理念、不介意漫长冬天的学生。"},
+
+{id:"uwashington",type:"u",zh:"华盛顿大学西雅图分校",en:"University of Washington, Seattle",city:"Seattle",state:"Washington",stateCode:"WA",region:"we",lat:47.6553,lng:-122.3035,rank:49,tie:true,size:29000,site:"https://www.washington.edu",
+tags:["理工·工程","医学预科","城市资源","环境·户外"],
+highlights:["公立大校中的计算机/CS 神校，西雅图科技业（亚马逊、微软）直通车。",
+"医学、护理、环境科学与海洋学顶尖，科研经费居公立前列。",
+"国际生 CS 等热门专业录取竞争激烈，建议备选专业策略。"],
+majors:["计算机科学","工程","生物学","护理","经济学","环境科学","海洋学","公共卫生"],
+area:"位于西雅图联合湖区，微软、亚马逊总部都会区；雨水多但夏季宜人。",
+fit:"适合目标 CS/进入西雅图科技业、能接受阴雨天气的学生。"}
 ];
 
 /* ---------- state ---------- */
@@ -1965,7 +2154,28 @@ const AID_U = {
   michigan:{t:"partial",n:"国际生不符合联邦/州及多数校内按需资助，只有少量 merit；需自筹全额。"},
   uva:{t:"partial",n:"国际生按州外标准审核，资助名额极少，不承诺满足全额需求。"},
   unc:{t:"partial",n:"国际生基本无按需资助，可争取 Morehead-Cain 等少数 merit 项目。"},
-  usc:{t:"merit",n:"官方口径：国际生无按需资助；但有 Trustee（全学费）、Presidential 等 merit 奖学金，需申请时一并提交。"}
+  usc:{t:"merit",n:"官方口径：国际生无按需资助；但有 Trustee（全学费）、Presidential 等 merit 奖学金，需申请时一并提交。"},
+  bostoncollege:{t:"need",n:"满足 100% 需求；国际生 Need-aware，资助名额有限，需提交 CSS Profile。"},
+  nyu:{t:"need",n:"国际生 Need-aware；NYU Promise 对家庭年收入低于 10 万美元的新生免学费（国际生适用，以官网当年口径为准），其余按需资助名额有限。"},
+  tufts:{t:"need",n:"满足 100% 需求；国际生 Need-aware，资助名额有限，需申请时同步提交。"},
+  bu:{t:"need",n:"满足 100% 需求（录取即承诺，无贷款）；国际生 Need-aware，需申请时一并申请。"},
+  ucdavis:{t:"none",n:"UC 系统口径一致：国际生无按需与校内资助，需自筹全额（约 $78,000/年）。"},
+  uci:{t:"none",n:"UC 系统口径一致：国际生无按需与校内资助，需自筹全额（约 $78,000/年）。"},
+  uf:{t:"none",n:"公立口径：国际生无按需资助，可争取少量 merit，需自筹大部分费用。"},
+  uiuc:{t:"none",n:"公立口径：国际生无按需资助，仅有少量院系 merit 奖学金，需自筹全额。"},
+  utaustin:{t:"none",n:"公立口径：国际生无按需资助，需自筹全额；少数 merit 机会竞争激烈。"},
+  wisconsin:{t:"none",n:"公立口径：国际生无按需资助，需自筹全额（约 $60,000/年）。"},
+  wakeforest:{t:"need",n:"满足 100% 需求；国际生 Need-aware，名额有限，需 CSS Profile。"},
+  northeastern:{t:"need",n:"满足 100% 需求；国际生 Need-aware，名额有限，Co-op 收入不计入资助核算。"},
+  villanova:{t:"need",n:"满足 100% 需求；国际生 Need-aware，需申请时同步提交 CSS Profile。"},
+  casewestern:{t:"need",n:"满足 100% 需求；国际生 Need-aware，名额有限。"},
+  lehigh:{t:"need",n:"满足 100% 需求；国际生 Need-aware（候补名单阶段转 need-aware）。"},
+  ohiostate:{t:"partial",n:"国际生无按需资助，但可争取国际生 merit 奖学金（如 ICSP 部分减免至全奖），竞争激烈。"},
+  rutgers:{t:"none",n:"公立口径：国际生无按需资助，需自筹全额。"},
+  ucsb:{t:"none",n:"UC 系统口径一致：国际生无按需与校内资助，需自筹全额（约 $80,000/年）。"},
+  umd:{t:"none",n:"公立口径：国际生无按需资助，仅有少量 merit，需自筹全额。"},
+  rochester:{t:"need",n:"满足 100% 需求、资助无贷款；国际生 Need-aware，名额有限。"},
+  uwashington:{t:"none",n:"公立口径：国际生无按需资助，需自筹全额（约 $65,000/年）。"}
 };
 SCHOOLS.forEach(s=>{ s.type = s.type || "lac"; });
 UNIS.forEach(s=>{ s.type = "u"; });
