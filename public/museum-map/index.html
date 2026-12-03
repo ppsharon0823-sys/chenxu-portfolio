@@ -8,9 +8,9 @@
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
 <style>
   :root{
-    --ink:#1c2430; --paper:#f6f2e9; --card:#fffdf8; --line:#e3dac6;
-    --s:#9b2d20; --s2:#c8553d; --a:#2b5a8f; --b:#3f8a72;
-    --gold:#b8860b; --muted:#6b7280;
+    --ink:#e9e6de; --paper:#0e1116; --card:#171c24; --line:#2a3038;
+    --s:#d46450; --s2:#e07a5f; --a:#6ea3d8; --b:#5cb896;
+    --gold:#e3b341; --muted:#8b94a3;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%}
@@ -21,17 +21,18 @@
   /* ===== 顶部 ===== */
   header{
     padding:16px 22px 12px; border-bottom:1px solid var(--line); background:var(--card);
+    text-align:center;
   }
   header h1{
     font-family:"Noto Serif SC",serif; font-weight:900; font-size:22px; letter-spacing:1px;
-    display:flex; align-items:center; gap:10px;
+    display:flex; align-items:center; justify-content:center; gap:10px;
   }
   header h1 .seal{
     display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px;
     background:var(--s); color:#fff; border-radius:6px; font-size:16px;
   }
-  header p{margin-top:6px; font-size:13px; color:var(--muted); line-height:1.7; max-width:880px}
-  header .meta{margin-top:4px; font-size:12px; color:#9a8f76}
+  header p{margin:6px auto 0; font-size:13px; color:var(--muted); line-height:1.7; max-width:880px}
+  header .meta{margin-top:4px; font-size:12px; color:#7d8694}
   /* ===== 主体 ===== */
   .layout{flex:1; display:flex; min-height:0}
   /* 侧栏 */
@@ -42,12 +43,12 @@
   .toolbar{padding:12px 14px; border-bottom:1px solid var(--line); background:var(--card)}
   .search{
     width:100%; padding:9px 12px; border:1px solid var(--line); border-radius:8px; font-size:14px;
-    background:#fff; outline:none;
+    background:#0e1116; color:var(--ink); outline:none;
   }
   .search:focus{border-color:var(--a)}
   .filters{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px}
   .chip{
-    border:1px solid var(--line); background:#fff; border-radius:999px; padding:6px 11px; font-size:12.5px;
+    border:1px solid var(--line); background:#171c24; border-radius:999px; padding:6px 11px; font-size:12.5px;
     cursor:pointer; color:var(--ink); transition:.15s;
   }
   .chip.active{color:#fff; border-color:transparent}
@@ -70,19 +71,22 @@
   .m-card .city{font-size:12px; color:var(--muted)}
   .tag{font-size:11px; padding:2px 8px; border-radius:6px; color:#fff; white-space:nowrap}
   .tag.S{background:var(--s)} .tag.A{background:var(--a)} .tag.B{background:var(--b)}
-  .m-card .treasures{margin-top:7px; font-size:12.5px; color:#3d4756; line-height:1.6}
+  .m-card .treasures{margin-top:7px; font-size:12.5px; color:#c2c9d4; line-height:1.6}
   .m-card .treasures b{color:var(--gold)}
-  .m-card .level{margin-top:6px; font-size:11px; color:#9a8f76}
-  .m-card .visit{margin-top:6px; display:flex; flex-wrap:wrap; gap:3px 10px; font-size:11px; color:#4b5563}
+  .m-card .level{margin-top:6px; font-size:11px; color:#7d8694}
+  .m-card .visit{margin-top:6px; display:flex; flex-wrap:wrap; gap:3px 10px; font-size:11px; color:#9aa3ae}
   .m-card .visit .v{display:inline-flex; align-items:center; gap:3px}
   .m-card .visit .v b{color:var(--ink); font-weight:600}
-  .kind{display:inline-block; font-size:11px; color:#5b6b7d; background:#eef2f6; border-radius:6px; padding:1px 7px}
+  .kind{display:inline-block; font-size:11px; color:#aeb7c2; background:#242c38; border-radius:6px; padding:1px 7px}
   /* 地图 */
   .map-wrap{flex:1; position:relative; min-width:0}
   #map{position:absolute; inset:0}
+  /* ===== 深色底图（高德反色滤镜，保留中文标注） ===== */
+  .leaflet-tile-pane{filter:invert(.92) hue-rotate(180deg) brightness(.92) contrast(.95)}
   .legend{
-    position:absolute; bottom:22px; left:18px; z-index:1000; background:rgba(255,253,248,.96);
-    border:1px solid var(--line); border-radius:10px; padding:12px 14px; box-shadow:0 4px 14px rgba(0,0,0,.12);
+    position:absolute; bottom:22px; left:18px; z-index:1000; background:rgba(23,28,36,.94);
+    border:1px solid var(--line); border-radius:10px; padding:12px 14px; box-shadow:0 4px 14px rgba(0,0,0,.4);
+    color:var(--ink);
   }
   .legend h3{font-size:13px; margin-bottom:8px; font-family:"Noto Serif SC",serif}
   .legend .row{display:flex; align-items:center; gap:8px; font-size:12.5px; margin:5px 0}
@@ -90,23 +94,35 @@
   .dot.S{background:var(--s)} .dot.A{background:var(--a)} .dot.B{background:var(--b)}
   .dot.line{width:20px; height:0; border-radius:0; border-top:3px solid #b45309; box-shadow:none; background:transparent; margin:5px 0}
   /* 高铁图层开关 */
-  .hsr-toggle{background:rgba(255,253,248,.96); border:1px solid var(--line); border-radius:8px;
-    padding:7px 12px; box-shadow:0 2px 8px rgba(0,0,0,.12); font-size:13px}
+  .hsr-toggle{background:rgba(23,28,36,.94); border:1px solid var(--line); border-radius:8px;
+    padding:7px 12px; box-shadow:0 2px 8px rgba(0,0,0,.3); font-size:13px; color:var(--ink)}
   .hsr-toggle label{display:flex; align-items:center; gap:6px; cursor:pointer; white-space:nowrap}
-  .hsr-toggle input{accent-color:#b45309; width:15px; height:15px; cursor:pointer}
+  .hsr-toggle input{accent-color:#e3b341; width:15px; height:15px; cursor:pointer}
+  /* Leaflet 深色控件 */
+  .leaflet-popup-content-wrapper{background:#171c24; color:var(--ink); border:1px solid var(--line); box-shadow:0 4px 16px rgba(0,0,0,.5)}
+  .leaflet-popup-tip{background:#171c24; border:1px solid var(--line)}
+  .leaflet-popup-content{margin:14px 16px; font-family:"Noto Sans SC",sans-serif; color:var(--ink)}
+  .leaflet-popup-content .p-city, .leaflet-popup-content .p-img-cap{color:var(--muted)}
+  .leaflet-bar a{background:#171c24; color:var(--ink); border-bottom:1px solid var(--line)}
+  .leaflet-bar a:hover{background:#232a34}
+  .leaflet-bar a.leaflet-disabled{background:#12161d; color:#5a636f}
+  .leaflet-control-attribution{background:rgba(23,28,36,.75); color:#7d8694}
+  .leaflet-control-attribution a{color:#8b94a3}
+  .leaflet-tooltip{background:#171c24; color:var(--ink); border:1px solid var(--line); box-shadow:0 2px 8px rgba(0,0,0,.4)}
+  .leaflet-tooltip-top:before, .leaflet-tooltip-bottom:before{display:none}
   /* 弹窗 */
   .leaflet-popup-content{margin:14px 16px; font-family:"Noto Sans SC",sans-serif}
   .popup h2{font-family:"Noto Serif SC",serif; font-size:16px; margin-bottom:3px}
   .popup .p-city{font-size:12px; color:var(--muted); margin-bottom:8px}
-  .popup .p-level{display:inline-block; font-size:11px; background:#f0ead9; color:#6b5b2e; border-radius:6px; padding:2px 8px; margin-bottom:8px}
+  .popup .p-level{display:inline-block; font-size:11px; background:#232a34; color:#cbb26a; border-radius:6px; padding:2px 8px; margin-bottom:8px}
   .popup .p-img{
-    width:100%; max-height:210px; object-fit:contain; background:#f3ecdc;
+    width:100%; max-height:210px; object-fit:contain; background:#10131a;
     border-radius:8px; margin:8px 0 2px; display:block;
   }
   .popup .p-img-cap{font-size:11px; color:var(--muted); margin-top:4px}
   .popup .p-treasure{font-size:13px; line-height:1.7; margin-top:4px}
   .popup .p-treasure b{color:var(--gold)}
-  .popup .p-desc{font-size:12px; color:#4b5563; line-height:1.7; margin-top:8px; border-top:1px dashed var(--line); padding-top:8px}
+  .popup .p-desc{font-size:12px; color:#a7aeba; line-height:1.7; margin-top:8px; border-top:1px dashed var(--line); padding-top:8px}
   .popup .p-visit{margin-top:10px; border-top:1px dashed var(--line); padding-top:8px; display:flex; flex-direction:column; gap:5px; font-size:12.5px}
   .popup .p-visit .v{display:flex; gap:6px; align-items:baseline}
   .popup .p-visit .v .k{color:var(--muted); min-width:62px}
@@ -504,7 +520,7 @@ fetch("https://geo.datav.aliyun.com/areas_v3/bound/100000_full.json")
   .then(r=>r.ok?r.json():null)
   .then(geo=>{
     if(geo) L.geoJSON(geo, {
-      style:{color:"#c9bd9d", weight:1, fillColor:"#efe9d8", fillOpacity:.35}
+      style:{color:"#5a6675", weight:1, fillColor:"#1a2230", fillOpacity:.35}
     }).addTo(map);
   }).catch(()=>{});
 
