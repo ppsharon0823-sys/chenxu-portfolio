@@ -666,6 +666,21 @@ svg.leaflet-image-layer.leaflet-interactive path {
 		print-color-adjust: exact;
 		}
 	}
+
+/* ===== CDS 新生画像（need-blind 十校） ===== */
+.sec .cds-funnel{display:flex;align-items:stretch;gap:6px;margin:2px 0 12px}
+.cds-funnel .cds-fnum{flex:1;background:rgba(201,187,159,.08);border:1px solid rgba(201,187,159,.28);border-radius:10px;padding:8px 4px;text-align:center}
+.cds-funnel .cds-fnum b{display:block;font-size:15px;color:#EDE6DA;letter-spacing:.02em;font-weight:600}
+.cds-funnel .cds-fnum span{display:block;font-size:10px;color:var(--faint,#8E877D);margin-top:3px;letter-spacing:.05em}
+.cds-funnel .cds-farrow{align-self:center;color:#C9BB9F;font-size:13px}
+.cds-funnel .cds-fyield{align-self:center;text-align:center;font-size:9.5px;color:var(--faint,#8E877D);letter-spacing:.06em;line-height:1.5;padding:0 2px}
+.cds-funnel .cds-fyield b{display:block;font-size:13px;color:#C9A227}
+.cds-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.cds-chip{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:8px;padding:6px 9px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.cds-chip .cds-k{font-size:10.5px;color:var(--faint,#8E877D);letter-spacing:.04em;white-space:nowrap}
+.cds-chip .cds-v{font-size:11.5px;color:#E8E2D6;text-align:right;font-weight:600}
+.cds-line{margin-top:10px;font-size:11.5px;line-height:1.7;color:#CFC8BC;padding:8px 10px;border-left:2px solid #C9A227;background:rgba(201,162,39,.07);border-radius:0 8px 8px 0}
+.cds-line b{color:#C9A227;margin-right:8px;font-size:10.5px;letter-spacing:.08em}
 </style>
 <style>
 :root{
@@ -2778,6 +2793,41 @@ render();
 
 /* ---------- detail ---------- */
 const detail = document.getElementById("detail");
+
+/* ===== Need-Blind 十校 CDS 2025-26 新生画像 ===== */
+const NEEDBLIND_CDS = {
+harvard:{applied:"47,893",admitted:"2,003",rate:"4.2%",enroll:"≈1,663",yield:"83%",sat:"1450–1570",top10:"95%",gpa:"4.22（均）",women:"≈52%",intl:"≈15%",aidPct:"≈55%",aidNote:"家庭收入 <$10万 全免；<$20万 免学费；100% need met"},
+yale:{applied:"50,264",admitted:"2,387",rate:"4.8%",enroll:"1,633",yield:"68.4%",sat:"1480–1560",top10:"97%",women:"51.1%",intl:"9.5%",asian:"25.8%",aidPct:"54.2%",aidAvg:"$74,353",aidNote:"100% need met，纯助学金无贷款"},
+princeton:{applied:"42,303",admitted:"1,868",rate:"4.4%",enroll:"1,408",yield:"75.4%",intl:"13.2%",pell:"25%",aidPct:"69%",aidAvg:"均奖 ≈$83,000",aidNote:"家庭收入 <$15万 全免；<$25万 免学费"},
+mit:{applied:"29,282",admitted:"1,324",rate:"4.5%",enroll:"≈1,123",yield:"≈85%",intl:"≈10%",aidNote:"国际生录取率仅 2.0%；家庭收入 <$10万 零费用；<$20万 免学费"},
+brown:{applied:"42,765",admitted:"2,418",rate:"5.65%",enroll:"≈1,530",yield:"63.4%",aidNote:"2029 届起对国际生 need-blind（此前为 need-aware）"},
+dartmouth:{applied:"28,230",admitted:"1,699",rate:"6.0%",enroll:"1,205",yield:"70.9%",women:"47.5%",intl:"12.8%",top10:"92.5%",aidNote:"100% need met，无贷款"},
+bowdoin:{applied:"14,045",admitted:"957",rate:"6.8%",enroll:"515",yield:"53.8%",women:"51.5%",intl:"7.2%",top10:"86.7%",aidPct:"52.0%",aidNote:"国际生录取率仅 1.26%；100% need met，无贷款"},
+amherst:{applied:"15,818",admitted:"≈1,175",rate:"7.4%",enroll:"≈505",yield:"≈43%",sat:"1420–1550",act:"32–35",gpa:"3.91",aidNote:"100% need met，无贷款，全部轮次 need-blind"},
+notredame:{applied:"35,401",admitted:"≈3,186",rate:"9.0%",enroll:"≈2,050",yield:"",note:"REA 早申；2024 Pathways 计划后对国际生 need-blind，体育强校"},
+wlu:{applied:"8,963",admitted:"1,214",rate:"13.5%",enroll:"499",yield:"41.1%",women:"53.9%",intl:"9.0%",sat:"1430–1530",top10:"85.3%",aidPct:"58.3%",aidAvg:"$80,346",aidNote:"国际生平均资助 $90,617"}
+};
+function cdsBlock(id){
+  const d = NEEDBLIND_CDS[id];
+  if(!d) return "";
+  const chip = (k,v)=> v ? '<div class="cds-chip"><span class="cds-k">'+k+'</span><span class="cds-v">'+v+'</span></div>' : "";
+  let chips = chip("SAT 中位段",d.sat)+chip("ACT",d.act)+chip("高中前10%",d.top10)+chip("平均 GPA",d.gpa)
+            + chip("女生比例",d.women)+chip("国际生",d.intl)+chip("亚裔",d.asian)
+            + chip("Pell Grant",d.pell)+chip("获需基资助",d.aidPct)+chip("平均资助包",d.aidAvg);
+  let lines = "";
+  if(d.aidNote) lines += '<div class="cds-line"><b>资助</b>'+d.aidNote+'</div>';
+  if(d.note) lines += '<div class="cds-line"><b>看点</b>'+d.note+'</div>';
+  return '<div class="sec"><h3><b>06</b>CDS 2025-26 · 新生画像</h3>'+
+    '<div class="cds-funnel">'+
+      '<div class="cds-fnum"><b>'+d.applied+'</b><span>申请</span></div><div class="cds-farrow">→</div>'+
+      '<div class="cds-fnum"><b>'+d.admitted+'</b><span>录取 '+d.rate+'</span></div><div class="cds-farrow">→</div>'+
+      '<div class="cds-fnum"><b>'+d.enroll+'</b><span>入学</span></div>'+
+      (d.yield ? '<div class="cds-fyield">Yield<b>'+d.yield+'</b></div>' : "")+
+    '</div>'+
+    '<div class="cds-grid">'+chips+'</div>'+lines+
+    '<p style="font-size:10px;color:var(--faint,#8E877D);margin-top:10px;letter-spacing:.03em">≈ 为约数；数据源：各校 Common Data Set 2025-26 及校方发布（Class of 2029）</p>'+
+  '</div>';
+}
 function rankText(s){
   return "U.S. News 2027 · "+(s.type==="u"?"综合大学":"文理学院")+"第 "+s.rank+" 名"+(s.tie?"（并列）":"");
 }
@@ -2816,6 +2866,7 @@ function selectSchool(id, fly){
      '</div>'+
      '<div class="sec"><h3><b>03</b>区域简介</h3><p class="area-text">'+s.area+'</p>'+
        '<div class="fit"><b>选校提示</b>'+s.fit+'</div>'+
+     cdsBlock(s.id)+
      '</div>'+
      '<div class="sec"><h3><b>04</b>特色标签</h3><div class="majors">'+
        s.tags.map(t=>'<span class="major">'+t+'</span>').join("")+
