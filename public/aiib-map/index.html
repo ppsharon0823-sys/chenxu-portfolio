@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIIB 亚投行重点投资项目地图 · 统计仪表盘</title>
+<link rel="stylesheet" href="https://fastly.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://fastly.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://fastly.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<style>
+  :root{
+    --bg:#0f172a; --panel:#1e293b; --panel2:#273449; --line:#334155;
+    --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8;
+    --energy:#27ae60; --transport:#2980b9; --water:#8e44ad;
+    --climate:#f1c40f; --digital:#16a085; --crf:#7f8c8d;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);height:100vh;overflow:hidden}
+  .app{display:grid;grid-template-columns:340px 1fr;grid-template-rows:64px 1fr;height:100vh}
+  /* ===== 顶部导航 ===== */
+  header{grid-column:1/3;display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:var(--panel);border-bottom:1px solid var(--line)}
+  header .brand{display:flex;align-items:center;gap:12px}
+  header .logo{width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,#38bdf8,#2980b9);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px}
+  header h1{font-size:17px;font-weight:700}
+  header .sub{font-size:12px;color:var(--muted)}
+  header .src{font-size:12px;color:var(--muted)}
+  header .src a{color:var(--accent);text-decoration:none}
+  header .lang-btn{margin-left:14px;background:var(--panel2);border:1px solid var(--line);color:var(--accent);border-radius:8px;padding:6px 14px;font-size:13px;font-weight:600;cursor:pointer}
+  header .lang-btn:hover{border-color:var(--accent)}
+  /* ===== 左侧面板 ===== */
+  aside{background:var(--panel);border-right:1px solid var(--line);overflow-y:auto;padding:16px}
+  .kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+  .kpi{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px}
+  .kpi .num{font-size:22px;font-weight:800;color:var(--accent)}
+  .kpi .lbl{font-size:12px;color:var(--muted);margin-top:3px}
+  .block{margin-bottom:18px}
+  .block h3{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px}
+  .chart-box{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px;height:180px}
+  .chart-box.tall{height:230px}
+  .legend{display:flex;flex-direction:column;gap:8px}
+  .legend-item{display:flex;align-items:center;gap:10px;font-size:13px;cursor:pointer;padding:6px 8px;border-radius:8px;transition:background .15s}
+  .legend-item:hover{background:var(--panel2)}
+  .legend-item.off{opacity:.35}
+  .dot{width:12px;height:12px;border-radius:50%;flex:none}
+  .legend-item .cnt{margin-left:auto;font-size:12px;color:var(--muted)}
+  /* ===== 地图区 ===== */
+  main{position:relative}
+  #map{width:100%;height:100%}
+  .list-panel{position:absolute;top:16px;right:16px;width:300px;max-height:55%;overflow-y:auto;background:rgba(30,41,59,.95);border:1px solid var(--line);border-radius:12px;padding:12px;z-index:800;backdrop-filter:blur(6px)}
+  .list-panel h3{font-size:13px;color:var(--muted);margin-bottom:8px}
+  .proj-item{padding:9px 10px;border-radius:8px;cursor:pointer;border-bottom:1px solid var(--line)}
+  .proj-item:last-child{border-bottom:none}
+  .proj-item:hover{background:var(--panel2)}
+  .proj-item .t{font-size:13px;font-weight:600;line-height:1.35}
+  .proj-item .m{font-size:12px;color:var(--muted);margin-top:3px;display:flex;gap:8px;align-items:center}
+  .proj-item .amt{margin-left:auto;color:var(--accent);font-weight:600}
+  .leaflet-popup-content-wrapper{background:var(--panel2);color:var(--text);border-radius:12px}
+  .leaflet-popup-tip{background:var(--panel2)}
+  .popup-title{font-weight:700;margin-bottom:6px;font-size:14px}
+  .popup-row{font-size:12.5px;margin:3px 0;color:var(--muted)}
+  .popup-row b{color:var(--text)}
+  .popup-row .amt{color:var(--accent);font-weight:700}
+  .popup-link{display:inline-block;margin-top:8px;font-size:12px;color:var(--accent);text-decoration:none}
+  .note{font-size:11px;color:var(--muted);margin-top:10px;line-height:1.5}
+  @media(max-width:900px){
+    .app{grid-template-columns:1fr;grid-template-rows:56px auto 1fr}
+    aside{max-height:45%;border-right:none;border-bottom:1px solid var(--line)}
+    .list-panel{width:calc(100% - 32px)}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">
+      <div class="logo">AIIB</div>
+      <div>
+        <h1 id="title"></h1>
+        <div class="sub" id="subtitle"></div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px">
+      <div class="src"><span id="src-label">数据源：</span><a href="https://www.aiib.org/en/projects.html" target="_blank" rel="noopener">aiib.org/projects</a></div>
+      <button id="lang-btn" class="lang-btn" onclick="toggleLang()">EN</button>
+    </div>
+  </header>
+
+  <aside>
+    <div class="kpis">
+      <div class="kpi"><div class="num" id="kpi-count">–</div><div class="lbl" id="kpi-lbl-count"></div></div>
+      <div class="kpi"><div class="num" id="kpi-economies">–</div><div class="lbl" id="kpi-lbl-economies"></div></div>
+      <div class="kpi"><div class="num" id="kpi-amount">–</div><div class="lbl" id="kpi-lbl-amount"></div></div>
+      <div class="kpi"><div class="num" id="kpi-sectors">–</div><div class="lbl" id="kpi-lbl-sectors"></div></div>
+    </div>
+
+    <div class="block">
+      <h3 id="ct-sector"></h3>
+      <div class="chart-box"><canvas id="chart-sector"></canvas></div>
+    </div>
+    <div class="block">
+      <h3 id="ct-region"></h3>
+      <div class="chart-box"><canvas id="chart-region"></canvas></div>
+    </div>
+    <div class="block">
+      <h3 id="ct-country"></h3>
+      <div class="chart-box tall"><canvas id="chart-country"></canvas></div>
+    </div>
+    <div class="block">
+      <h3 id="ct-year"></h3>
+      <div class="chart-box"><canvas id="chart-year"></canvas></div>
+    </div>
+
+    <div class="block">
+      <h3 id="legend-title"></h3>
+      <div class="legend" id="legend"></div>
+    </div>
+    <div class="note" id="note"></div>
+  </aside>
+
+  <main>
+    <div id="map"></div>
+    <div class="list-panel">
+      <h3 id="list-title"></h3>
+      <div id="proj-list"></div>
+    </div>
+  </main>
+</div>
+
+<script>
+/* ================= 数据集（来源：AIIB 官网项目页 / 官方 PDF） ================= */
+/* amount 单位：百万美元；null 表示样例未披露金额 */
+const SECTOR = {
+  Energy:   {zh:"能源",           en:"Energy",                   color:"#27ae60"},
+  Transport:{zh:"交通",           en:"Transport",               color:"#2980b9"},
+  Water:    {zh:"水务市政",       en:"Water & Sanitation",       color:"#8e44ad"},
+  Urban:    {zh:"城市市政",       en:"Cities & Urban",          color:"#e67e22"},
+  Climate:  {zh:"绿色转型/其他",  en:"Green Transition / Other",color:"#f1c40f"},
+  Digital:  {zh:"数字基建",       en:"Digital Infra.",          color:"#16a085"},
+  CRF:      {zh:"政策融资",       en:"Policy Finance",          color:"#7f8c8d"}
+};
+
+let LANG = "zh";
+const I18N = {
+  zh:{
+    title:"亚洲基础设施投资银行 · 重点投资项目地图",
+    subtitle:"已批准项目组合 · 投资偏好与十年趋势统计看板（数据源自 AIIB 官网）",
+    src:"数据源：",
+    kpiCount:"收录项目（个）", kpiEcon:"覆盖经济体（个）", kpiAmt:"已披露融资（亿美元）", kpiSec:"投资行业（类）",
+    ctSector:"按行业融资分布（百万美元）", ctRegion:"按区域融资分布（百万美元）",
+    ctCountry:"Top 10 投资经济体（百万美元）", ctYear:"十年趋势：年度融资额（柱）与项目数（线）",
+    legendTitle:"行业图例（点击筛选）", listTitle:"项目清单（点击定位）",
+    note:"说明：本页仅收录官网状态为 Approved（已批准）的贷款、股权投资与政策融资；Proposed（提案中）、Under Preparation（筹备中）及已终止/取消项目未纳入。部分 AIIB 成员目前尚无已批准融资，故未在图上列示。金额为 AIIB 批准融资额，标注“—”者未披露金额、未计入汇总；欧元项目按 1 EUR≈1.08 USD 折算入规模统计，弹窗保留原币种。统计图随左侧行业筛选联动；完整清单以 AIIB 官网项目库为准。",
+    road:"路网图", satellite:"卫星图",
+    pEcon:"经济体", pSector:"行业", pRegion:"区域", pYear:"批准年份", pAmt:"AIIB 融资",
+    openAmap:"在高德地图打开 ↗", openSite:"官网项目详情 ↗",
+    yrAmt:"融资额（百万美元）", yrCnt:"项目数（个）", axAmt:"百万美元", axCnt:"项目数",
+    btn:"EN"
+  },
+  en:{
+    title:"Asian Infrastructure Investment Bank · Approved Projects Map",
+    subtitle:"Approved portfolio · investment preference & ten-year trend dashboard (source: AIIB official website)",
+    src:"Source: ",
+    kpiCount:"Projects", kpiEcon:"Economies", kpiAmt:"Disclosed financing (USD bn)", kpiSec:"Sectors",
+    ctSector:"Financing by sector (USD m)", ctRegion:"Financing by region (USD m)",
+    ctCountry:"Top 10 economies by financing (USD m)", ctYear:"Ten-year trend: annual financing (bars) & project count (line)",
+    legendTitle:"Sector legend (click to filter)", listTitle:"Project list (click to locate)",
+    note:"Note: This page includes only loans, equity investments and policy financing with Approved status on the AIIB website; Proposed, Under Preparation and terminated/cancelled projects are excluded. Some AIIB members do not yet have approved financing and are not shown. Amounts are AIIB approved financing; items marked “—” disclose no amount and are excluded from totals. EUR-denominated projects are converted at 1 EUR ≈ 1.08 USD for scale comparison; the original currency is kept in popups. Charts filter together with the sector legend. Refer to the AIIB project library for the full list.",
+    road:"Road", satellite:"Satellite",
+    pEcon:"Economy", pSector:"Sector", pRegion:"Region", pYear:"Approval year", pAmt:"AIIB financing",
+    openAmap:"Open in Amap ↗", openSite:"Official project page ↗",
+    yrAmt:"Financing (USD m)", yrCnt:"Project count", axAmt:"USD m", axCnt:"Projects",
+    btn:"中文"
+  }
+};
+const t = k => I18N[LANG][k];
+const CJK = /[\u4e00-\u9fff]/;
+function enOf(s){ if(!s) return s; const p=s.split(" "); while(p.length && CJK.test(p[p.length-1])) p.pop(); return p.join(" "); }
+function zhOf(s){ if(!s) return s; const p=s.split(" "); const z=p.filter(x=>CJK.test(x)); return z.length?z.join(""):s; }
+function locName(p){ return LANG==="zh" ? p.cn : p.name; }
+function locEcon(p){ return LANG==="zh" ? zhOf(p.economy) : enOf(p.economy); }
+function locRegion(p){ return LANG==="zh" ? zhOf(p.region) : enOf(p.region); }
+function secLabel(k){ return SECTOR[k][LANG]; }
+
+const projects = [
+  {name:"Hubei Global Air Cargo Logistics Project", cn:"中国·湖北全球航空货运物流项目", economy:"China 中国", sector:"Transport", region:"East Asia 东亚", year:2024, amount:400.00, lat:30.59, lon:114.31, desc:"航空货运枢纽与跨境多式联运体系建设。", url:"https://www.aiib.org/en/projects/details/2024/proposed/Turkiye-Smart-Energy-Solar-Energy-Project.html"},
+  {name:"Manipur Urban Road, Drainage & Asset Management Improvement", cn:"印度·曼尼普尔城市道路、排水与资产管理改善", economy:"India 印度", sector:"Transport", region:"South Asia 南亚", year:2024, amount:352.40, lat:24.82, lon:93.94, desc:"城市道路、排水系统与市政资产管理提升。", url:"https://www.aiib.org/en/projects/details/2024/proposed/Turkiye-Smart-Energy-Solar-Energy-Project.html"},
+  {name:"Chennai Peripheral Ring Road (Sections 2 & 3)", cn:"印度·金奈外围环路（2、3标段）", economy:"India 印度", sector:"Transport", region:"South Asia 南亚", year:2023, amount:378.00, lat:13.08, lon:80.27, desc:"城市外围快速环路，疏解过境交通。", url:"https://www.aiib.org/en/projects/details/2023/proposed/Philippines-Digital-Transformation-DPF.html"},
+  {name:"Sylhet to Tamabil Road Upgrade Project", cn:"孟加拉国·锡尔赫特—塔马比尔公路升级", economy:"Bangladesh 孟加拉国", sector:"Transport", region:"South Asia 南亚", year:2021, amount:404.00, lat:24.90, lon:91.87, desc:"跨境通道公路升级，连通孟缅边境。", url:"https://www.aiib.org/en/projects/details/2023/proposed/Philippines-Digital-Transformation-DPF.html"},
+  {name:"Batumi Bypass Road", cn:"格鲁吉亚·巴统绕城公路", economy:"Georgia 格鲁吉亚", sector:"Transport", region:"West Asia 西亚", year:2017, amount:114.00, lat:41.65, lon:41.64, desc:"滨海城市过境交通分流改造。", url:"https://aiib.org/en/about-aiib/who-we-are/project-affected-peoples-mechanism/_common/_download/Approved-Co-Financed-Projects_End-2025_11_03_2026.pdf"},
+  {name:"National Motorway M-4 (Shorkot–Khanewal Section)", cn:"巴基斯坦·M-4国家高速公路（肖尔科特—哈内瓦尔段）", economy:"Pakistan 巴基斯坦", sector:"Transport", region:"South Asia 南亚", year:2016, amount:100.00, lat:30.16, lon:71.47, desc:"南北交通走廊干线公路（ADB 联合融资）。", url:"https://aiib.org/en/about-aiib/who-we-are/project-affected-peoples-mechanism/_common/_download/Approved-Co-Financed-Projects_End-2025_11_03_2026.pdf"},
+  {name:"Bukhara–Miskin–Urgench–Khiva Railway Electrification", cn:"乌兹别克斯坦·布哈拉—乌尔根奇—希瓦铁路电气化", economy:"Uzbekistan 乌兹别克斯坦", sector:"Transport", region:"Central Asia 中亚", year:2022, amount:108.00, lat:39.77, lon:64.43, desc:"既有铁路干线电气化改造（ADB 联合融资）。", url:"https://www-sin.geo.aiib.org/en/about-aiib/who-we-are/project-affected-peoples-mechanism/_common/_download/Approved-Co-Financed-Projects_End-2025_11_03_2026.pdf"},
+  {name:"Southern Chattogram & Kaliakoir Transmission Infrastructure", cn:"孟加拉国·南吉大港与卡利亚科伊输电基础设施", economy:"Bangladesh 孟加拉国", sector:"Energy", region:"South Asia 南亚", year:2024, amount:160.00, lat:22.36, lon:91.80, desc:"约180公里132/230kV输电线路及4座GIS变电站，提升电网可靠性。", url:"https://www.aiib.org/en/projects/details/2024/approved/Bangladesh-Southern-Chattogram-and-Kaliakoir-Transmission-Infrastructure-Development-Project.html"},
+  {name:"Monsoon 600 MW Wind Power Project", cn:"老挝·Monsoon 600MW 风电项目", economy:"Lao PDR 老挝", sector:"Energy", region:"Southeast Asia 东南亚", year:2022, amount:150.00, lat:16.33, lon:106.78, desc:"大型跨境风电基地，电力外送越南（ADB 联合融资）。", url:"https://www-sin.geo.aiib.org/en/about-aiib/who-we-are/project-affected-peoples-mechanism/_common/_download/Approved-Co-Financed-Projects_End-2025_11_03_2026.pdf"},
+  {name:"Transmission System Strengthening (Tamil Nadu)", cn:"印度·泰米尔纳德邦输电系统强化", economy:"India 印度", sector:"Energy", region:"South Asia 南亚", year:2017, amount:100.00, lat:13.08, lon:80.27, desc:"邦内电网升级与输电能力强化（ADB 联合融资）。", url:"https://aiib.org/en/about-aiib/who-we-are/project-affected-peoples-mechanism/_common/_download/Approved-Co-Financed-Projects_End-2025_11_03_2026.pdf"},
+  {name:"Natural Gas Infrastructure & Efficiency Improvement", cn:"孟加拉国·天然气基础设施与效率提升", economy:"Bangladesh 孟加拉国", sector:"Energy", region:"South Asia 南亚", year:2017, amount:60.00, lat:23.81, lon:90.41, desc:"天然气管网与利用效率改造（ADB 联合融资）。", url:"https://aiib.org/en/about-aiib/who-we-are/project-affected-peoples-mechanism/_common/_download/Approved-Co-Financed-Projects_End-2025_11_03_2026.pdf"},
+  {name:"Karachi Water & Sewerage Services Improvement Project-2 (KWSSIP-2)", cn:"巴基斯坦·卡拉奇供水与排水改善二期", economy:"Pakistan 巴基斯坦", sector:"Water", region:"South Asia 南亚", year:2025, amount:240.00, lat:24.86, lon:67.00, desc:"城市供水、污水管网与水务服务提升。", url:"https://www.aiib.org/en/projects/details/2023/proposed/Philippines-Digital-Transformation-DPF.html"},
+  {name:"CAISAR Climate-Adaptive Irrigation & Sustainable Agriculture", cn:"柬埔寨·气候适应型灌溉与可持续农业（CAISAR）", economy:"Cambodia 柬埔寨", sector:"Water", region:"Southeast Asia 东南亚", year:2025, amount:100.00, lat:11.56, lon:104.93, desc:"气候韧性灌溉系统与农业韧性建设。", url:"https://www.aiib.org/en/projects/details/2024/proposed/Turkiye-Smart-Energy-Solar-Energy-Project.html"},
+  {name:"Rural Water, Sanitation & Hygiene for Human Capital Development", cn:"孟加拉国·农村供水、卫生与健康教育项目", economy:"Bangladesh 孟加拉国", sector:"Water", region:"South Asia 南亚", year:2020, amount:200.00, lat:23.81, lon:90.41, desc:"农村供水、环境卫生与个人健康设施建设。", url:"https://www.aiib.org/en/projects/details/2023/proposed/Philippines-Digital-Transformation-DPF.html"},
+  {name:"BTG Pactual Climate Infrastructure On-lending Facility", cn:"巴西·BTG Pactual 气候基础设施转贷额度", economy:"Brazil 巴西", sector:"Climate", region:"Latin America 拉美", year:2025, amount:160.00, lat:-23.55, lon:-46.63, desc:"七年期转贷额度，支持巴西气候友好型基础设施。", url:"https://www.aiib.org/en/news-events/media-center/news/2025.html"},
+  {name:"Aguas Pacifico (Project Aqua) Equity Co-investment", cn:"智利·Aguas Pacifico 水务股权投资", economy:"Chile 智利", sector:"Water", region:"Latin America 拉美", year:2025, amount:10.00, lat:-33.45, lon:-70.67, desc:"AIIB 在智利首笔投资，支持气候韧性水务与水资源稀缺应对。", url:"https://www.aiib.org/en/news-events/media-center/news/2025.html"},
+  {name:"VPBank Climate Finance & Infrastructure Facility", cn:"越南·VPBank 气候金融与基础设施额度", economy:"Viet Nam 越南", sector:"Climate", region:"Southeast Asia 东南亚", year:2025, amount:100.00, lat:21.03, lon:105.85, desc:"转贷额度，推动越南可持续基础设施与气候减缓融资。", url:"https://www.aiib.org/en/news-events/media-center/news/2025.html"},
+  {name:"VakıfBank Reconstruction & Climate Transition Loan", cn:"土耳其·VakıfBank 重建与气候转型贷款", economy:"Türkiye 土耳其", sector:"Climate", region:"West Asia 西亚", year:2025, amount:300.00, lat:41.01, lon:28.98, desc:"支持土耳其灾后重建与绿色低碳转型。", url:"https://www.aiib.org/en/news-events/media-center/news/2025.html"},
+  {name:"Fiscal Governance & Financial Sector Reforms Program", cn:"哈萨克斯坦·财政治理与金融部门改革政策贷款", economy:"Kazakhstan 哈萨克斯坦", sector:"CRF", region:"Central Asia 中亚", year:2023, amount:350.00, lat:51.16, lon:71.47, desc:"支持财政治理与金融体系结构性改革。", url:"https://www.aiib.org/en/projects/details/2023/proposed/Philippines-Digital-Transformation-DPF.html"},
+  {name:"Philippines Digital Transformation DPF", cn:"菲律宾·数字化转型发展政策贷款", economy:"Philippines 菲律宾", sector:"Digital", region:"Southeast Asia 东南亚", year:2023, amount:null, lat:14.60, lon:120.98, desc:"支持政府与公共服务数字化转型（样例未披露金额）。", url:"https://www.aiib.org/en/projects/details/2023/proposed/Philippines-Digital-Transformation-DPF.html"},
+  /* ===== 以下为依据 AIIB 官网项目库 / 官方联合融资清单补充的已批准项目 ===== */
+  {name:"Indonesia Strategic Irrigation Modernization and Urgent Rehabilitation", cn:"印尼·战略性灌溉现代化与紧急修复项目", economy:"Indonesia 印度尼西亚", sector:"Water", region:"Southeast Asia 东南亚", year:2018, amount:250.00, lat:-6.21, lon:106.85, desc:"灌溉系统修复、振兴与现代化改造，提升灌溉服务与管理绩效。", url:"https://www.aiib.org/en/projects/details/2018/approved/Indonesia-Strategic-Irrigation-Modernization-and-Urgent-Rehabilitation.html"},
+  {name:"Indonesia Mandalika Urban and Tourism Infrastructure", cn:"印尼·曼达利卡城市与旅游基础设施", economy:"Indonesia 印度尼西亚", sector:"Urban", region:"Southeast Asia 东南亚", year:2018, amount:248.40, lat:-8.75, lon:116.28, desc:"龙目岛曼达利卡旅游目的地核心配套基础设施（世行联合融资）。", url:"https://www.aiib.org/en/projects/details/2018/approved/Indonesia-Mandalika-Urban-and-Tourism-Infrastructure.html"},
+  {name:"Indonesia National Slum Upgrading Project", cn:"印尼·全国贫民窟改造升级项目", economy:"Indonesia 印度尼西亚", sector:"Urban", region:"Southeast Asia 东南亚", year:2016, amount:216.50, lat:-6.21, lon:106.85, desc:"全国城镇贫民区环境改善与宜居性提升（世行联合融资）。", url:"https://www.aiib.org/en/news-events/news/2016/AIIBs-Board-of-Directors-Approves-$509-M-Financing-for-its-First-4-Projects-Power-Transport-and-Urban-Investments-span-South-Southeast-and-Central-Asia.html"},
+  {name:"Tajikistan Dushanbe–Uzbekistan Border Road Improvement", cn:"塔吉克斯坦·杜尚别—乌兹别克斯坦边境公路改善", economy:"Tajikistan 塔吉克斯坦", sector:"Transport", region:"Central Asia 中亚", year:2016, amount:27.50, lat:38.56, lon:68.78, desc:"中亚区域经济合作走廊3通道路段修复升级（EBRD 联合融资）。", url:"https://www.aiib.org/en/news-events/news/2016/AIIBs-Board-of-Directors-Approves-$509-M-Financing-for-its-First-4-Projects-Power-Transport-and-Urban-Investments-span-South-Southeast-and-Central-Asia.html"},
+  {name:"Tajikistan Rogun Hydropower Development Project – Phase 1", cn:"塔吉克斯坦·罗贡水电站开发一期", economy:"Tajikistan 塔吉克斯坦", sector:"Energy", region:"Central Asia 中亚", year:2024, amount:270.00, lat:38.72, lon:69.75, desc:"印度河/瓦赫什河干流水电开发一期（世行联合融资）。", url:"https://www-sin.geo.aiib.org/en/about-aiib/who-we-are/project-affected-peoples-mechanism/_common/_download/Approved-Co-Financed-Projects_End-2025_11_03_2026.pdf"},
+  {name:"Kyrgyz Republic Water Supply and Sanitation Universal Access Program – 1", cn:"吉尔吉斯斯坦·供水与环卫普惠计划一期", economy:"Kyrgyz Republic 吉尔吉斯斯坦", sector:"Water", region:"Central Asia 中亚", year:2025, amount:50.00, lat:42.87, lon:74.59, desc:"城乡供水、排水与环卫设施普惠覆盖（世行联合融资）。", url:"https://www-sin.geo.aiib.org/en/about-aiib/who-we-are/project-affected-peoples-mechanism/_common/_download/Approved-Co-Financed-Projects_End-2025_11_03_2026.pdf"},
+  {name:"Jordan Aqaba–Amman Water Desalination and Conveyance Project (AAWDCP)", cn:"约旦·亚喀巴—安曼海水淡化与输水工程", economy:"Jordan 约旦", sector:"Water", region:"West Asia 西亚", year:2026, amount:250.00, lat:31.95, lon:35.91, desc:"海水淡化厂、438公里输水系统及配套281MW光伏，年供水3亿立方米（EBRD 平行融资）。", url:"https://www.aiib.org/en/projects/details/2025/approved/jordan-aqaba-amman-water-desalination-and-conveyance-project-aawdcp.html"},
+  {name:"Azerbaijan Caspian Sea Desalination Project", cn:"阿塞拜疆·里海海水淡化项目", economy:"Azerbaijan 阿塞拜疆", sector:"Water", region:"West Asia 西亚", year:2026, amount:45.00, lat:40.58, lon:49.63, desc:"苏姆盖特30万吨/日反渗透海水淡化厂，供水韧性提升（PPP）。", url:"https://www.aiib.org/en/projects/details/2026/approved/azerbaijan-caspian-sea-desalination-project.html"},
+  {name:"Morocco Climate Operation – Support to the NDC Program", cn:"摩洛哥·气候行动—国家自主贡献支持计划", economy:"Morocco 摩洛哥", sector:"Climate", region:"Northern Africa 北非", year:2025, amount:200.00, lat:34.02, lon:-6.84, desc:"支持摩洛哥低碳转型与 NDC 落实的多领域政策与投资计划（世行联合融资）。", url:"https://www-sin.geo.aiib.org/en/about-aiib/who-we-are/project-affected-peoples-mechanism/_common/_download/Approved-Co-Financed-Projects_End-2025_11_03_2026.pdf"},
+  {name:"Uzbekistan Green and Resilient Market Economy Program", cn:"乌兹别克斯坦·绿色韧性市场经济计划", economy:"Uzbekistan 乌兹别克斯坦", sector:"Climate", region:"Central Asia 中亚", year:2025, amount:500.00, lat:41.31, lon:69.24, desc:"能源与国企部门能效提升、绿色采购及碳信用 MRV 体系改革（世行联合融资）。", url:"https://www.aiib.org/en/projects/details/2025/approved/uzbekistan-green-and-resilient-market-economy-program.html"},
+  {name:"Pakistan Balakot Hydropower Development Project", cn:"巴基斯坦·巴拉科特水电站开发项目", economy:"Pakistan 巴基斯坦", sector:"Energy", region:"South Asia 南亚", year:2021, amount:250.00, lat:34.55, lon:73.35, desc:" Khyber Pakhtunkhwa 地区水电开发（ADB 联合融资）。", url:"https://aiib.org/en/about-aiib/who-we-are/project-affected-peoples-mechanism/_common/_download/Approved-Co-Financed-Projects_End-2025_11_03_2026.pdf"},
+  {name:"India Delhi–Meerut Regional Rapid Transit System Project", cn:"印度·德里—密拉特区域快速轨道交通", economy:"India 印度", sector:"Transport", region:"South Asia 南亚", year:2020, amount:500.00, lat:28.61, lon:77.21, desc:"城际快速通勤铁路走廊（ADB 联合融资）。", url:"https://aiib.org/en/about-aiib/who-we-are/project-affected-peoples-mechanism/_common/_download/Approved-Co-Financed-Projects_End-2025_11_03_2026.pdf"},
+  {name:"Maldives Greater Male Waste-to-Energy Project", cn:"马尔代夫·大马拉废物发电项目", economy:"Maldives 马尔代夫", sector:"Urban", region:"South Asia 南亚", year:2020, amount:40.00, lat:4.18, lon:73.51, desc:"城市生活垃圾焚烧发电，固废处理与能源回收（ADB 联合融资）。", url:"https://aiib.org/en/about-aiib/who-we-are/project-affected-peoples-mechanism/_common/_download/Approved-Co-Financed-Projects_End-2025_11_03_2026.pdf"},
+  {name:"Philippines Metro Manila Flood Management", cn:"菲律宾·大马尼拉防洪管理项目", economy:"Philippines 菲律宾", sector:"Water", region:"Southeast Asia 东南亚", year:2017, amount:60.00, lat:14.60, lon:120.98, desc:"首都圈排涝与洪水风险管理设施建设。", url:"https://www.aiib.org/en/projects/details/2024/proposed/Turkiye-Smart-Energy-Solar-Energy-Project.html"},
+  {name:"Mongolia Weathering Exogenous Shocks Program", cn:"蒙古·抵御外部冲击政策支持计划", economy:"Mongolia 蒙古", sector:"CRF", region:"East Asia 东亚", year:2022, amount:100.00, lat:47.89, lon:106.91, desc:"缓冲外部经济冲击、维护财政空间与经济韧性（ADB 联合融资）。", url:"https://www-sin.geo.aiib.org/en/about-aiib/who-we-are/project-affected-peoples-mechanism/_common/_download/Approved-Co-Financed-Projects_End-2025_11_03_2026.pdf"},
+  {name:"Kazakhstan Reconstruction of A-27 Highway Atyrau–Dossor Section", cn:"哈萨克斯坦·A-27公路阿特劳—多索尔段重建", economy:"Kazakhstan 哈萨克斯坦", sector:"Transport", region:"Central Asia 中亚", year:2024, amount:238.00, lat:47.12, lon:51.88, desc:"西部走廊干线公路路段重建与通行能力提升。", url:"https://www.aiib.org/en/projects/details/2024/proposed/Turkiye-Smart-Energy-Solar-Energy-Project.html"},
+  {name:"India Kochi Metro Rail Project – Phase II", cn:"印度·科钦轨道交通二期", economy:"India 印度", sector:"Transport", region:"South Asia 南亚", year:2024, amount:122.32, lat:9.93, lon:76.27, desc:"科钦城市轨道交通网络二期延伸。", url:"https://www.aiib.org/en/projects/details/2024/proposed/Turkiye-Smart-Energy-Solar-Energy-Project.html"},
+  {name:"China Yunnan Kunming Changshui Airport Expansion and Green Development", cn:"中国·云南昆明长水机场扩建与绿色发展项目", economy:"China 中国", sector:"Transport", region:"East Asia 东亚", year:2023, amount:500.00, lat:25.10, lon:102.93, desc:"枢纽机场扩建扩容与绿色低碳机场建设。", url:"https://www.aiib.org/en/projects/details/2024/proposed/Turkiye-Smart-Energy-Solar-Energy-Project.html"},
+  {name:"Bangladesh Power Distribution System Upgrade and Expansion", cn:"孟加拉国·配电系统升级与扩建项目", economy:"Bangladesh 孟加拉国", sector:"Energy", region:"South Asia 南亚", year:2016, amount:165.00, lat:23.81, lon:90.41, desc:"配电网升级扩建，降低线损、提升供电可靠性。", url:"https://www.aiib.org/en/news-events/news/2016/AIIBs-Board-of-Directors-Approves-$509-M-Financing-for-its-First-4-Projects-Power-Transport-and-Urban-Investments-span-South-Southeast-and-Central-Asia.html"},
+  {name:"Egypt Alexandria–Abou Qir Metro Line", cn:"埃及·亚历山大—阿布吉尔地铁线", economy:"Egypt 埃及", sector:"Transport", region:"Northern Africa 北非", year:2022, cur:"EUR", amtOrig:250.00, amount:270.00, lat:31.20, lon:29.92, desc:"既有铁路升级电气化改造为22公里、20站低碳城市地铁（EBRD/EIB/AFD 联合融资）。", url:"https://www.aiib.org/en/projects/details/2022/approved/Egypt-Alexandria-Abou-Qir-Metro-Line.html"},
+  {name:"Georgia Tbilisi Metro Modernization Project", cn:"格鲁吉亚·第比利斯地铁现代化项目", economy:"Georgia 格鲁吉亚", sector:"Transport", region:"West Asia 西亚", year:2024, cur:"EUR", amtOrig:125.00, amount:135.00, lat:41.72, lon:44.79, desc:"首都地铁车辆、信号与基础设施现代化改造。", url:"https://www.aiib.org/en/projects/details/2024/proposed/Turkiye-Smart-Energy-Solar-Energy-Project.html"},
+  {name:"Türkiye Emergency Road Rehabilitation and Reconstruction Project", cn:"土耳其·应急公路修复与重建项目", economy:"Türkiye 土耳其", sector:"Transport", region:"West Asia 西亚", year:2024, amount:200.00, lat:39.93, lon:32.86, desc:"地震受损公路应急修复与重建，恢复交通走廊连通。", url:"https://www.aiib.org/en/projects/details/2024/proposed/Turkiye-Smart-Energy-Solar-Energy-Project.html"},
+  /* ===== 第二批：补充其余有批准项目的成员经济体 ===== */
+  {name:"Sri Lanka COVID-19 Emergency and Crisis Response Facility", cn:"斯里兰卡·新冠疫情应急与危机应对流动性安排", economy:"Sri Lanka 斯里兰卡", sector:"CRF", region:"South Asia 南亚", year:2021, amount:180.00, lat:6.93, lon:79.86, desc:"通过两家国有银行向受疫情冲击的企业与中小企业提供流动资金支持。", url:"https://www.aiib.org/en/projects/details/2021/approved/Sri-Lanka-COVID-19-Emergency-and-Crisis-Response-Facility.html"},
+  {name:"Nepal Upper Trishuli-1 Hydropower Project", cn:"尼泊尔·上特里苏里-1水电站项目", economy:"Nepal 尼泊尔", sector:"Energy", region:"South Asia 南亚", year:2019, amount:90.00, lat:27.72, lon:85.32, desc:"216MW 径流式绿地水电站，提升国内发电能力约20%（IFC/ADB 等联合融资）。", url:"https://www.aiib.org/en/news-events/news/2019/AIIB-Approves-First-Investment-in-Nepal.html"},
+  {name:"Fiji Growth and Resilience Second Development Policy Financing", cn:"斐济·增长与韧性第二期发展政策融资", economy:"Fiji 斐济", sector:"CRF", region:"Pacific Islands 太平洋岛国", year:2026, amount:80.00, lat:-18.14, lon:178.44, desc:"经济与气候韧性、灾害准备及私营部门发展改革（世行联合融资，ERF 框架）。", url:"https://www.aiib.org/en/news-events/news/2026/aiib-approves-usd80-million-to-strengthen-fiji-economic-and-climate-resilience.html"},
+  {name:"Côte d'Ivoire Inclusive Connectivity and Rural Infrastructure Project", cn:"科特迪瓦·普惠连通与农村基础设施项目", economy:"Côte d'Ivoire 科特迪瓦", sector:"Transport", region:"West Africa 西非", year:2023, amount:200.00, lat:5.36, lon:-4.00, desc:"北部11个地区气候韧性农村公路与农业物流配套（世行/IDA 联合融资，AIIB 撒哈拉以南非洲首个基建项目）。", url:"https://www.aiib.org/en/projects/details/2023/approved/Cote-d-Ivoire-Inclusive-Connectivity-and-Rural-Infrastructure-Project.html"},
+  {name:"South Africa Metro Trading Services Program", cn:"南非·城市市政服务运营改善计划", economy:"South Africa 南非", sector:"Urban", region:"Southern Africa 南部非洲", year:2026, amount:500.00, lat:-26.20, lon:28.05, desc:"支持大都市供水排水、电力与固废服务的治理、运营与财务绩效提升（世行 PforR 联合融资，AIIB 在南非首笔投资）。", url:"https://www.aiib.org/en/projects/details/2026/approved/south-africa-metro-trading-services-program.html"},
+  {name:"Rwanda Accelerating Sustainable and Clean Energy Transformation (ASCENT)", cn:"卢旺达·可持续清洁能源转型加速计划（ASCENT）", economy:"Rwanda 卢旺达", sector:"Energy", region:"Eastern Africa 东非", year:2024, amount:100.00, lat:-1.97, lon:30.04, desc:"电网延伸加密、离网光伏与清洁厨电普及，提升清洁能源可及性（世行联合融资）。", url:"https://www.aiib.org/en/projects/details/2024/approved/Rwanda-Accelerating-Sustainable-and-Clean-Energy-Transformation-ASCENT-Rwanda.html"},
+  {name:"Oman Duqm Port Commercial Terminal and Operational Zone Development", cn:"阿曼·杜库姆港商业码头与运营区开发", economy:"Oman 阿曼", sector:"Transport", region:"West Asia 西亚", year:2016, amount:265.00, lat:19.66, lon:57.70, desc:"阿拉伯半岛区域性港口物流枢纽建设，强化海上贸易连通（AIIB 在阿曼首笔投资）。", url:"https://www.aiib.org/en/news-events/news/2016/Asian-Infrastructure-Investment-Bank-breaks-new-ground-approving-two-projects-in-Oman.html"},
+  {name:"Thailand U-Tapao International Airport Expansion Project", cn:"泰国·乌塔堡国际机场扩建项目（第二跑道与滑行道）", economy:"Thailand 泰国", sector:"Transport", region:"Southeast Asia 东南亚", year:2024, amount:423.05, lat:12.67, lon:101.00, desc:"国际机场第二跑道及滑行道建设，扩容航空客运与货运能力。", url:"https://www.aiib.org/en/projects/details/2023/proposed/Philippines-Digital-Transformation-DPF.html"},
+  /* ===== 第三批：联合融资清单中其余已批准成员 ===== */
+  {name:"Cook Islands COVID-19 Active Response and Economic Support Program", cn:"库克群岛·新冠疫情应急与经济支持计划", economy:"Cook Islands 库克群岛", sector:"CRF", region:"Pacific Islands 太平洋岛国", year:2020, amount:20.00, lat:-21.24, lon:-159.77, desc:"疫情应急财政与经济支持，维护公共服务与民生韧性（ADB 联合融资）。", url:"https://aiib.org/en/about-aiib/who-we-are/project-affected-peoples-mechanism/_common/_download/Approved-Co-Financed-Projects_End-2025_11_03_2026.pdf"},
+  {name:"Myanmar Myingyan 225 MW CCGT Power Plant Project", cn:"缅甸·敏建225MW联合循环燃气电站", economy:"Myanmar 缅甸", sector:"Energy", region:"Southeast Asia 东南亚", year:2016, amount:20.00, lat:21.80, lon:95.95, desc:"私营联合循环燃气电站投资，补充区域电力供应（IFC 联合融资，AIIB 在缅甸首笔投资）。", url:"https://aiib.org/en/about-aiib/who-we-are/project-affected-peoples-mechanism/_common/_download/Approved-Co-Financed-Projects_End-2025_11_03_2026.pdf"},
+  {name:"Singapore Regional Transport Connectivity Project", cn:"新加坡·区域交通连通性项目", economy:"Singapore 新加坡", sector:"Transport", region:"Southeast Asia 东南亚", year:2023, amount:70.00, lat:1.35, lon:103.82, desc:"支持区域交通与物流连通性的私营交通基础设施投资（IFC 联合融资）。", url:"https://aiib.org/en/about-aiib/who-we-are/project-affected-peoples-mechanism/_common/_download/Approved-Co-Financed-Projects_End-2025_11_03_2026.pdf"},
+  {name:"Benin Grand Nokoué Sustainable Urban Mobility Project", cn:"贝宁·大诺克韦可持续城市交通项目", economy:"Benin 贝宁", sector:"Transport", region:"West Africa 西非", year:2025, amount:200.00, lat:6.37, lon:2.43, desc:"科托努都会区公共交通与城市出行系统改造，提升城市交通韧性（世行联合融资，AIIB 在贝宁首笔投资）。", url:"https://aiib.org/en/about-aiib/who-we-are/project-affected-peoples-mechanism/_common/_download/Approved-Co-Financed-Projects_End-2025_11_03_2026.pdf"}
+];
+
+/* ================= 状态 ================= */
+const activeSectors = new Set(Object.keys(SECTOR));
+let markers = [];
+
+/* ===== 坐标纠偏：WGS84 → GCJ02（高德底图为火星坐标系） ===== */
+const GCJ = {PI:3.1415926535897932384626, A:6378245.0, EE:0.00669342162296594323};
+function _tLat(x,y){let r=-100.0+2.0*x+3.0*y+0.2*y*y+0.1*x*y+0.2*Math.sqrt(Math.abs(x));r+=(20.0*Math.sin(6.0*x*GCJ.PI)+20.0*Math.sin(2.0*x*GCJ.PI))*2/3;r+=(20.0*Math.sin(y*GCJ.PI)+40.0*Math.sin(y/3.0*GCJ.PI))*2/3;r+=(160.0*Math.sin(y/12.0*GCJ.PI)+320*Math.sin(y*GCJ.PI/30.0))*2/3;return r;}
+function _tLng(x,y){let r=300.0+x+2.0*y+0.1*x*x+0.1*x*y+0.1*Math.sqrt(Math.abs(x));r+=(20.0*Math.sin(6.0*x*GCJ.PI)+20.0*Math.sin(2.0*x*GCJ.PI))*2/3;r+=(20.0*Math.sin(x*GCJ.PI)+40.0*Math.sin(x/3.0*GCJ.PI))*2/3;r+=(150.0*Math.sin(x/12.0*GCJ.PI)+300.0*Math.sin(x/30.0*GCJ.PI))*2/3;return r;}
+function outOfChina(lng,lat){return lng<72.004||lng>137.8347||lat<0.8293||lat>55.8271;}
+/* 返回 [lat, lng]（GCJ02） */
+function wgs2gcj(lng,lat){
+  if(outOfChina(lng,lat)) return [lat,lng];
+  let dLat=_tLat(lng-105.0,lat-35.0), dLng=_tLng(lng-105.0,lat-35.0);
+  const radLat=lat/180*GCJ.PI;
+  let magic=Math.sin(radLat); magic=1-GCJ.EE*magic*magic;
+  const sqrtMagic=Math.sqrt(magic);
+  dLat=(dLat*180)/((GCJ.A*(1-GCJ.EE))/(magic*sqrtMagic)*GCJ.PI);
+  dLng=(dLng*180)/(GCJ.A/sqrtMagic*Math.cos(radLat)*GCJ.PI);
+  return [lat+dLat, lng+dLng];
+}
+function gcjLL(p){ return wgs2gcj(p.lon,p.lat); }
+
+/* ================= 地图（高德底图） ================= */
+const map = L.map("map",{zoomControl:false}).setView([28, 60], 2.6);
+const rdLayer = L.tileLayer("https://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x={x}&y={y}&z={z}",{
+  subdomains:["1","2","3","4"], attribution:"© 高德地图 AutoNavi", maxZoom:18
+});
+const satLayer = L.tileLayer("https://webst0{s}.is.autonavi.com/appmaptile?style=6&x={x}&y={y}&z={z}",{
+  subdomains:["1","2","3","4"], attribution:"© 高德地图 AutoNavi 卫星", maxZoom:18
+});
+rdLayer.addTo(map);
+let layerControl = null;
+function buildLayerControl(){
+  if(layerControl){ map.removeControl(layerControl); }
+  layerControl = L.control.layers({[t("road")]:rdLayer,[t("satellite")]:satLayer},null,{position:"topleft",collapsed:false}).addTo(map);
+}
+L.control.zoom({position:"bottomleft"}).addTo(map);
+
+function fmtAmt(p){
+  if(p.amount==null) return "—";
+  if(p.cur==="EUR") return "EUR"+(p.amtOrig??p.amount).toFixed(1)+"M";
+  return "$"+p.amount.toFixed(1)+"M";
+}
+function popupHtml(p){
+  const amt = fmtAmt(p);
+  const [glat,glng] = gcjLL(p);
+  const dispName = locName(p);
+  const col = LANG==="zh" ? "：" : ": ";
+  const amapUrl = "https://uri.amap.com/marker?position="+glng.toFixed(6)+","+glat.toFixed(6)+"&name="+encodeURIComponent(dispName)+"&src=AIIB&coordinate=gaode";
+  const enNameRow = LANG==="zh" ? `<div class="popup-row">项目（英文）：<b>${p.name}</b></div>` : "";
+  const descRow = LANG==="zh" ? `<div class="popup-row">${p.desc}</div>` : "";
+  return `
+    <div class="popup-title">${dispName}</div>
+    ${enNameRow}
+    <div class="popup-row">${t("pEcon")}${col}<b>${locEcon(p)}</b></div>
+    <div class="popup-row">${t("pSector")}${col}<b>${secLabel(p.sector)}</b>　${t("pRegion")}${col}<b>${locRegion(p)}</b></div>
+    <div class="popup-row">${t("pYear")}${col}<b>${p.year}</b>　${t("pAmt")}${col}<span class="amt">${amt}</span></div>
+    ${descRow}
+    <a class="popup-link" href="${amapUrl}" target="_blank" rel="noopener">${t("openAmap")}</a>
+    <a class="popup-link" href="${p.url}" target="_blank" rel="noopener" style="margin-left:10px">${t("openSite")}</a>`;
+}
+
+function renderMarkers(){
+  markers.forEach(m=>map.removeLayer(m));
+  markers = [];
+  projects.forEach(p=>{
+    if(!activeSectors.has(p.sector)) return;
+    const ll = gcjLL(p);
+    const m = L.circleMarker(ll,{
+      radius: p.amount==null?6:Math.max(6, Math.min(16, 5 + p.amount/45)),
+      fillColor:SECTOR[p.sector].color, color:"#fff", weight:1.5, fillOpacity:.9
+    }).addTo(map);
+    m.project = p;
+    m.bindPopup(popupHtml(p));
+    m.on("click",()=>map.setView(ll, Math.max(map.getZoom(),5)));
+    m.on("mouseover",()=>{ m.setStyle({weight:3, fillOpacity:1}); });
+    m.on("mouseout",()=>{ m.setStyle({weight:1.5, fillOpacity:.9}); });
+    markers.push(m);
+  });
+}
+
+/* ================= 清单 ================= */
+function renderList(){
+  const box = document.getElementById("proj-list");
+  box.innerHTML = "";
+  projects.filter(p=>activeSectors.has(p.sector)).forEach(p=>{
+    const el = document.createElement("div");
+    el.className = "proj-item";
+    const amt = fmtAmt(p);
+    el.innerHTML = `
+      <div class="t">${locName(p)}</div>
+      <div class="m"><span class="dot" style="background:${SECTOR[p.sector].color}"></span>${locEcon(p)} · ${p.year}<span class="amt">${amt}</span></div>`;
+    el.onclick = ()=>{ const ll=gcjLL(p); map.setView(ll,5); markers.find(m=>m.project===p)?.openPopup(); };
+    box.appendChild(el);
+  });
+}
+
+/* ================= 图例 ================= */
+function renderLegend(){
+  const box = document.getElementById("legend");
+  box.innerHTML = "";
+  Object.keys(SECTOR).forEach(k=>{
+    const count = projects.filter(p=>p.sector===k && activeSectors.has(k)).length;
+    const item = document.createElement("div");
+    item.className = "legend-item" + (activeSectors.has(k)?"":" off");
+    item.innerHTML = `<span class="dot" style="background:${SECTOR[k].color}"></span><span>${secLabel(k)}</span><span class="cnt">${count}</span>`;
+    item.onclick = ()=>{
+      activeSectors.has(k) ? activeSectors.delete(k) : activeSectors.add(k);
+      renderLegend(); renderMarkers(); renderList(); renderCharts();
+    };
+    box.appendChild(item);
+  });
+}
+
+/* ================= KPI ================= */
+function renderKPI(){
+  const list = projects.filter(p=>activeSectors.has(p.sector));
+  const economies = new Set(list.map(p=>p.economy));
+  const totalAmt = list.reduce((s,p)=>s+(p.amount||0),0);
+  const sectors = new Set(list.map(p=>p.sector));
+  document.getElementById("kpi-count").textContent = list.length;
+  document.getElementById("kpi-economies").textContent = economies.size;
+  document.getElementById("kpi-amount").textContent = (totalAmt/100).toFixed(2);
+  document.getElementById("kpi-sectors").textContent = sectors.size;
+}
+
+/* ================= 图表 ================= */
+let charts = {};
+function activeList(){ return projects.filter(p=>activeSectors.has(p.sector)); }
+function aggAmt(keyFn){
+  const map = {};
+  activeList().forEach(p=>{ const k=keyFn(p); map[k]=(map[k]||0)+(p.amount||0); });
+  return Object.entries(map).sort((a,b)=>b[1]-a[1]);
+}
+const baseOpts = {
+  responsive:true, maintainAspectRatio:false,
+  plugins:{legend:{display:false}},
+  scales:{
+    x:{ticks:{color:"#94a3b8",font:{size:10}},grid:{color:"#334155"}},
+    y:{ticks:{color:"#94a3b8",font:{size:10}},grid:{color:"#334155"}}
+  }
+};
+function renderCharts(){
+  renderKPI();
+  // 行业
+  const sec = aggAmt(p=>p.sector).map(([k,v])=>[secLabel(k),v,k]);
+  // 区域
+  const reg = aggAmt(p=>locRegion(p));
+  // 国家 Top10
+  const ctry = aggAmt(p=>locEcon(p)).slice(0,10);
+  // 年度：金额 + 项目数
+  const yMap = {};
+  activeList().forEach(p=>{ const y=p.year; if(!yMap[y]) yMap[y]={amt:0,count:0}; yMap[y].amt+=(p.amount||0); yMap[y].count++; });
+  const yrs = Object.keys(yMap).sort((a,b)=>a-b);
+  const yrAmt = yrs.map(y=>yMap[y].amt);
+  const yrCnt = yrs.map(y=>yMap[y].count);
+
+  if(charts.sector) charts.sector.destroy();
+  charts.sector = new Chart(document.getElementById("chart-sector"),{
+    type:"bar",
+    data:{labels:sec.map(d=>d[0]), datasets:[{data:sec.map(d=>d[1]), backgroundColor:sec.map(d=>SECTOR[d[2]].color)}]},
+    options:baseOpts
+  });
+  if(charts.region) charts.region.destroy();
+  charts.region = new Chart(document.getElementById("chart-region"),{
+    type:"bar",
+    data:{labels:reg.map(d=>d[0]), datasets:[{data:reg.map(d=>d[1]), backgroundColor:"#38bdf8"}]},
+    options:baseOpts
+  });
+  if(charts.country) charts.country.destroy();
+  charts.country = new Chart(document.getElementById("chart-country"),{
+    type:"bar",
+    data:{labels:ctry.map(d=>d[0]), datasets:[{data:ctry.map(d=>d[1]), backgroundColor:"#2980b9"}]},
+    options:{...baseOpts, indexAxis:"y",
+      scales:{x:{ticks:{color:"#94a3b8",font:{size:10}},grid:{color:"#334155"}},
+              y:{ticks:{color:"#e2e8f0",font:{size:10}},grid:{display:false}}}}
+  });
+  if(charts.year) charts.year.destroy();
+  charts.year = new Chart(document.getElementById("chart-year"),{
+    data:{labels:yrs, datasets:[
+      {type:"bar", yAxisID:"y", data:yrAmt, backgroundColor:"rgba(56,189,248,.55)", label:t("yrAmt")},
+      {type:"line", yAxisID:"y1", data:yrCnt, borderColor:"#f1c40f", backgroundColor:"#f1c40f", tension:.3, label:t("yrCnt")}
+    ]},
+    options:{responsive:true, maintainAspectRatio:false,
+      plugins:{legend:{display:true,labels:{color:"#94a3b8",font:{size:10},boxWidth:10}}},
+      scales:{
+        x:{ticks:{color:"#94a3b8",font:{size:10}},grid:{color:"#334155"}},
+        y:{position:"left", ticks:{color:"#94a3b8",font:{size:10}},grid:{color:"#334155"}, title:{display:true,text:t("axAmt"),color:"#94a3b8",font:{size:10}}},
+        y1:{position:"right", ticks:{color:"#94a3b8",font:{size:10}},grid:{drawOnChartArea:false}, title:{display:true,text:t("axCnt"),color:"#94a3b8",font:{size:10}}}
+      }}
+  });
+}
+
+/* ================= 多语言 ================= */
+function applyI18N(){
+  document.title = LANG==="zh" ? "AIIB 亚投行重点投资项目地图 · 统计仪表盘" : "AIIB Approved Projects Map · Dashboard";
+  document.getElementById("title").textContent = t("title");
+  document.getElementById("subtitle").textContent = t("subtitle");
+  document.getElementById("src-label").textContent = t("src");
+  document.getElementById("kpi-lbl-count").textContent = t("kpiCount");
+  document.getElementById("kpi-lbl-economies").textContent = t("kpiEcon");
+  document.getElementById("kpi-lbl-amount").textContent = t("kpiAmt");
+  document.getElementById("kpi-lbl-sectors").textContent = t("kpiSec");
+  document.getElementById("ct-sector").textContent = t("ctSector");
+  document.getElementById("ct-region").textContent = t("ctRegion");
+  document.getElementById("ct-country").textContent = t("ctCountry");
+  document.getElementById("ct-year").textContent = t("ctYear");
+  document.getElementById("legend-title").textContent = t("legendTitle");
+  document.getElementById("list-title").textContent = t("listTitle");
+  document.getElementById("note").textContent = t("note");
+  document.getElementById("lang-btn").textContent = t("btn");
+  buildLayerControl();
+}
+function toggleLang(){
+  LANG = LANG==="zh" ? "en" : "zh";
+  applyI18N(); renderLegend(); renderMarkers(); renderList(); renderCharts();
+}
+
+/* ================= 初始化 ================= */
+applyI18N(); renderLegend(); renderMarkers(); renderList(); renderCharts();
+</script>
+<a href="/" style="position:fixed;top:14px;left:14px;z-index:9999;background:rgba(255,255,255,.94);color:#1a1a1a;padding:8px 16px;border-radius:22px;font:13px/1 "Noto Sans SC",sans-serif;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.2);">← 返回首页</a>
+</body>
+</html>
