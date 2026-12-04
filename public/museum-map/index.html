@@ -69,7 +69,6 @@
   .m-card .top{display:flex; justify-content:space-between; align-items:baseline; gap:8px}
   .m-card .name{font-weight:700; font-size:14.5px}
   .m-card .city{font-size:12px; color:var(--muted)}
-  .m-card .m-thumb{width:100%; height:78px; object-fit:cover; border-radius:6px; margin-top:8px; display:block; background:#10131a}
   .tag{font-size:11px; padding:2px 8px; border-radius:6px; color:#fff; white-space:nowrap}
   .tag.S{background:var(--s)} .tag.A{background:var(--a)} .tag.B{background:var(--b)}
   .m-card .treasures{margin-top:7px; font-size:12.5px; color:#c2c9d4; line-height:1.6}
@@ -121,8 +120,27 @@
     border-radius:8px; margin:8px 0 2px; display:block;
   }
   .popup .p-img-cap{font-size:11px; color:var(--muted); margin-top:4px}
+  .zoomable{cursor:zoom-in}
+  #lightbox{position:fixed; inset:0; background:rgba(6,8,11,.88); display:none; align-items:center; justify-content:center; z-index:10000; padding:32px}
+  #lightbox.open{display:flex}
+  #lightbox img{max-width:92%; max-height:88%; object-fit:contain; border-radius:10px; box-shadow:0 8px 40px rgba(0,0,0,.6)}
+  #lightbox .lb-close{position:absolute; top:18px; right:22px; color:#e9e6de; font-size:30px; line-height:1; cursor:pointer; background:none; border:none}
+  #lightbox .lb-cap{position:absolute; bottom:18px; left:50%; transform:translateX(-50%); color:#c8cfd9; font-size:13px; background:rgba(0,0,0,.45); padding:6px 14px; border-radius:14px; max-width:80%; text-align:center}
   .popup .p-treasure{font-size:13px; line-height:1.7; margin-top:4px}
   .popup .p-treasure b{color:var(--gold)}
+  .relic-tabs{margin-top:10px}
+  .r-tabs{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px}
+  .r-tab{background:#202734; border:1px solid var(--line); color:var(--ink); font-size:11.5px; padding:5px 9px; border-radius:14px; cursor:pointer; max-width:100%; text-align:center}
+  .r-tab.active{background:var(--gold); color:#1a1408; border-color:var(--gold); font-weight:600}
+  .r-panes{display:flex; flex-direction:column; gap:10px}
+  .r-pane{display:none; gap:10px; background:#202734; border:1px solid var(--line); border-radius:8px; padding:9px}
+  .r-pane.show{display:flex}
+  .r-pane .r-img{width:84px; height:84px; object-fit:contain; background:#10131a; border-radius:6px; flex:none}
+  .r-pane .r-body{flex:1; min-width:0}
+  .r-name{font-size:13px; line-height:1.5}
+  .r-name b{color:var(--gold)}
+  .r-meta{margin-left:6px; font-size:11px; color:var(--muted)}
+  .r-desc{font-size:11.5px; color:#a7aeba; line-height:1.6; margin-top:3px}
   .popup .p-desc{font-size:12px; color:#a7aeba; line-height:1.7; margin-top:8px; border-top:1px dashed var(--line); padding-top:8px}
   .popup .p-visit{margin-top:10px; border-top:1px dashed var(--line); padding-top:8px; display:flex; flex-direction:column; gap:5px; font-size:12.5px}
   .popup .p-visit .v{display:flex; gap:6px; align-items:baseline}
@@ -214,41 +232,203 @@ const IMG = {
   "西安碑林博物馆":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VKxmb6JcLojFACxYuSBcl9Rinzg",
   "内蒙古博物院":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NOKcbs59ooLssSxTbENcSgLhnRb",
   "广东省博物馆":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JT6hbQi3EoxF3lx1y7eczQMWnEd",
-  /* 本轮补充：本地图片（Wikimedia Commons / 360百科），key 与 MUSEUMS 的 name 一致 */
-  "沈阳故宫博物院":{u:"img/m01.jpg",c:"大政殿藻井（Wikimedia Commons · CC BY-SA 4.0）"},
-  "吉林省博物院":{u:"img/m02.jpg",c:"馆藏文物（Wikimedia Commons · CC0）"},
-  "黑龙江省博物馆":{u:"img/m03.jpg",c:"馆舍（Wikimedia Commons · CC BY-SA）"},
-  "中国京杭大运河博物馆":{u:"img/m04.jpg",c:"馆舍（图源：360百科）"},
-  "福建博物院":{u:"img/m05.jpg",c:"馆舍（Wikimedia Commons · CC BY-SA 4.0）"},
-  "孔子博物馆":{u:"img/m06.jpg",c:"孔子画像·孔府旧藏（Wikimedia Commons · CC BY 2.0）"},
-  "四川博物院":{u:"img/m07.jpg",c:"战国青铜剑（Wikimedia Commons · CC0）"},
-  "自贡恐龙博物馆":{u:"img/m08.jpg",c:"天府峨眉龙骨架（Wikimedia Commons）"},
-  "贵州省博物馆":{u:"img/m09.jpg",c:"东汉铜车马·镇馆之宝（Wikimedia Commons）"},
-  "台北故宫博物院":{u:"img/m10.jpg",c:"翠玉白菜·镇馆之宝（Wikimedia Commons）"},
-  "国立历史博物馆":{u:"img/m11.jpg",c:"馆舍·南海学园（Wikimedia Commons）"},
-  "国立台湾博物馆":{u:"img/m12.jpg",c:"馆舍（Wikimedia Commons）"},
-  "国立自然科学博物馆":{u:"img/m13.jpg",c:"馆舍（Wikimedia Commons）"},
-  "奇美博物馆":{u:"img/m14.jpg",c:"馆舍（Wikimedia Commons）"},
-  "侵华日军南京大屠杀遇难同胞纪念馆":{u:"img/m15.jpg",c:"纪念馆（Wikimedia Commons · CC0）"},
-  "中国人民抗日战争纪念馆":{u:"img/m16.jpg",c:"馆藏文物（Wikimedia Commons · CC0）"},
-  "井冈山革命博物馆":{u:"img/m17.jpg",c:"馆舍（Wikimedia Commons）"},
-  "延安革命纪念馆":{u:"img/m18.jpg",c:"馆舍正门（Wikimedia Commons）"},
-  "遵义会议会址纪念馆":{u:"img/m19.jpg",c:"遵义会议会址（Wikimedia Commons）"},
-  "西柏坡纪念馆":{u:"img/m20.jpg",c:"馆舍（Wikimedia Commons）"},
-  "八路军太行纪念馆":{u:"img/m21.jpg",c:"馆舍（图源：360百科）"},
-  "南昌八一起义纪念馆":{u:"img/m22.jpg",c:"纪念馆建筑（Wikimedia Commons · CC BY-SA）"},
-  "中共一大纪念馆":{u:"img/m23.jpg",c:"一大会址（Wikimedia Commons · CC BY-SA）"},
-  "东北烈士纪念馆":{u:"img/m24.jpg",c:"馆舍（Wikimedia Commons · CC BY-SA）"},
-  "殷墟博物馆":{u:"img/m25.jpg",c:"商代青铜簋（Wikimedia Commons · CC0）"},
-  "良渚博物院":{u:"img/m26.jpg",c:"良渚文化玉琮·浙江省博藏（Wikimedia Commons）"},
-  "周口店北京人遗址博物馆":{u:"img/m27.jpg",c:"周口店遗址公园入口（Wikimedia Commons）"},
-  "敦煌研究院（莫高窟）":{u:"img/m28.jpg",c:"莫高窟壁画（Wikimedia Commons · CC BY-SA 4.0）"},
-  "扬州中国大运河博物馆":{u:"img/m29.jpg",c:"大运河博物馆·扬州（Wikimedia Commons · CC BY-SA 4.0）"},
-  "中国航海博物馆":{u:"img/m30.jpg",c:"临港新片区航拍·含航海博物馆（Wikimedia Commons · CC BY 4.0）"},
-  "中国航空博物馆":{u:"img/m31.jpg",c:"博物馆机群（Wikimedia Commons · CC BY-SA 2.0）"},
-  "旅顺博物馆":{u:"img/m32.jpg",c:"馆舍（Wikimedia Commons · CC BY-SA 4.0）"},
-  "孙中山故居纪念馆":{u:"img/m33.jpg",c:"翠亨村故居（Wikimedia Commons · CC0）"},
-  "绍兴鲁迅纪念馆":{u:"img/m34.jpg",c:"鲁迅故居·绍兴鲁迅中路229号（Wikimedia Commons · CC BY-SA 3.0）"}
+  "侵华日军南京大屠杀遇难同胞纪念馆":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ORa5bwgEroDoNlxEE4Ac1bhgnYb",
+  "中国人民抗日战争纪念馆":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Uy02bA9ZMoqIvyxNWM6cfZ0wnJt",
+  "井冈山革命博物馆":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CAnUb4F9rom8u1xjrHIcLdRonLh",
+  "延安革命纪念馆":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XeVCbASxAoTXOPxsOAscWJ8Enqd",
+  "遵义会议会址纪念馆":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BaJWbcFsxo3WQsxE1BOc9XY2nxf",
+  "西柏坡纪念馆":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Qc7ybzmgzoBPXsxP1FLc6rdqnCg",
+  "八路军太行纪念馆":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FAw0bVVA2oCRmvxr2awcYTE5nUf",
+  "南昌八一起义纪念馆":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/O4iAboxomonmUZx3NupcdrH0nuh",
+  "中共一大纪念馆":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DiwCbeI8OoZZlYxQtJic6wV1nee",
+  "东北烈士纪念馆":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Q73BbMqoxoJBhZxizgecZBCfnMd",
+  "殷墟博物馆":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/L7oXb3lLBoDs6Ix4zYMcLweenod",
+  "周口店北京人遗址博物馆":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JvjBbn2Ssor7p5x7gJLcil0jnGe",
+  "敦煌研究院（莫高窟）":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BZlHbbi21oD1ycxLwWkcyVhHn9e",
+  "扬州中国大运河博物馆":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FuNBbGMuNoh0qfxsAuYcpZB3nef",
+  "中国航海博物馆":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ImP3bkfecoslIcxYZX0cGQjynMc",
+  "中国航空博物馆":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XsasbNYbhoz1Kdxtg2Kctv2EnRf",
+  "旅顺博物馆":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DCZubJnKToX4OexX9DmcuJAmnUd",
+  "孙中山故居纪念馆":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IlKdbcUXAostZGxDjc7c7kXXnIi",
+  "绍兴鲁迅纪念馆":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NfjObFSuFoktPixdC3VcT5CAnny",
+  "中国京杭大运河博物馆":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Kx2qbPw8boMbV0xwG1HcrmzPnfg",
+  "良渚博物院":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZSfDb5Ivrokj4rxlioRcTCsznkb",
+  "黑龙江省博物馆":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PV8ObBWysoxrQBxyTKgcFG95nBf",
+  "福建博物院":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FqUPbmag8odw3ExHGL4crdL7nnw",
+  "奇美博物馆":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HvYObqu4wobLXux5jj3cwC0lntg",
+  "自贡恐龙博物馆":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/A8rlb9BQKo9VpqxeBMwceN2Tnbc",
+  "贵州省博物馆":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XXAWbxwgGoBoizxg1JucaSI1nQd",
+  "四川博物院":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MDhyb1xZ1otbROxkwVacxUrunFe",
+  "沈阳故宫博物院":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DU8RbhO8wongPPxJfDVckbVenYf",
+  "孔子博物馆":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VRwKbbzyRoucWFxU6FicxGLZnlb",
+  "国立历史博物馆":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CpIRbbvn9oV0tuxuDujcTsFGnDg",
+  "国立台湾博物馆":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NGN4bcsqFoZ2ANxaT5ncC3ROnne",
+  "国立自然科学博物馆":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CjPObbXnho7nWGxuj3WclOU3nuc",
+  "吉林省博物院":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YLEIbNE11oEDvpxzNZccW9OBnqg",
+  "台北故宫博物院":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Lf2RbbPVHosYsGxjFh2cJzjOnvf"
+};;
+
+/* 次镇馆之宝图片（key 为馆名，按下标对应 treasures；无图则留空） */
+const IMG2 = {
+  "中国国家博物馆":["","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZLA0bwk32o8leAxWPyocz2bJnrf","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FBusbjnW4owGzKxQUJJcG3Iwnyh","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SK2ab5PUFogrpAxUGrvc9AKinyg"],
+  "湖北省博物馆":["","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/S9jEbO8ymoiumsx55t2ct7RJn0d","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PzIdbospRoXugoxKjAPcrCG0ned","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BlTLbBHPtoq3jDx0d5Lc9btTnqh"],
+  "河北博物院":["","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RlVGb5e5Co1v2FxS0Ducbt3hnGc","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IfkObYl89oXKmkx4KmtcjHCtnph"],
+  "河南博物院":["","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Vod3bjhdoo6M7Fxl3mkchq2XnFf","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Urg9biSfmoYDSrxr7k5cIdMLnjf","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JigobTipboMw0KxKIp0cW7y5nvf"],
+  "故宫博物院":["","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UwS6bpICJoro3zxdU0IclZfhnSe","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Lfa9bYqhnoHq3MxTu3Ucvxm3nXk","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SoQIb44ONoqRS6x6wzDc6Q6onxc"],
+  "上海博物馆":["","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/EU5FbvqzCoanJKxoMdec922bnHf","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WnNbbPu03oeU93x6NZacvEV5nQr","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WVjKb3q9KoEPABxXKb3c16bEnMb"],
+  "南京博物院":["","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CTsqbDfU2oHag3xsP7jcELuKnRg","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JTeNbgIrMo5DKAxEBUjc9F2DnNc","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MQCYbOEXmoJFMqxh3sYcdvB5nAe"],
+  "湖南博物院":["","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GcR4bjUi6oKHwxxxa7acAmabn3b","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Jgo6bwAzGopVVQxgMPLcJ8Ssnfg","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VcblbrXDhowPMox4Fpmcphixnid"],
+  "三星堆博物馆":["","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RiFVbf58SoxYlZxARivcT3jnnxf","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LvYxblBCGofnMJxWQZkcEDPXnwf","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TrOjbvdOHoXZZgxGcWLcGcRYn5g"],
+  "陕西历史博物馆":["","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IGHLb334QosgfEx1F80cGpMcn34","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IvQ6bWGVloQARhx6aALcS7F1nMe","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WRtEbc4ZKoNaX6xN6AEcS0iVnNB"],
+  "甘肃省博物馆":["","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/P4MubNKEfohHzTx5Y0gcphgjnTe","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/B3NDbQGaaoG1lexC6GqcpDjqnne"],
+  "云南省博物馆":["","","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KtitbazPyozeN7xwsF0cxxHvn6g"],
+  "吉林省博物院":["https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YLEIbNE11oEDvpxzNZccW9OBnqg","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QVXObXSMZoBxtvxdJaScQMLonK1","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZNRJbDW8do1Np2x6vzvckA6CnNf"],
+  "天津博物馆":["","","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LfN2buqNRoJKeZxNuQPcsScXnTh"],
+  "山西博物院":["","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/EJapbeRnKoMSEUxWZeGcJ9WhnWg","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Gnr7bP9AmoDtgQx13BrcBNwbnYd","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FAMpbhCuyoTKFkxrBntcalxRnkh"],
+  "辽宁省博物馆":["","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/REfbbrjPoo54QnxzdIec8A8vnjd","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PkLAbwIf0opq5XxumPuc3gQOnrh","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NPtpbyEBnolkBqxORD2cGc5Fnwd"],
+  "浙江省博物馆":["","","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TWIUb2x8soHoh4xC9aEcSke5n1c","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MhvFbNa7doqR1Dxf6EZcErX8n7e"],
+  "洛阳博物馆":["","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WaaIbmXxgomDt3x1zjUcnVWAnwh","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QyaebUpSqo6EZvx0S0acHS7onqw"],
+  "西汉南越王博物馆":["","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NAVIb05gwogr1xxx9MqcjhMtnlb"],
+  "成都博物馆":["","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PHUabWsO4o8FYRxjOovc1Ytrn3f"],
+  "秦始皇帝陵博物院":["","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Pql9bR5PXoxanlxsXuDcdlFDnvg"],
+  "台北故宫博物院":["https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Lf2RbbPVHosYsGxjFh2cJzjOnvf","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BsaVbAcbIojHL5xxzYKc6LjSn0d","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OyRabKFFzoRH3IxTZUPcDL3bnzc","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OqNebQs5Zo4XgAxRIQEcc1jwnGT","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PfzfbrnRNoGbTbxIKvLcDR4Bnlf"],
+  "良渚博物院":["","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UZPNbLUqYo4FGfxItsdcS9ePn5b"],
+  "内蒙古博物院":["","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XdH2bkvfiorMf2xtMV8c7xlqnhe"],
+  "黑龙江省博物馆":["","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZAMybqrNNobxn4x7hHtcKeoGnVd"],
+  "江西省博物馆":["","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DjArbo0wcojbPFxmGcecIy5Znfb"],
+  "孔子博物馆":["","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/EgHAblNSUod9IYx0kvHc927un0g"],
+  "西安碑林博物馆":["","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XFa5b8cXdoCfG8xM7S4cDzSsnNe"],
+  "青海省博物馆":["","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ELhLbtEI3onEF2xBHGxcG54NnBe"],
+  "殷墟博物馆":["","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BxtMbs6CDoMvK3xIkH6c7Yqtnke","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QKZ7b2GCuoEjzfxXI5bcHbRynTc"],
+  "广东省博物馆":["","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KEbgb5pVIofdMbxoFN7cCHEensc"],
+  "安徽博物院":["","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NGb1bOtvBo7DMex5rBlcn9sYnIh"]
+};
+
+/* 文物基础信息：馆名 → 与 treasures 一一对应；era 年代 / mat 材质 / desc 简介 */
+const RELIC_INFO = {
+  "故宫博物院":[
+    {era:"北宋", mat:"绢本淡设色", desc:"张择端绘，长卷描绘汴京汴河两岸市井风俗，中国十大传世名画之一；原件极少展出，常设多为复制品。"},
+    {era:"北宋", mat:"绢本青绿设色", desc:"王希孟十八岁绘成，以石青、石绿敷色，层峦连绵，是青绿山水的巅峰之作。"},
+    {era:"清康熙", mat:"铜红釉瓷", desc:"郎廷极督烧的郎窑红名器，釉色浓艳如初凝牛血，釉面光亮垂流。"},
+    {era:"先秦（战国）", mat:"青石", desc:"十枚鼓形石刻籀文（大篆），刻记秦王游猎之事，为中国现存最早的石刻文字之一。"}
+  ],
+  "中国国家博物馆":[
+    {era:"商代后期", mat:"青铜", desc:"1939年安阳殷墟出土，通高133厘米，已知最重的青铜礼器；腹内壁铸「后母戊」铭文。"},
+    {era:"商代后期", mat:"青铜", desc:"1938年湖南宁乡出土，四角铸卷角羊首，通体饰龙纹与云雷纹，商代青铜方尊代表。"},
+    {era:"新石器时代·红山文化", mat:"岫玉", desc:"1971年赤峰三星他拉出土，蜷体玉龙昂首长鬃，被誉为「中华第一龙」。"},
+    {era:"西周早期", mat:"青铜", desc:"清道光年间岐山礼村出土，腹内铭文291字，记周康王册命贵族盂之事。"}
+  ],
+  "上海博物馆":[
+    {era:"西周中期", mat:"青铜", desc:"清光绪年间扶风出土，铭文290字记克受册命，形制厚重，与大盂鼎并称青铜重器。"},
+    {era:"西周", mat:"青铜", desc:"山西曲沃晋侯墓地出土，共16件，铭文记晋侯稣征伐事迹，可订西周历谱。"},
+    {era:"战国·秦", mat:"青铜", desc:"商鞅变法时的标准量器，侧壁与底部刻有铭文，是秦统一度量衡的实物见证。"},
+    {era:"东晋", mat:"纸本草书", desc:"王献之传世草书墨迹精品，共两行十五字，笔势洒脱流畅。"}
+  ],
+  "南京博物院":[
+    {era:"东晋·南朝", mat:"模印砖画", desc:"南京六朝墓出土，一砖一画拼嵌而成，刻画竹林七贤与荣启期，是六朝绘画的代表实物。"},
+    {era:"明代", mat:"琉璃构件", desc:"南京大报恩寺遗址出土，拱门釉彩斑斓、券饰繁复，为明代琉璃建筑艺术杰作。"},
+    {era:"西汉", mat:"黄金", desc:"1981年邗江甘泉山出土，龟钮金印，印文「广陵王玺」，与《后汉书》记载互证。"},
+    {era:"西汉", mat:"青铜错金银", desc:"江都王墓出土牛形灯，烟炱可导入牛腹内，灯照方向可调，是汉代的环保灯具。"}
+  ],
+  "河南博物院":[
+    {era:"新石器时代·裴李岗文化", mat:"丹顶鹤尺骨", desc:"舞阳贾湖遗址出土，距今约八千年，可吹出六声音阶，为已知最早可吹奏的乐器之一。"},
+    {era:"春秋中期", mat:"青铜", desc:"新郑李家楼郑公大墓出土，壶顶立一只展翅仙鹤，是春秋青铜时代精神的象征。"},
+    {era:"唐代", mat:"黄金", desc:"1982年嵩山峻极峰出土，纯金简片，铭文为武则天向上天祈福除罪之物。"},
+    {era:"西汉早期", mat:"墓室壁画", desc:"永城芒砀山梁王墓出土，绘青龙、白虎、朱雀、玄武及云气纹，现存早期大型壁画珍品。"}
+  ],
+  "湖北省博物馆":[
+    {era:"春秋晚期", mat:"青铜", desc:"1965年江陵望山楚墓出土，剑身菱形暗纹，错金铭文「越王鸠浅自作用剑」，被誉为天下第一剑。"},
+    {era:"战国早期", mat:"青铜", desc:"1978年随州曾侯乙墓出土，共六十五件青铜钟，十二律齐备、可旋宫转调，为先秦礼乐重器。"},
+    {era:"战国早期", mat:"青铜", desc:"同墓出土，尊与盘透空蟠螭纹繁密玲珑，代表先秦失蜡法铸造工艺的巅峰。"},
+    {era:"旧石器时代", mat:"古人类化石", desc:"郧县猿人头骨化石，为研究东亚早期人类演化与直立人分布提供重要材料。"}
+  ],
+  "湖南博物院":[
+    {era:"西汉", mat:"丝帛彩绘", desc:"1972年马王堆一号墓出土，分天上、人间、地下三段绘引魂升天图景，汉代绘画珍品。"},
+    {era:"西汉", mat:"蚕丝", desc:"马王堆一号墓出土，重仅约49克，轻薄如雾，代表西汉缫丝织造的最高水平。"},
+    {era:"商代晚期", mat:"青铜", desc:"器盖与器身分离近百年后合璧，罍身饰兽面纹与龙纹，是商代青铜重器。"},
+    {era:"西汉", mat:"木胎髹漆", desc:"耳杯、漆鼎、漆奁等成套出土，纹饰精美，反映西汉贵族生活与髹漆工艺。"}
+  ],
+  "三星堆博物馆":[
+    {era:"商代", mat:"青铜", desc:"二号祭祀坑出土，残高约3.96米，分三层九枝立鸟，是古蜀神话与宇宙观的具象。"},
+    {era:"商代", mat:"青铜", desc:"二号坑出土，通高约2.6米，头戴高冠、双手环握，被誉为「世界铜像之王」。"},
+    {era:"商代", mat:"青铜贴金", desc:"二号坑出土，金面罩以生漆粘贴于青铜头像，古蜀崇拜观念与金属工艺结合。"},
+    {era:"商代", mat:"青铜", desc:"二号坑出土，眼球外凸成圆柱状，大耳阔嘴，造型神秘夸张，是三星堆最具辨识度的面具之一。"}
+  ],
+  "陕西历史博物馆":[
+    {era:"唐代", mat:"玛瑙镶金", desc:"1970年何家村窖藏出土，兽首牛角杯形，玛瑙俏色雕琢，唐代中外文化交流珍品。"},
+    {era:"唐代", mat:"银质鎏金", desc:"何家村窖藏出土，仿皮囊壶造型，壶身刻舞马衔杯，反映玄宗时期舞马祝寿之俗。"},
+    {era:"五代", mat:"耀州窑青釉瓷", desc:"壶底注水、倒流结构巧妙，提梁作凤形、壶身刻花，是耀州窑名品。"},
+    {era:"西汉", mat:"玉", desc:"1968年咸阳韩家湾出土，螭虎钮玉印，印文「皇后之玺」，学界推测与吕后相关。"}
+  ],
+  "秦始皇帝陵博物院":[
+    {era:"秦代", mat:"陶俑", desc:"秦始皇陵陪葬坑，数千件陶武士俑按军阵排列，被誉为「世界第八大奇迹」。"},
+    {era:"秦代", mat:"青铜", desc:"陵封土西侧出土两乘大型铜车马，驷马系驾齐全，是青铜铸造与零部件工艺的杰作。"},
+    {era:"秦代", mat:"青铜", desc:"铜剑、弩机、铜镞等兵器，部分深埋两千余年仍锋刃不锈，表面防锈处理先进。"}
+  ],
+  "甘肃省博物馆":[
+    {era:"东汉", mat:"青铜", desc:"1969年武威雷台汉墓出土，奔马三足腾空、一足踏飞鸟，现为中国旅游标志。"},
+    {era:"魏晋", mat:"模印彩绘砖", desc:"嘉峪关魏晋墓出土，绘驿使骑马传书，是中国古代邮政制度的形象见证。"},
+    {era:"新石器时代·马家窑文化", mat:"彩陶", desc:"黄河上游史前彩陶代表，旋涡纹、舞蹈纹等图案繁丽流畅。"},
+    {era:"十六国至隋唐", mat:"石/铜造像", desc:"河西走廊沿线出土与传世佛教造像，融合中印艺术风格，体现丝路文化交融。"}
+  ],
+  "河北博物院":[
+    {era:"西汉", mat:"金丝缀玉片", desc:"1968年满城汉墓出土，为中山靖王刘胜殓服，由两千余枚玉片以金丝编缀，是汉代玉衣制度的代表。"},
+    {era:"西汉", mat:"青铜鎏金", desc:"同墓出土，宫女执灯坐姿，烟炱可导入宫女体内、光照方向可调，是汉代环保灯具的典范。"},
+    {era:"战国·中山国", mat:"青铜错金银", desc:"平山中山王墓出土，案座四龙四凤盘绕承托案面，错金银纹饰华美，中山国工艺杰作。"},
+    {era:"战国", mat:"青铜/玉器", desc:"平山中山王墓出土的成组青铜器、玉器与车马器，反映北方白狄中山国的物质文化。"}
+  ],
+  "山西博物院":[
+    {era:"西周中期", mat:"青铜", desc:"曲沃晋侯墓地出土，凤鸟形尊，器盖内铸铭文记晋侯作器，为晋国祭祀重器。"},
+    {era:"春秋晚期", mat:"玉石朱书", desc:"侯马晋国遗址出土，玉、石片上以朱墨书写盟誓辞，是研究春秋卿族政治的珍贵文字材料。"},
+    {era:"隋代", mat:"汉白玉石椁", desc:"太原出土，椁壁浮雕祆教宴饮、乐舞与商旅形象，反映丝路往来与中亚文化交流。"},
+    {era:"西周", mat:"青铜", desc:"晋侯墓地出土编钟，铭文记晋侯稣征伐事迹，可与西周历谱互证。"}
+  ],
+  "新疆维吾尔自治区博物馆":[
+    {era:"东汉·魏晋", mat:"丝织锦", desc:"尼雅遗址出土，蓝、白、绿、红、黄织出云气鸟兽与「五星出东方利中国」八字铭文，汉代织锦巅峰。"},
+    {era:"汉晋", mat:"丝毛织物", desc:"楼兰、尼雅等遗址出土的锦、绮与毛织品，在干旱环境中保存了丝路纺织品原貌。"},
+    {era:"汉至唐", mat:"遗体/纸质文书", desc:"干旱环境保存的古人遗体及木简、纸文书，是研究西域社会生活的一手材料。"}
+  ],
+  "云南省博物馆":[
+    {era:"战国", mat:"青铜", desc:"江川李家山滇墓出土，案体一牛伫立、牛后猛虎噬牛，造型雄奇，为滇国青铜艺术珍品。"},
+    {era:"战国至西汉", mat:"青铜", desc:"石寨山、李家山出土兵器、乐器与生活用器，纹饰再现滇人生产与社会场景。"},
+    {era:"西汉", mat:"青铜", desc:"器盖铸战争、祭祀、纺织等成组人物场景，是研究古滇国社会的立体史书。"}
+  ],
+  "宝鸡青铜器博物院":[
+    {era:"西周早期", mat:"青铜", desc:"宝鸡贾村塬出土，内底铭文122字，其中「宅兹中国」为「中国」一词最早记载之一。"},
+    {era:"西周", mat:"青铜", desc:"宝鸡境内出土的成组西周铜器，多带长篇铭文，可补证西周史事与册命制度。"},
+    {era:"商周", mat:"青铜", desc:"石鼓山墓地出土商周青铜器，酒器、礼器组合完整，反映关中西部青铜文化面貌。"}
+  ],
+  "成都博物馆":[
+    {era:"战国至秦", mat:"红砂石", desc:"天府广场出土，长约3米的大型圆雕石犀，与李冰治水、镇水传说相关。"},
+    {era:"东汉", mat:"陶俑", desc:"成都地区汉墓出土，赤足蹲坐、开怀击鼓说唱，造型诙谐生动，汉代陶俑杰作。"},
+    {era:"唐代", mat:"金银器", desc:"成都及周边出土唐代金银器皿，工艺精细，反映蜀中手工业与商贸繁荣。"}
+  ],
+  "山东博物馆":[
+    {era:"新石器时代·龙山文化", mat:"黑陶", desc:"日照两城镇等遗址出土，杯壁薄如蛋壳、乌黑光亮，代表龙山黑陶工艺的巅峰。"},
+    {era:"西周至春秋", mat:"青铜", desc:"曲阜鲁故城出土青铜礼器，铭文与形制反映周鲁礼乐文化。"},
+    {era:"明代", mat:"金玉/陶瓷", desc:"鲁王墓出土冕服、金玉饰件与瓷器，展现明代藩王葬制与手工业水平。"}
+  ],
+  "浙江省博物馆":[
+    {era:"新石器时代·良渚文化", mat:"透闪石玉", desc:"反山遗址出土，琮体四面刻神人兽面纹，是良渚玉器与神权象征的最高代表。"},
+    {era:"唐至北宋", mat:"青瓷", desc:"上林湖等窑址越窑秘色瓷，釉色青润，为唐宋青瓷名窑代表。"},
+    {era:"元代", mat:"纸本水墨", desc:"黄公望《富春山居图》前段（剩山图），与后段分藏两岸。"},
+    {era:"新石器时代·河姆渡文化", mat:"水牛肩胛骨", desc:"余姚河姆渡遗址出土的水田耕作农具，证明七千年前长江下游已有稻作农业。"}
+  ],
+  "西汉南越王博物馆":[
+    {era:"西汉", mat:"黄金", desc:"1983年南越王墓出土，龙钮金印，印文「文帝行玺」，是国内考古发现最大的西汉金印、唯一汉代龙钮帝玺。"},
+    {era:"西汉", mat:"丝线缀玉片", desc:"南越王墓殓服，以丝线编缀玉片而成，是岭南地区发现的汉代玉衣实物。"},
+    {era:"西汉", mat:"玉器", desc:"墓出土玉璧、玉组佩、玉剑饰等，纹样与工艺融合中原与岭南风格。"}
+  ],
+  "西安碑林博物馆":[
+    {era:"唐代", mat:"石灰岩浮雕", desc:"唐太宗李世民六匹战马纪念石刻，原置昭陵，现存碑林六骏中四骏，是唐代浮雕艺术代表作。"},
+    {era:"唐代", mat:"石碑", desc:"刻儒家经典十二部，石经丛立，是古代官方定本经籍的大型石刻文献。"},
+    {era:"唐至清", mat:"石碑", desc:"荟萃颜真卿、柳公权、欧阳询、赵孟頫等历代名家书法碑刻，是书法石刻艺术宝库。"}
+  ],
+  "吉林省博物院":[
+    {era:"辽代", mat:"青铜", desc:"1971年吉林大安红岗子出土，八角形，镜背铸契丹小字五行，为现存契丹文铜镜中镜面最大、文字最多者，国家一级文物。"},
+    {era:"金代晚期", mat:"绢本设色", desc:"张瑀绘，纵29厘米、横129厘米，描绘蔡文姬自胡地归汉途中的大漠风沙行旅，全卷十二人，线条飞扬，金代人物画传世珍品。"},
+    {era:"北宋·1094年", mat:"白麻纸本行书", desc:"苏轼撰并书，《洞庭春色赋》《中山松醪赋》合卷，纵28.3厘米、横306.3厘米，共684字，为传世苏轼墨迹中字数最多者，国家一级文物。"}
+  ]
 };
 
 /* 参观信息：默认基准 + 已核实特例覆盖 */
@@ -300,8 +480,8 @@ const MUSEUMS = [
    desc:"清代入关前皇宫旧址，馆藏清宫原藏文物与清初宫廷史迹。"},
   // —— 吉林 / 黑龙江 ——
   {name:"吉林省博物院", city:"长春", prov:"吉林省", lat:43.8900, lng:125.3120, tier:"A", level:"国家一级博物馆",
-   treasures:["契丹小字铜镜","高句丽文物","东北革命文物"],
-   desc:"综合性历史艺术博物馆，集东北古代民族、近现代史迹与书画收藏于一体。"},
+   treasures:["契丹文八角铜镜","金·张瑀《文姬归汉图》","苏轼《洞庭春色赋·中山松醪赋》行书卷"],
+   desc:"综合性历史艺术博物馆，集东北古代民族、辽金书画、近现代史迹与书画收藏于一体。"},
   {name:"黑龙江省博物馆", city:"哈尔滨", prov:"黑龙江省", lat:45.7570, lng:126.6350, tier:"A", level:"国家一级博物馆",
    treasures:["金代铜坐龙","猛犸象化石","渤海国文物"],
    desc:"地方综合性博物馆，金源文化、边疆考古与古生物化石为馆藏特色。"},
@@ -583,6 +763,29 @@ document.getElementById("hsrChk").addEventListener("change",e=>{
   if(e.target.checked) hsrLayer.addTo(map); else map.removeLayer(hsrLayer);
 });
 
+/* 文物条目渲染：合并结构化信息与次文物图 */
+let relicSeq=0;
+function switchRelic(boxId,idx){
+  const box=document.getElementById(boxId); if(!box) return;
+  box.querySelectorAll(".r-tab").forEach((t,i)=>t.classList.toggle("active",i===idx));
+  box.querySelectorAll(".r-pane").forEach((p,i)=>p.classList.toggle("show",i===idx));
+}
+function relicHTML(m){
+  const info = RELIC_INFO[m.name]||[];
+  const imgs2 = IMG2[m.name]||[];
+  const uid="rel"+(++relicSeq);
+  const tabs=m.treasures.map((t,idx)=>`<button type="button" class="r-tab${idx===0?" active":""}" onclick="switchRelic('${uid}',${idx})">${t}</button>`).join("");
+  const panes=m.treasures.map((t,idx)=>{
+    const it=info[idx]||{};
+    const src= idx===0 ? (IMG[m.name]||"") : (imgs2[idx]||it.img||"");
+    const img=src?`<img class="r-img zoomable" src="${src}" alt="${t}">`:"";
+    const meta=[it.era,it.mat].filter(Boolean).join(" · ");
+    const desc=it.desc?`<div class="r-desc">${it.desc}</div>`:"";
+    return `<div class="r-pane${idx===0?" show":""}">${img}<div class="r-body"><div class="r-name"><b>${t}</b>${meta?`<span class="r-meta">${meta}</span>`:""}</div>${desc}</div></div>`;
+  }).join("");
+  return `<div class="relic-tabs" id="${uid}"><div class="r-tabs">${tabs}</div><div class="r-panes">${panes}</div></div>`;
+}
+
 const TIER = {
   S:{color:"#9b2d20", label:"殿堂级 · 镇国重器", size:18},
   A:{color:"#2b5a8f", label:"国家一级 · 省级龙头", size:13},
@@ -601,17 +804,13 @@ function makeIcon(tier){
 
 MUSEUMS.forEach((m,i)=>{
   const visit = VISIT_OVERRIDE[m.name] || DEFAULT_VISIT;
-  const _im = IMG[m.name];
-  const _imu = _im ? (typeof _im==="string" ? _im : _im.u) : "";
-  const _imc = (_im && typeof _im==="object" && _im.c) ? _im.c : m.treasures[0];
   const popup = `
     <div class="popup">
       <h2>${m.name}</h2>
       <div class="p-city">${m.prov} · ${m.city}</div>
       <span class="p-level">${m.level}</span>
       ${m.kind?` <span class="kind">${m.kind}</span>`:""}
-      ${_imu?`<img class="p-img" src="${_imu}" alt="${m.treasures[0]}"><div class="p-img-cap">${_imc}</div>`:""}
-      <div class="p-treasure">镇馆之宝：<b>${m.treasures.join("、")}</b></div>
+      ${relicHTML(m)}
       <div class="p-desc">${m.desc}</div>
       <div class="p-visit">
         <div class="v"><span class="k">开放时间</span><b>${visit.hours}</b></div>
@@ -641,8 +840,6 @@ function render(){
   listEl.innerHTML = "";
   items.forEach(({m,i})=>{
     const visit = VISIT_OVERRIDE[m.name] || DEFAULT_VISIT;
-    const _imc2 = IMG[m.name];
-    const _imu2 = _imc2 ? (typeof _imc2==="string" ? _imc2 : _imc2.u) : "";
     const card = document.createElement("div");
     card.className = `m-card tier-${m.tier}`;
     card.innerHTML = `
@@ -650,7 +847,6 @@ function render(){
         <span class="name">${m.name}</span>
         <span class="tag ${m.tier}">${TIER[m.tier].label.split(" · ")[0]}</span>
       </div>
-      ${_imu2?`<img class="m-thumb" src="${_imu2}" alt="" loading="lazy">`:""}
       <div class="city">${m.prov} · ${m.city}</div>
       ${m.kind?`<div style="margin-top:4px"><span class="kind">${m.kind}</span></div>`:""}
       <div class="treasures">镇馆之宝：<b>${m.treasures[0]}</b>${m.treasures.length>1?" 等":""}</div>
@@ -678,8 +874,24 @@ document.querySelectorAll(".chip").forEach(chip=>{
 });
 searchEl.addEventListener("input",e=>{keyword=e.target.value; render();});
 render();
+
+/* 文物图点击放大预览 */
+const lb=document.createElement("div"); lb.id="lightbox";
+lb.innerHTML=`<button class="lb-close" aria-label="关闭">×</button><div class="lb-cap"></div>`;
+document.body.appendChild(lb);
+const lbImg=document.createElement("img");
+const lbCap=lb.querySelector(".lb-cap");
+function openLb(src,cap){lbImg.src=src; lbCap.textContent=cap||""; if(!lbImg.parentNode) lb.insertBefore(lbImg,lbCap); lb.classList.add("open");}
+function closeLb(){lb.classList.remove("open"); lbImg.src=""; if(lbImg.parentNode) lbImg.remove();}
+lb.querySelector(".lb-close").addEventListener("click",closeLb);
+lb.addEventListener("click",e=>{if(e.target===lb)closeLb();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeLb();});
+document.addEventListener("click",e=>{
+  const im=e.target.closest("img.zoomable");
+  if(im){e.stopPropagation(); openLb(im.src, im.alt);}
+});
 </script>
-<a href="/" style="position:fixed;top:14px;left:14px;z-index:9999;background:rgba(255,255,255,.94);color:#1a1a1a;padding:8px 16px;border-radius:22px;font:13px/1 "Noto Sans SC",sans-serif;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.2);">← 返回首页</a>
+<a href="/" style="position:fixed;top:14px;left:14px;z-index:9999;background:rgba(255,255,255,.94);color:#1a1a1a;padding:8px 16px;border-radius:22px;font:13px/1 sans-serif;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.2);">← 返回首页</a>
 </body>
 </html>
 
