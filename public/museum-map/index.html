@@ -69,6 +69,7 @@
   .m-card .top{display:flex; justify-content:space-between; align-items:baseline; gap:8px}
   .m-card .name{font-weight:700; font-size:14.5px}
   .m-card .city{font-size:12px; color:var(--muted)}
+  .m-card .m-thumb{width:100%; height:78px; object-fit:cover; border-radius:6px; margin-top:8px; display:block; background:#10131a}
   .tag{font-size:11px; padding:2px 8px; border-radius:6px; color:#fff; white-space:nowrap}
   .tag.S{background:var(--s)} .tag.A{background:var(--a)} .tag.B{background:var(--b)}
   .m-card .treasures{margin-top:7px; font-size:12.5px; color:#c2c9d4; line-height:1.6}
@@ -212,7 +213,42 @@ const IMG = {
   "西汉南越王博物馆":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Iqgdbv0qCoHwu4x6siRcXgSqnWb",
   "西安碑林博物馆":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VKxmb6JcLojFACxYuSBcl9Rinzg",
   "内蒙古博物院":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NOKcbs59ooLssSxTbENcSgLhnRb",
-  "广东省博物馆":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JT6hbQi3EoxF3lx1y7eczQMWnEd"
+  "广东省博物馆":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JT6hbQi3EoxF3lx1y7eczQMWnEd",
+  /* 本轮补充：本地图片（Wikimedia Commons / 360百科），key 与 MUSEUMS 的 name 一致 */
+  "沈阳故宫博物院":{u:"img/m01.jpg",c:"大政殿藻井（Wikimedia Commons · CC BY-SA 4.0）"},
+  "吉林省博物院":{u:"img/m02.jpg",c:"馆藏文物（Wikimedia Commons · CC0）"},
+  "黑龙江省博物馆":{u:"img/m03.jpg",c:"馆舍（Wikimedia Commons · CC BY-SA）"},
+  "中国京杭大运河博物馆":{u:"img/m04.jpg",c:"馆舍（图源：360百科）"},
+  "福建博物院":{u:"img/m05.jpg",c:"馆舍（Wikimedia Commons · CC BY-SA 4.0）"},
+  "孔子博物馆":{u:"img/m06.jpg",c:"孔子画像·孔府旧藏（Wikimedia Commons · CC BY 2.0）"},
+  "四川博物院":{u:"img/m07.jpg",c:"战国青铜剑（Wikimedia Commons · CC0）"},
+  "自贡恐龙博物馆":{u:"img/m08.jpg",c:"天府峨眉龙骨架（Wikimedia Commons）"},
+  "贵州省博物馆":{u:"img/m09.jpg",c:"东汉铜车马·镇馆之宝（Wikimedia Commons）"},
+  "台北故宫博物院":{u:"img/m10.jpg",c:"翠玉白菜·镇馆之宝（Wikimedia Commons）"},
+  "国立历史博物馆":{u:"img/m11.jpg",c:"馆舍·南海学园（Wikimedia Commons）"},
+  "国立台湾博物馆":{u:"img/m12.jpg",c:"馆舍（Wikimedia Commons）"},
+  "国立自然科学博物馆":{u:"img/m13.jpg",c:"馆舍（Wikimedia Commons）"},
+  "奇美博物馆":{u:"img/m14.jpg",c:"馆舍（Wikimedia Commons）"},
+  "侵华日军南京大屠杀遇难同胞纪念馆":{u:"img/m15.jpg",c:"纪念馆（Wikimedia Commons · CC0）"},
+  "中国人民抗日战争纪念馆":{u:"img/m16.jpg",c:"馆藏文物（Wikimedia Commons · CC0）"},
+  "井冈山革命博物馆":{u:"img/m17.jpg",c:"馆舍（Wikimedia Commons）"},
+  "延安革命纪念馆":{u:"img/m18.jpg",c:"馆舍正门（Wikimedia Commons）"},
+  "遵义会议会址纪念馆":{u:"img/m19.jpg",c:"遵义会议会址（Wikimedia Commons）"},
+  "西柏坡纪念馆":{u:"img/m20.jpg",c:"馆舍（Wikimedia Commons）"},
+  "八路军太行纪念馆":{u:"img/m21.jpg",c:"馆舍（图源：360百科）"},
+  "南昌八一起义纪念馆":{u:"img/m22.jpg",c:"纪念馆建筑（Wikimedia Commons · CC BY-SA）"},
+  "中共一大纪念馆":{u:"img/m23.jpg",c:"一大会址（Wikimedia Commons · CC BY-SA）"},
+  "东北烈士纪念馆":{u:"img/m24.jpg",c:"馆舍（Wikimedia Commons · CC BY-SA）"},
+  "殷墟博物馆":{u:"img/m25.jpg",c:"商代青铜簋（Wikimedia Commons · CC0）"},
+  "良渚博物院":{u:"img/m26.jpg",c:"良渚文化玉琮·浙江省博藏（Wikimedia Commons）"},
+  "周口店北京人遗址博物馆":{u:"img/m27.jpg",c:"周口店遗址公园入口（Wikimedia Commons）"},
+  "敦煌研究院（莫高窟）":{u:"img/m28.jpg",c:"莫高窟壁画（Wikimedia Commons · CC BY-SA 4.0）"},
+  "扬州中国大运河博物馆":{u:"img/m29.jpg",c:"大运河博物馆·扬州（Wikimedia Commons · CC BY-SA 4.0）"},
+  "中国航海博物馆":{u:"img/m30.jpg",c:"临港新片区航拍·含航海博物馆（Wikimedia Commons · CC BY 4.0）"},
+  "中国航空博物馆":{u:"img/m31.jpg",c:"博物馆机群（Wikimedia Commons · CC BY-SA 2.0）"},
+  "旅顺博物馆":{u:"img/m32.jpg",c:"馆舍（Wikimedia Commons · CC BY-SA 4.0）"},
+  "孙中山故居纪念馆":{u:"img/m33.jpg",c:"翠亨村故居（Wikimedia Commons · CC0）"},
+  "绍兴鲁迅纪念馆":{u:"img/m34.jpg",c:"鲁迅故居·绍兴鲁迅中路229号（Wikimedia Commons · CC BY-SA 3.0）"}
 };
 
 /* 参观信息：默认基准 + 已核实特例覆盖 */
@@ -565,13 +601,16 @@ function makeIcon(tier){
 
 MUSEUMS.forEach((m,i)=>{
   const visit = VISIT_OVERRIDE[m.name] || DEFAULT_VISIT;
+  const _im = IMG[m.name];
+  const _imu = _im ? (typeof _im==="string" ? _im : _im.u) : "";
+  const _imc = (_im && typeof _im==="object" && _im.c) ? _im.c : m.treasures[0];
   const popup = `
     <div class="popup">
       <h2>${m.name}</h2>
       <div class="p-city">${m.prov} · ${m.city}</div>
       <span class="p-level">${m.level}</span>
       ${m.kind?` <span class="kind">${m.kind}</span>`:""}
-      ${IMG[m.name]?`<img class="p-img" src="${IMG[m.name]}" alt="${m.treasures[0]}"><div class="p-img-cap">${m.treasures[0]}</div>`:""}
+      ${_imu?`<img class="p-img" src="${_imu}" alt="${m.treasures[0]}"><div class="p-img-cap">${_imc}</div>`:""}
       <div class="p-treasure">镇馆之宝：<b>${m.treasures.join("、")}</b></div>
       <div class="p-desc">${m.desc}</div>
       <div class="p-visit">
@@ -602,6 +641,8 @@ function render(){
   listEl.innerHTML = "";
   items.forEach(({m,i})=>{
     const visit = VISIT_OVERRIDE[m.name] || DEFAULT_VISIT;
+    const _imc2 = IMG[m.name];
+    const _imu2 = _imc2 ? (typeof _imc2==="string" ? _imc2 : _imc2.u) : "";
     const card = document.createElement("div");
     card.className = `m-card tier-${m.tier}`;
     card.innerHTML = `
@@ -609,6 +650,7 @@ function render(){
         <span class="name">${m.name}</span>
         <span class="tag ${m.tier}">${TIER[m.tier].label.split(" · ")[0]}</span>
       </div>
+      ${_imu2?`<img class="m-thumb" src="${_imu2}" alt="" loading="lazy">`:""}
       <div class="city">${m.prov} · ${m.city}</div>
       ${m.kind?`<div style="margin-top:4px"><span class="kind">${m.kind}</span></div>`:""}
       <div class="treasures">镇馆之宝：<b>${m.treasures[0]}</b>${m.treasures.length>1?" 等":""}</div>
