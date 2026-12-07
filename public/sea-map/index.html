@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>东南亚及澳洲选校地图 · 内地户籍 AP 体系升学路径</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --c1:#38bdf8; --c2:#34d399; --c3:#f472b6; --c4:#a78bfa; --coff:#64748b;
+  --bg:#0c121c; --card:#151f2e; --card2:#1c2939; --ink:#e7edf5; --sub:#98a6bb; --line:#263548;
+  --accent:#2dd4bf; --warn:#fbbf24; --danger:#f87171; --my:#34d399;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Sans SC","Inter","PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+nav{position:sticky;top:0;z-index:1000;background:#0a1626;border-bottom:1px solid var(--line);padding:16px 22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;text-align:center}
+nav h1{font-size:19px;font-weight:700;text-align:center}
+nav > div:first-child{flex:1 1 auto;text-align:center}
+nav .tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+nav .tag{font-size:12px;color:#bcd0f5;border:1px solid #33507f;border-radius:999px;padding:2px 10px}
+nav .lang{margin-left:auto;display:flex;gap:8px}
+.lang-btn{background:var(--card2);border:1px solid var(--line);color:var(--sub);border-radius:8px;padding:6px 13px;cursor:pointer;font-size:13px}
+.lang-btn.active{background:var(--accent);color:#06231f;border-color:var(--accent);font-weight:700}
+.wrap{max-width:1500px;margin:0 auto;padding:18px 22px}
+.sec-label{font-size:12px;color:var(--sub);font-weight:600;margin-bottom:10px;letter-spacing:.02em}
+.intro{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:16px}
+.path-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}
+.path{border:1px solid var(--line);border-left:4px solid var(--c1);border-radius:12px;padding:12px 14px;background:var(--card2)}
+.path b{display:block;font-size:13.5px;margin-bottom:4px}
+.path span{font-size:12.5px;color:var(--sub)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:16px}
+.toolbar{display:flex;flex-direction:column;gap:12px}
+.filter-group{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.group-label{flex:0 0 auto;min-width:150px;font-size:12px;color:var(--sub);font-weight:600}
+@media(max-width:1000px){.group-label{min-width:100%}}
+.filter{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer;color:var(--sub);display:inline-flex;align-items:center;gap:7px}
+.filter .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.filter.active{border-color:#3d5a82;color:#fff;font-weight:600;background:var(--card2)}
+.layout{display:grid;grid-template-columns:380px 1fr;gap:16px}
+@media(max-width:1000px){.layout{grid-template-columns:1fr}}
+#map{height:640px;border-radius:16px;border:1px solid var(--line)}
+.list{display:flex;flex-direction:column;gap:10px;max-height:640px;overflow-y:auto;padding-right:4px}
+.list::-webkit-scrollbar{width:8px}
+.list::-webkit-scrollbar-thumb{background:#2b3b52;border-radius:8px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 15px;cursor:pointer;transition:.15s}
+.item:hover{border-color:#41608c;box-shadow:0 4px 14px rgba(59,130,246,.15)}
+.item .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.item .name{font-size:14px;font-weight:700}
+.item .cat{font-size:11px;border-radius:6px;padding:2px 8px;color:#fff;white-space:nowrap}
+.item .meta{font-size:12.5px;color:var(--sub);margin-top:5px}
+.item .meta b{color:var(--ink);font-weight:500}
+.item .city{font-size:12px;color:var(--sub);margin-top:3px}
+.item.off{opacity:.4;cursor:not-allowed}
+.count{font-size:12px;color:var(--sub);margin-top:4px}
+.pop{font-size:12.5px;width:320px;max-width:82vw;max-height:440px;overflow-y:auto;background:var(--card);border:1px solid #33465f;border-radius:14px;padding:16px 18px;color:var(--ink);box-shadow:0 12px 32px rgba(0,0,0,.55)}
+.pop h3{font-size:15px;margin-bottom:8px;color:#fff;line-height:1.45}
+.pop .row{margin-top:7px;display:flex;gap:10px;line-height:1.6}
+.pop .row b{flex:0 0 78px;color:var(--sub);font-weight:600;flex-shrink:0}
+.pop a{color:#60a5fa;text-decoration:none;word-break:break-all}
+.pop-img{width:100%;height:150px;object-fit:cover;border-radius:10px;margin:2px 0 10px;background:#1c2939;display:block}
+.rank-badge{display:inline-block;font-size:11px;border-radius:6px;padding:1px 8px;margin-left:6px;background:#263548;color:#c3cfdf;font-weight:500}
+.tier{display:inline-block;font-size:11px;border-radius:6px;padding:1px 7px;margin-left:6px;background:#263548;color:#c3cfdf}
+.bond{font-size:11px;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.bond.none{background:rgba(52,211,153,.15);color:var(--my)}
+.bond.tg{background:rgba(251,191,36,.15);color:var(--warn)}
+.bond.long{background:rgba(248,113,113,.15);color:var(--danger)}
+.foot{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;font-size:12.5px;color:var(--sub)}
+.foot h3{font-size:13.5px;color:var(--ink);margin-bottom:8px}
+.foot ul{padding-left:18px}
+.foot li{margin:5px 0}
+.foot a{color:#60a5fa;text-decoration:none}
+.amap-marker-dot{width:14px;height:14px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.map-fallback{padding:20px;color:var(--sub);text-align:center}
+#map .amap-maps{background:#0c121c}
+#map .amap-layer-tile,
+#map .amap-layer-overlay{filter:brightness(.45) saturate(.6) contrast(1.12)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div>
+    <h1>东南亚及澳洲选校地图</h1>
+    <div class="tags" style="margin-top:6px">
+      <span class="tag">内地户籍 · AP 国际课程 · 不参加高考</span>
+      <span class="tag">数据口径 2026/27 · 以各校当年招生章程为准</span>
+    </div>
+  </div>
+  <div class="lang">
+    <button class="lang-btn active" onclick="setLang('zh')">中文</button>
+    <button class="lang-btn" onclick="setLang('en')">EN</button>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <div class="intro">
+    <div class="sec-label">身份与选校口径</div>
+    <div class="path-grid">
+      <div class="path" style="border-left-color:var(--c1)">
+        <b>内地户籍 · 读 AP / IB / A-Level，不参加高考</b>
+        <span>统招 / 综评一般要求高考成绩；本图仅收录可凭国际课程成绩直申的海外本科：新加坡公立、马来西亚高校及海外分校、澳大利亚高校。点击彩色点位或左侧卡片查看录取标准、年费用与奖学金条款。</span>
+      </div>
+      <div class="path" style="border-left-color:var(--warn)">
+        <b>排名过滤规则</b>
+        <span>QS World 2026 与 US News BGU 2025–26 任一在前 100 放行；两榜均在 100 之外（或研究生层级不直录本科）标灰，不可查看详情。海外分校按母体院校排名判定。</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="sec-label" style="margin-bottom:10px">院校分组</div>
+    <div class="toolbar" id="toolbar"></div>
+  </div>
+
+  <div class="layout">
+    <div class="list" id="list"></div>
+    <div id="map"></div>
+  </div>
+
+  <div class="foot">
+    <h3>官方核验与风险提示</h3>
+    <ul>
+      <li>排名口径：QS World University Rankings 2026 + US News Best Global Universities 2025–26；名次逐年变动，申请前以两榜当年版本与各校官网为准。</li>
+      <li>费用为国际生本科公开区间估算，币种、专业与学年不同有差异；学费与生活费逐年调整，以录取信与学校财务页面为准。</li>
+      <li>币种换算按 2026-12-07 参考汇率：1 SGD ≈ 5.15 CNY（≈US$0.77）、1 MYR ≈ 1.60 CNY（≈US$0.24）、1 AUD ≈ 4.40 CNY（≈US$0.66）、1 USD ≈ 6.66 CNY；人民币 / 美元为近似折算，实际以缴费当日银行牌价为准。</li>
+      <li>新加坡 MOE 学费补助（TG）附带毕业后服务年限；专项科技奖学金自带长年限服务绑定，签约前务必核对合同条款。</li>
+      <li>海外分校学位由母校颁发，部分可转往母校校区；研究生层级项目（Duke-NUS / INSEAD / TUM Asia 等）本科阶段不直录。</li>
+      <li>地图点位为城市 / 校区级示意坐标（WGS84）；"强势专业"为代表性方向，每年招生专业以学校本科招生网公布为准。</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+window._AMapSecurityConfig = { securityJsCode: "0b76599e7aa5d3ecfb2cb145ece64dc7" };
+</script>
+<script src="https://webapi.amap.com/maps?v=2.0&key=42cea19dfbb669bcf472866fae4e5f28&plugin=AMap.Scale,AMap.ToolBar"></script>
+
+<script>
+const CATS = {
+  sg:     {zh:"新加坡公立大学",en:"Singapore public universities",color:"#38bdf8"},
+  my:     {zh:"马来西亚本地高校",en:"Malaysia local universities",color:"#34d399"},
+  branch: {zh:"海外分校（新 / 马）",en:"Oversea branch campuses",color:"#f472b6"},
+  au:     {zh:"澳大利亚高校",en:"Australia universities",color:"#a78bfa"}
+};
+
+/* ================= 数据 =================
+   valid: true  → QS 或 US News 任一在前 100，可点击查看详情
+   valid: false → 两榜均在 100 之外（或研究生层级不直录本科），标灰禁用
+   rank.qs / rank.us 为已核实名次；未核实标 "—"
+*/
+const SCHOOLS = [
+/* ---------- 新加坡：放行 ---------- */
+{
+  id:"nus", cat:"sg", valid:true, lat:1.29556, lon:103.77667,
+  rank:{qs:"8", us:"20"},
+  name:{zh:"新加坡国立大学 NUS",en:"National University of Singapore"},
+  loc:{zh:"Kent Ridge · Queenstown 西南",en:"Kent Ridge · south-west"},
+  img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MSfHb9NZfonH6vxfmPscH9VWnTd",
+  strengths:{zh:["生命科学 / 生物医学","工程","计算机 / AI","法律","经济","建筑","药学","数据科学"],en:["Life sciences / Biomedicine","Engineering","Computing / AI","Law","Economics","Architecture","Pharmacy","Data science"]},
+  req:{
+    zh:["12 年普通教育，高中毕业证 + 成绩单 + 评分体系说明","AP 路径（三选一）：≥5 门 AP；或 SAT + ≥3 门 AP；或 ACT(写作)+≥3 门 AP","每门 AP 最低 3 分；除法律外必修 AP Calculus BC；科目须满足专业先修（生物医学加 AP Chem / Bio）","语言：非英语授课背景须交 TOEFL iBT / IELTS / SAT / ACT 之一；线以当年专业页为准","College Board 官方送分（机构代码 3720）并在门户上传副本；未毕业申请者不可申医学、牙医、法律"],
+    en:["12 yrs education; diploma + transcript + grading explanation","AP route: ≥5 AP; or SAT + ≥3 AP; or ACT(W)+≥3 AP","Min AP 3; Calc BC compulsory except Law; match prerequisites (Biomed adds AP Chem/Bio)","English: non-English-medium submit TOEFL iBT / IELTS / SAT / ACT; cut-off per current course page","Official scores via CB (code 3720) + portal copy; pre-final-year ineligible for Med/Dent/Law"]
+  },
+  cost:{
+    zh:"<div class='row'><b>学费（无 TG，国际生全额 / 年）：</b>工程·计算机·理科 S$39,200（约 ¥20.2 万）；人文社科 S$34,900（约 ¥18.0 万）；商科 S$33,050（约 ¥17.0 万）；建筑 S$40,000（约 ¥20.6 万）；医学 / 牙医 S$181,150（约 ¥93.3 万）。领 TG 补贴后约 S$17,950–22,100（约 ¥9.2 万–11.4 万，附 3 年服务绑定）。</div><div class='row'><b>生活费：</b>约 S$10,000–16,000 / 年（约 ¥5.2 万–8.2 万；含校内住宿 S$4,000–10,290）。</div>",
+    en:"<div class='row'><b>Tuition (no TG, full international / yr):</b> Eng·CS·Science S$39,200 (~US$30.3k); Arts S$34,900 (~US$27.0k); Business S$33,050 (~US$25.6k); Architecture S$40,000 (~US$30.9k); Med/Dent S$181,150 (~US$140.1k). With TG ~S$17,950–22,100 (~US$13.9k–17.1k, 3-yr bond).</div><div class='row'><b>Living:</b> ~S$10,000–16,000 / yr (~US$7.7k–12.4k; on-campus S$4,000–10,290).</div>"
+  },
+  tips:{
+    zh:["随录取自动进入奖学金评审池，专项除外","内地学籍走 Other High School Qualifications，非高考通道","生物方向建议 AP Bio / Chem / Calc BC / Statistics 高分 + 科研竞赛"],
+    en:["Auto-reviewed with admission except specialist awards","Apply via Other High School Qualifications, not Gaokao","Biology: strong AP Bio/Chem/Calc BC/Stats + research"]
+  },
+  sch:[
+    {name:{zh:"NUS International Undergraduate Scholarship",en:"NUS International UG Scholarship"},type:{zh:"校级 Merit · 全奖",en:"Merit · full"},benefit:{zh:"补贴后全额学费 + 生活/住宿/电脑津贴；续奖 GPA ≥3.5",en:"Subsidised tuition + living/lodging/computer; renew GPA ≥3.5"},bond:"tg",bondZh:"奖学金本身无 bond；须领 MOE TG，毕业后为新加坡注册公司工作 3 年（医 5 / 牙医 6 年另计）",bondEn:"No own bond; MOE TG → 3-yr Singapore-registered company bond (Med 5y/Dent 6y separate)",apply:{zh:"除新加坡外各国新生；转学生不可申",en:"Non-Singapore freshmen; transfers ineligible"}},
+    {name:{zh:"Science & Technology Undergraduate Scholarship",en:"S&T UG Scholarship"},type:{zh:"专项科技奖 · 全奖",en:"S&T specialist · full"},benefit:{zh:"Computing/Engineering/Science（不含环境研究、药学）；Life Sciences 可申；GPA ≥3.5",en:"Computing/Eng/Science excl. Env Studies/Pharmacy; Life Sciences eligible; GPA ≥3.5"},bond:"long",bondZh:"自带 6 年服务 bond；须领 TG；不可同时持有其他奖学金",bondEn:"6-yr employment bond; TG required; no concurrent award",apply:{zh:"亚洲国家/地区（除新加坡）新生",en:"Asian nationals/regions except Singapore"}}
+  ],
+  src:["https://www.nus.edu.sg/oam/admissions/test-page/international-template-1","https://nus.edu.sg/registrar/docs/info/administrative-policies-procedures/ugtuitioncurrent.pdf","https://www.nus.edu.sg/oam/financial-aid/living-costs"]
+},
+{
+  id:"ntu", cat:"sg", valid:true, lat:1.34583, lon:103.68000,
+  rank:{qs:"12", us:"28"},
+  name:{zh:"南洋理工大学 NTU",en:"Nanyang Technological University"},
+  loc:{zh:"Jurong · 西部云南园",en:"Jurong · west"},
+  img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/F8BGbe42motcHtx2O0acyjT7nad",
+  strengths:{zh:["工程（材料/机械/电气/土木）","计算机 / AI","生物科学 / 医学","南洋商学院","传媒","教育","环境科学"],en:["Engineering","Computing / AI","Life sciences / Medicine","Nanyang Business","Media","Education","Environment"]},
+  req:{
+    zh:["≥3 门 AP，组合成绩含 4 与 5；工程及多数理科必修 AP Calculus BC，再加 AP Chem / Physics / Bio 之一匹配专业","非英语授课须交 TOEFL / SAT / IELTS / PTE / ACT(写作) 之一","AP 成绩 7 月 15 日前送达；最终成绩 7 月 31 日前可用","达最低要求不保证录取；国际生名额有限，热门专业按竞争择优"],
+    en:["≥3 AP with grade 4/5; Calc BC compulsory for Eng/Sci, plus one of AP Chem/Physics/Bio to match programme","Non-English-medium: TOEFL/SAT/IELTS/PTE/ACT(W)","AP by 15 Jul; final results by 31 Jul","Minimums do not guarantee admission; competitive programmes shortlist by merit"]
+  },
+  cost:{
+    zh:"<div class='row'><b>学费（无 TG，国际生全额 / 年，含 GST）：</b>非实验室 S$36,350（约 ¥18.7 万）；实验室 S$40,600（约 ¥20.9 万）；会计 / 商科 S$45,600（约 ¥23.5 万）；医学 S$91,250（约 ¥47.0 万）。领 TG 后其他国际生约 S$21,400 / 年（约 ¥11.0 万）。</div><div class='row'><b>生活费：</b>约 S$10,000–16,000 / 年（约 ¥5.2 万–8.2 万；住宿、餐食、交通、书本）。</div>",
+    en:"<div class='row'><b>Tuition (no TG, full international / yr, incl. GST):</b> non-lab S$36,350 (~US$28.1k); lab-based S$40,600 (~US$31.4k); Accountancy/Business S$45,600 (~US$35.3k); Medicine S$91,250 (~US$70.6k). With TG ~S$21,400 / yr (~US$16.6k).</div><div class='row'><b>Living:</b> ~S$10,000–16,000 / yr (~US$7.7k–12.4k; lodging, meals, transport, books).</div>"
+  },
+  tips:{
+    zh:["先拿录取申请号，再单独交奖学金表单","奖学金评审独立于录取；看重学业、活动、领导力、科研","生物方向建议 AP Bio / Chem / Calc / Stats"],
+    en:["Get admission number, then separate scholarship form","Independent review; academics, CCA, leadership, research","Biology: AP Bio/Chem/Calc/Stats"]
+  },
+  sch:[
+    {name:{zh:"Nanyang Global Scholarship",en:"Nanyang Global Scholarship"},type:{zh:"校级 Merit · 全奖",en:"Merit · full"},benefit:{zh:"补贴学费全免 + S$6,500/年生活津贴 + 住宿/旅费/电脑津贴；Honours College",en:"Subsidised tuition + S$6,500/yr + lodging/travel/computer; Honours College"},bond:"tg",bondZh:"除 MOE TG 3 年 bond 外，奖学金本身无额外 bond",bondEn:"No bond beyond 3-yr TG bond",apply:{zh:"所有国籍；需单独申请、短文、推荐人、面试",en:"All nationalities; separate application, essay, refs, interview"}}
+  ],
+  src:["https://www.ntu.edu.sg/admissions/undergraduate/admission-guide/international-qualifications","https://www.ntu.edu.sg/admissions/undergraduate/financial-matters/tuition-fees/accepted-programme-offer-in-2026"]
+},
+
+/* ---------- 新加坡：标灰禁用 ---------- */
+{id:"smu", cat:"sg", valid:false, lat:1.29667, lon:103.84972, rank:{qs:"—", us:"596"}, name:{zh:"新加坡管理大学 SMU",en:"Singapore Management University"}, loc:{zh:"Bras Basah · 市中心",en:"Bras Basah · city centre"}},
+{id:"sutd", cat:"sg", valid:false, lat:1.341313, lon:103.963757, rank:{qs:"—", us:"304"}, name:{zh:"新加坡科技设计大学 SUTD",en:"SUTD"}, loc:{zh:"8 Somapah Rd · 东部",en:"8 Somapah Rd · east"}},
+{id:"suss", cat:"sg", valid:false, lat:1.32917, lon:103.77639, rank:{qs:"—", us:"—"}, name:{zh:"新跃社科大学 SUSS",en:"Singapore Univ. of Social Sciences"}, loc:{zh:"463 Clementi Rd · 西部",en:"Clementi · west"}},
+{id:"sit", cat:"sg", valid:false, lat:1.32940, lon:103.79560, rank:{qs:"—", us:"—"}, name:{zh:"新加坡理工大学 SIT",en:"Singapore Institute of Technology"}, loc:{zh:"10 Dover Dr · 多校区",en:"10 Dover Dr · multi-site"}},
+
+/* ---------- 马来西亚本地：放行 ---------- */
+{
+  id:"um", cat:"my", valid:true, lat:3.12083, lon:101.65639,
+  rank:{qs:"58", us:"331"},
+  name:{zh:"马来亚大学 UM",en:"Universiti Malaya"},
+  loc:{zh:"吉隆坡 · 班底谷",en:"Kuala Lumpur"},
+  img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UUetb5uFpov1wmxEkGQc6VmHnog",
+  strengths:{zh:["数据科学 / AI","会计金融","化学工程","药剂药理","计算机","环境科学","医学"],en:["Data Science / AI","Accounting & Finance","Chemical Eng","Pharmacy","CS","Environmental Sci","Medicine"]},
+  req:{
+    zh:["学历：12 年教育 + 高中毕业证、成绩单；接受 A-Level / IB / STPM / Grade 12 / AP 同等高中文凭换算","标化：看高中均分与相关 AP / A-Level 科目；医学、药剂、工程须理科先修（化学 / 生物 / 物理 / 数学）","语言：多为雅思 5.5–6.0，医学 / 商科部分专业更高或加面试","公立研究型，国际生名额有限；生物 / 医学方向重点看理科成绩"],
+    en:["Qualification: 12 yrs + diploma & transcript; A-Level/IB/STPM/Grade12/AP equivalent converted","Test: high-school average + relevant AP/A-Level subjects; Med/Pharmacy/Eng need science prerequisites (Chem/Bio/Phys/Maths)","English: IELTS 5.5–6.0 often; some Med/Business higher or interview","Public research university, limited international places; bio/med focus on science grades"]
+  },
+  cost:{
+    zh:"<div class='row'><b>学费（国际生 / 年）：</b>约 RM15,000–23,000（约 ¥2.4 万–3.7 万；整段 7 学期约 RM45,000–64,000，约 ¥7.2 万–10.2 万；医、药、工程偏高）。</div><div class='row'><b>生活费：</b>约 RM18,000–24,000 / 年（约 ¥2.9 万–3.8 万；住宿、餐食、交通）。</div>",
+    en:"<div class='row'><b>Tuition (international / yr):</b> ~RM15,000–23,000 (~US$3.6k–5.5k; 7-semester total ~RM45,000–64,000, ~US$10.8k–15.4k; med/pharmacy/eng higher).</div><div class='row'><b>Living:</b> ~RM18,000–24,000 / yr (~US$4.3k–5.8k; lodging, meals, transport).</div>"
+  },
+  tips:{
+    zh:["马来西亚排名最高的公立研究型大学（QS 前 100，US News 在后段）","生物/医学方向看高中理科成绩与生物化学先修","公立校国际生名额与奖学金有限"],
+    en:["Top-ranked Malaysian public research university (QS top100, US News lower tier)","Bio/medicine: science grades + Bio/Chem prerequisites","Limited international places/awards"]
+  },
+  sch:[{name:{zh:"国际生有限 Merit / 校内奖",en:"Limited international merit"},type:{zh:"部分减免",en:"Partial"},benefit:{zh:"按学业评定，名额有限；无强制服务绑定",en:"Merit-based, limited; no mandatory bond"},bond:"none",bondZh:"常规奖无就业绑定",bondEn:"No employment bond",apply:{zh:"随录取申请评审",en:"Reviewed with admission"}}],
+  src:["https://study.um.edu.my/doc/booklets/International%20Booklet%20-%20Updated%2015%20Dec%202025.pdf","https://www.topuniversities.com/universities/universiti-malaya-um"]
+},
+
+/* ---------- 马来西亚本地：标灰禁用 ---------- */
+{id:"upm", cat:"my", valid:false, lat:2.99917, lon:101.70778, rank:{qs:"—", us:"—"}, name:{zh:"博特拉大学 UPM",en:"Universiti Putra Malaysia"}, loc:{zh:"雪兰莪 · Serdang",en:"Serdang, Selangor"}},
+{id:"ukm", cat:"my", valid:false, lat:2.92500, lon:101.78139, rank:{qs:"—", us:"—"}, name:{zh:"国民大学 UKM",en:"Universiti Kebangsaan Malaysia"}, loc:{zh:"雪兰莪 · Bangi",en:"Bangi, Selangor"}},
+{id:"utm", cat:"my", valid:false, lat:1.55843, lon:103.63837, rank:{qs:"—", us:"378"}, name:{zh:"理工大学 UTM",en:"Universiti Teknologi Malaysia"}, loc:{zh:"柔佛 · Skudai",en:"Skudai, Johor"}},
+{id:"usm", cat:"my", valid:false, lat:5.35694, lon:100.30139, rank:{qs:"—", us:"—"}, name:{zh:"理科大学 USM",en:"Universiti Sains Malaysia"}, loc:{zh:"槟城 · Gelugor",en:"Penang main campus"}},
+{id:"taylors", cat:"my", valid:false, lat:3.06472, lon:101.61611, rank:{qs:"—", us:"—"}, name:{zh:"泰莱大学 Taylor's",en:"Taylor's University"}, loc:{zh:"雪兰莪 · Subang Jaya",en:"Subang Jaya, Selangor"}},
+{id:"sunway", cat:"my", valid:false, lat:3.06810, lon:101.60410, rank:{qs:"—", us:"—"}, name:{zh:"双威大学 Sunway",en:"Sunway University"}, loc:{zh:"雪兰莪 · Bandar Sunway",en:"Bandar Sunway, PJ"}},
+
+/* ---------- 海外分校：放行（母体前 100） ---------- */
+{
+  id:"monash-my", cat:"branch", valid:true, lat:3.064411, lon:101.600682,
+  rank:{qs:"36", us:"38", note:"母体 Monash University"},
+  name:{zh:"蒙纳士大学马来西亚分校",en:"Monash University Malaysia"},
+  loc:{zh:"雪兰莪 · Bandar Sunway",en:"Bandar Sunway, Selangor"},
+  img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IIeBbdml8odvSpxy38CcTt9TnFb",
+  strengths:{zh:["工程","商业","计算机","医学","药剂","理科"],en:["Engineering","Business","Computing","Medicine","Pharmacy","Science"]},
+  req:{
+    zh:["学历：蒙纳士（澳）学位，英文授课；接受 A-Level / IB / AP / 受认证高中文凭同等换算","标化：按蒙纳士入学排名评定；工程 / 理科先修数学、化学或物理；医学 / 药剂先修理科","语言：按澳校标准，雅思 6.5（各项 ≥6.0），药剂 / 医学部分方向更高","门槛低于澳洲主校，可申请转往澳洲校区；费用显著低于本土"],
+    en:["Qualification: Monash (AU) degree, English-medium; A-Level/IB/AP/accredited diploma equivalent","Test: Monash entry rank; Eng/Sci prerequisites Maths + Chem/Physics; Med/Pharmacy need science","English: AU-standard IELTS 6.5 (6.0 each), some Pharmacy/Medicine higher","Lower bar than home campus; pathway to AU; well below home tuition"]
+  },
+  cost:{
+    zh:"<div class='row'><b>学费（国际生 / 年，RM）：</b>人文社科·传媒 53,280（约 ¥8.5 万）；商科 54,240（约 ¥8.7 万）；计算机 / 精算 57,600（约 ¥9.2 万，以课程目录为准）。</div><div class='row'><b>生活费：</b>约 RM18,000–25,000 / 年（约 ¥2.9 万–4.0 万），显著低于澳洲本土。</div>",
+    en:"<div class='row'><b>Tuition (international / yr, RM):</b> Arts/Media 53,280 (~US$12.8k); Business 54,240 (~US$13.0k); CS/Actuarial 57,600 (~US$13.8k, per course list).</div><div class='row'><b>Living:</b> ~RM18,000–25,000 / yr (~US$4.3k–6.0k), well below the Australian home campus.</div>"
+  },
+  tips:{
+    zh:["澳洲八大分校，课程与母校一致","生物/医学方向看高中理科先修"],
+    en:["Group of Eight branch; same curriculum as home campus","Bio/medicine: science prerequisites"]
+  },
+  sch:[{name:{zh:"分校入学奖学金",en:"Branch entrance awards"},type:{zh:"部分减免",en:"Partial"},benefit:{zh:"按学业评定，部分可衔接母校奖学金",en:"Merit-based; some link to home scholarships"},bond:"none",bondZh:"无强制绑定",bondEn:"No mandatory bond",apply:{zh:"随录取申请",en:"Applied with admission"}}],
+  src:["https://www.monash.edu.my/study/undergraduate/fees","https://www.monash.edu.my/about/cn"]
+},
+{
+  id:"nottingham-my", cat:"branch", valid:true, lat:2.94500, lon:101.87400,
+  rank:{qs:"97", us:"—", note:"母体 University of Nottingham"},
+  name:{zh:"诺丁汉大学马来西亚分校",en:"University of Nottingham Malaysia"},
+  loc:{zh:"雪兰莪 · Semenyih",en:"Semenyih, Selangor"},
+  img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Wzlkbx45ooIn25xkO1VcU4Nqn3W",
+  strengths:{zh:["工程","商业","计算机","药学","生物技术","环境科学","心理"],en:["Engineering","Business","Computing","Pharmacy","Biotech","Environmental Sci","Psychology"]},
+  req:{
+    zh:["学历：英国大学位，英文授课，课程与母校一致；接受 A-Level / IB / AP / 同等文凭，A-Level 参考 BCC 起","标化：按英校入学要求；工程 / 生物技术 / 药学先修数学、化学或生物","语言：雅思 6.0–6.5（按专业，工程 / 理科 6.0 起，部分商科 / 文科 6.5）","费用低于英国本土，可交换英国校区"],
+    en:["Qualification: UK degree, English-medium, same curriculum; A-Level/IB/AP/equivalent, A-Level ref. BCC+","Test: UK entry requirements; Eng/Biotech/Pharmacy prerequisites Maths + Chem/Bio","English: IELTS 6.0–6.5 by programme (Eng/Sci 6.0+, some Business/Arts 6.5)","Lower cost than UK; exchange to UK campus"]
+  },
+  cost:{
+    zh:"<div class='row'><b>学费（国际生 / 年，RM）：</b>传媒 / 人文 54,000（约 ¥8.6 万）；商业 / 计算机 59,000（约 ¥9.4 万）；生物医学 / 环境 / 心理 62,000（约 ¥9.9 万）；工程 69,000（约 ¥11.0 万）；药剂 75,000（约 ¥12.0 万）；国际生另加 6% SST。</div><div class='row'><b>生活费：</b>约 RM18,000–25,000 / 年（约 ¥2.9 万–4.0 万）。</div>",
+    en:"<div class='row'><b>Tuition (international / yr, RM):</b> Media/Humanities 54,000 (~US$13.0k); Business/CS 59,000 (~US$14.2k); Biomed/Env/Psych 62,000 (~US$14.9k); Engineering 69,000 (~US$16.6k); Pharmacy 75,000 (~US$18.0k); +6% SST.</div><div class='row'><b>Living:</b> ~RM18,000–25,000 / yr (~US$4.3k–6.0k).</div>"
+  },
+  tips:{
+    zh:["英国罗素集团名校首个海外分校","生物/生物技术看化学、生物先修"],
+    en:["First Russell Group overseas branch","Biotech: Chem/Bio prerequisites"]
+  },
+  sch:[{name:{zh:"分校入学奖学金",en:"Branch entrance awards"},type:{zh:"部分减免",en:"Partial"},benefit:{zh:"入学学术 merit 奖，以学费减免为主",en:"Entry academic merit, mainly tuition discount"},bond:"none",bondZh:"无强制绑定",bondEn:"No mandatory bond",apply:{zh:"随录取申请",en:"Applied with admission"}}],
+  src:["https://www.nottingham.edu.my/Study/Undergraduate-courses/Tuition-fees.aspx","https://www.nottingham.ac.uk/news/university-of-nottingham-proud-to-be-ranked-as-a-world-top-100-university"]
+},
+
+/* ---------- 海外分校：标灰禁用 ---------- */
+{id:"newcastle-my", cat:"branch", valid:false, lat:1.54700, lon:103.63000, rank:{qs:"—", us:"—"}, name:{zh:"纽卡斯尔大学医学院马来西亚分校",en:"Newcastle University Medicine Malaysia"}, loc:{zh:"柔佛 · EduCity",en:"EduCity, Johor"}},
+{id:"hw-my", cat:"branch", valid:false, lat:2.89947, lon:101.67261, rank:{qs:"—", us:"—"}, name:{zh:"赫瑞-瓦特大学马来西亚分校",en:"Heriot-Watt University Malaysia"}, loc:{zh:"布城",en:"Putrajaya"}},
+{id:"curtin-my", cat:"branch", valid:false, lat:4.51170, lon:114.01670, rank:{qs:"—", us:"155"}, name:{zh:"科廷大学马来西亚分校",en:"Curtin University Malaysia"}, loc:{zh:"砂拉越 · 美里",en:"Miri, Sarawak"}},
+{id:"swinburne-my", cat:"branch", valid:false, lat:1.53500, lon:110.35600, rank:{qs:"—", us:"164"}, name:{zh:"斯威本科技大学砂拉越分校",en:"Swinburne Sarawak"}, loc:{zh:"砂拉越 · 古晋",en:"Kuching, Sarawak"}},
+{id:"reading-my", cat:"branch", valid:false, lat:1.54700, lon:103.63000, rank:{qs:"—", us:"—"}, name:{zh:"雷丁大学马来西亚分校",en:"University of Reading Malaysia"}, loc:{zh:"柔佛 · EduCity",en:"EduCity, Johor"}},
+{id:"duke-nus", cat:"branch", valid:false, lat:1.29500, lon:103.78100, rank:{qs:"—", us:"—"}, name:{zh:"杜克-国大医学院 Duke-NUS",en:"Duke-NUS Medical School"}, loc:{zh:"研究生医学院 · 本科不直录",en:"Graduate med school; no direct undergrad"}},
+{id:"insead", cat:"branch", valid:false, lat:1.29900, lon:103.78800, rank:{qs:"—", us:"—"}, name:{zh:"INSEAD 亚洲校区",en:"INSEAD Asia Campus"}, loc:{zh:"研究生商学院 · 本科不直录",en:"Graduate business school"}},
+{id:"tum-asia", cat:"branch", valid:false, lat:1.29900, lon:103.78800, rank:{qs:"—", us:"—"}, name:{zh:"慕尼黑工业大学亚洲 TUM Asia",en:"TUM Asia"}, loc:{zh:"工程硕士为主 · 本科不直录",en:"Engineering MSc focus"}},
+{id:"curtin-sg", cat:"branch", valid:false, lat:1.29900, lon:103.78800, rank:{qs:"—", us:"155"}, name:{zh:"科廷大学新加坡校区",en:"Curtin University Singapore"}, loc:{zh:"新加坡中部",en:"Central Singapore"}},
+{id:"jcu-sg", cat:"branch", valid:false, lat:1.29900, lon:103.78800, rank:{qs:"—", us:"—"}, name:{zh:"詹姆斯库克大学新加坡校区",en:"JCU Singapore"}, loc:{zh:"新加坡中部",en:"Central Singapore"}},
+{id:"digipen-sg", cat:"branch", valid:false, lat:1.29900, lon:103.78800, rank:{qs:"—", us:"—"}, name:{zh:"迪吉彭理工学院新加坡",en:"DigiPen Singapore"}, loc:{zh:"新加坡中部",en:"Central Singapore"}},
+{id:"spjain-sg", cat:"branch", valid:false, lat:1.29900, lon:103.78800, rank:{qs:"—", us:"—"}, name:{zh:"SP Jain 管理学院新加坡",en:"SP Jain Singapore"}, loc:{zh:"新加坡中部",en:"Central Singapore"}},
+
+/* ---------- 澳大利亚：放行（Go8 + UTS） ---------- */
+{
+  id:"melb", cat:"au", valid:true, lat:-37.7963, lon:144.9612,
+  rank:{qs:"19", us:"28"},
+  name:{zh:"墨尔本大学",en:"University of Melbourne"},
+  loc:{zh:"Parkville · 墨尔本",en:"Parkville, Melbourne"},
+  img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/AzIobIsbXo7RaWx9oewcsuFVnyh",
+  strengths:{zh:["生物医学","法律","教育","计算机","工程","商科","艺术"],en:["Biomedicine","Law","Education","Computing","Engineering","Business","Arts"]},
+  req:{
+    zh:["学历：受认证高中文凭，GPA（4.0）按专业——文科 2.7、理科 3.2、生物医学 3.3、商科 3.5","标化三选一：SAT / ACT / AP 合计分。参考线：文 SAT1120·ACT21·AP10；理 SAT1210·ACT25·AP13；生物医学 SAT1260·ACT26·AP13；商 SAT1380·ACT29·AP17","先修：理工/商科须 AP Calc AB 或 BC ≥3；生物医学、理科再加 AP Chem 或一门实验科学（Bio/Physics）","英语：雅思 6.5（各项 ≥6.0），或 AP English Lang/Lit ≥3；TOEFL iBT 81 / PTE 64；不接受高考直入"],
+    en:["Qualification: accredited high-school diploma, GPA (4.0) by programme — Arts 2.7, Science 3.2, Biomedicine 3.3, Commerce 3.5","Test one of SAT / ACT / AP aggregate. Refs: Arts SAT1120·ACT21·AP10; Science SAT1210·ACT25·AP13; Biomed SAT1260·ACT26·AP13; Commerce SAT1380·ACT29·AP17","Prerequisites: Eng/Commerce need AP Calc AB/BC ≥3; Biomed/Science add AP Chem or a lab science (Bio/Physics)","English: IELTS 6.5 (6.0 each), or AP English Lang/Lit ≥3; TOEFL iBT 81 / PTE 64; Gaokao not accepted for direct entry"]
+  },
+  cost:{
+    zh:"<div class='row'><b>学费（国际生 / 年，A$）：</b>文 / 商 / 工程 / 理科约 38,000–46,000（约 ¥16.7 万–20.2 万）；生物医学、医学更高。</div><div class='row'><b>生活费：</b>约 A$26,000–30,000 / 年（约 ¥11.4 万–13.2 万；墨尔本房租偏高）。</div>",
+    en:"<div class='row'><b>Tuition (international / yr, A$):</b> Arts/Business/Eng/Science ~38,000–46,000 (~US$25.1k–30.4k); Biomedicine/Medicine higher.</div><div class='row'><b>Living:</b> ~A$26,000–30,000 / yr (~US$17.2k–19.8k; high Melbourne rent).</div>"
+  },
+  tips:{
+    zh:["澳洲排名最高之一；医学/法律/生物医学竞争激烈","国际生奖学金以学费减免为主，全奖名额少，无强制服务绑定"],
+    en:["Top-ranked AU; Medicine/Law/Biomedicine very competitive","International awards mostly tuition waivers; few full rides; no service bond"]
+  },
+  sch:[{name:{zh:"国际生 Merit 学费减免",en:"International merit waiver"},type:{zh:"部分减免",en:"Partial"},benefit:{zh:"按学业评定的学费折扣；少量全奖机会",en:"Merit-based tuition discount; limited full-ride"},bond:"none",bondZh:"无强制服务绑定",bondEn:"No mandatory service bond",apply:{zh:"随录取评审，部分需单独申请",en:"Reviewed with admission; some separate applications"}}],
+  src:["https://www.usnews.com/education/best-global-universities/australia","https://www.topuniversities.com/world-university-rankings"]
+},
+{
+  id:"syd", cat:"au", valid:true, lat:-33.8892, lon:151.1820,
+  rank:{qs:"25", us:"29"},
+  name:{zh:"悉尼大学",en:"University of Sydney"},
+  loc:{zh:"Camperdown · 悉尼",en:"Camperdown, Sydney"},
+  img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HpnKbEh3OoVdmBxXiRLcUK2onoe",
+  strengths:{zh:["生命科学","药学","工程","商科","法律","计算机","护理"],en:["Life Science","Pharmacy","Engineering","Business","Law","Computing","Nursing"]},
+  req:{
+    zh:["学历：高中毕业文凭 + 4.0 制 GPA","标化二选一：SAT / ACT；或 AP 合计分（3–4 门，仅 ≥3 计入，Calc AB 子分不计），须配高中毕业证明","英语：雅思 6.5（各项 ≥6.0），TOEFL iBT 85；法律 / 医学等专业要求 7.0","录取按国际 ATAR 换算；医学、法律、商科竞争高，先修科目按专业核定"],
+    en:["Qualification: high-school diploma + 4.0-scale GPA","Test one of SAT / ACT; or AP aggregate (3–4 subjects, only ≥3 counted, Calc AB subgrade excluded), with secondary completion proof","English: IELTS 6.5 (6.0 each), TOEFL iBT 85; Law/Medicine 7.0","Ranked on international ATAR equivalent; Medicine/Law/Business competitive; prerequisites per programme"]
+  },
+  cost:{
+    zh:"<div class='row'><b>学费（国际生 / 年，A$）：</b>文 / 商 / 工程 / 理科约 37,000–45,000（约 ¥16.3 万–19.8 万）；医学 / 牙科更高。</div><div class='row'><b>生活费：</b>约 A$26,000–30,000 / 年（约 ¥11.4 万–13.2 万；悉尼房租偏高）。</div>",
+    en:"<div class='row'><b>Tuition (international / yr, A$):</b> Arts/Business/Eng/Science ~37,000–45,000 (~US$24.4k–29.7k); Medicine/Dentistry higher.</div><div class='row'><b>Living:</b> ~A$26,000–30,000 / yr (~US$17.2k–19.8k; high Sydney rent).</div>"
+  },
+  tips:{
+    zh:["综合排名与雇主声誉强；生命科学/药学见长","奖学金以部分减免为主"],
+    en:["Strong ranking & employer reputation; life science/pharmacy strong","Awards mostly partial waivers"]
+  },
+  sch:[{name:{zh:"国际生学术奖学金",en:"International academic award"},type:{zh:"部分减免",en:"Partial"},benefit:{zh:"学费减免为主；名额有限",en:"Mostly tuition discount; limited"},bond:"none",bondZh:"无强制绑定",bondEn:"No mandatory bond",apply:{zh:"随录取评审",en:"Reviewed with admission"}}],
+  src:["https://www.usnews.com/education/best-global-universities/australia"]
+},
+{
+  id:"unsw", cat:"au", valid:true, lat:-33.9173, lon:151.2331,
+  rank:{qs:"20", us:"34"},
+  name:{zh:"新南威尔士大学 UNSW",en:"UNSW Sydney"},
+  loc:{zh:"Kensington · 悉尼",en:"Kensington, Sydney"},
+  img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JHNqbwrmloFUkzxlWMocg97jnFh",
+  strengths:{zh:["工程","计算机 / AI","精算","商科","光伏与可再生能源","理科"],en:["Engineering","Computing / AI","Actuarial","Business","Solar & Renewables","Science"]},
+  req:{
+    zh:["学历：高中毕业证明","标化：AP 3–4 门（≥3 计入），须 College Board 官方成绩单并授权核验；或 SAT1（Math + ERW），AP 4/5 最多两门可下调 SAT 要求","英语：雅思 6.5（各项 ≥6.0）","工程 / 理科先修数学、物理或化学；按国际 ATAR 换算，工程、商科、计算机为竞争热门"],
+    en:["Qualification: secondary completion proof","Test: AP 3–4 subjects (≥3 counted), official College Board report with verification; or SAT1 (Math + ERW), up to two AP 4/5 can lower the SAT requirement","English: IELTS 6.5 (6.0 each)","Eng/Sci prerequisites Maths, Physics or Chemistry; ranked on international ATAR; Eng/Business/CS competitive"]
+  },
+  cost:{
+    zh:"<div class='row'><b>学费（国际生 / 年，A$）：</b>工程 / 计算机 / 理科约 40,000–46,000（约 ¥17.6 万–20.2 万）；商科约 38,000–44,000（约 ¥16.7 万–19.3 万）。</div><div class='row'><b>生活费：</b>约 A$26,000–30,000 / 年（约 ¥11.4 万–13.2 万）。</div>",
+    en:"<div class='row'><b>Tuition (international / yr, A$):</b> Eng/CS/Science ~40,000–46,000 (~US$26.4k–30.4k); Business ~38,000–44,000 (~US$25.1k–29.0k).</div><div class='row'><b>Living:</b> ~A$26,000–30,000 / yr (~US$17.2k–19.8k).</div>"
+  },
+  tips:{
+    zh:["工科、CS、精算与能源方向澳洲顶尖","奖学金以部分减免为主"],
+    en:["Top AU for engineering, CS, actuarial, energy","Awards mostly partial waivers"]
+  },
+  sch:[{name:{zh:"国际生 Merit 奖",en:"International merit award"},type:{zh:"部分减免",en:"Partial"},benefit:{zh:"学费减免为主；名额有限",en:"Mostly tuition discount; limited"},bond:"none",bondZh:"无强制绑定",bondEn:"No mandatory bond",apply:{zh:"随录取评审",en:"Reviewed with admission"}}],
+  src:["https://www.unsw.edu.au/student/managing-your-studies/fees/international"]
+},
+{
+  id:"monash-au", cat:"au", valid:true, lat:-37.9071, lon:145.1382,
+  rank:{qs:"36", us:"38"},
+  name:{zh:"蒙纳士大学（澳洲主校）",en:"Monash University"},
+  loc:{zh:"Clayton · 墨尔本",en:"Clayton, Melbourne"},
+  img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DvPJbT7nEopCgexnesOcDDZonYg",
+  strengths:{zh:["药剂与药学","工程","商科","计算机","生物医学","教育"],en:["Pharmacy","Engineering","Business","Computing","Biomedicine","Education"]},
+  req:{
+    zh:["学历：受认证美国高中文凭（或同等 Year12）；SAT / AP / ACT 中取最高分者评定","标化 SAT 参考（1600）：文商·教育·IT 1120–1290；工程 1270–1360；理科 1190–1360；法律 1360；药剂 1220–1420；医学健康 1120–1420","英语：雅思 6.5（各项 ≥6.0），部分健康科系读写 6.5；TOEFL iBT 79","药剂、医学、商科竞争高，按专业先修科目评估"],
+    en:["Qualification: accredited US high-school diploma (or Year12 equivalent); highest of SAT/AP/ACT considered","SAT refs (1600): Arts/Business/Edu/IT 1120–1290; Engineering 1270–1360; Science 1190–1360; Law 1360; Pharmacy 1220–1420; Medicine/Health 1120–1420","English: IELTS 6.5 (6.0 each), some health courses R/W 6.5; TOEFL iBT 79","Pharmacy/Medicine/Business competitive; prerequisites per programme"]
+  },
+  cost:{
+    zh:"<div class='row'><b>学费（国际生 / 年，A$）：</b>文 / 商 / 工程 / 理科约 36,000–45,000（约 ¥15.8 万–19.8 万）；药剂 / 医学更高。</div><div class='row'><b>生活费：</b>约 A$25,000–29,000 / 年（约 ¥11.0 万–12.7 万）。</div>",
+    en:"<div class='row'><b>Tuition (international / yr, A$):</b> Arts/Business/Eng/Science ~36,000–45,000 (~US$23.8k–29.7k); Pharmacy/Medicine higher.</div><div class='row'><b>Living:</b> ~A$25,000–29,000 / yr (~US$16.5k–19.1k).</div>"
+  },
+  tips:{
+    zh:["药剂与药学全球领先；与马来西亚分校可互转","奖学金以部分减免为主"],
+    en:["World-leading pharmacy; transferable to Malaysia campus","Awards mostly partial waivers"]
+  },
+  sch:[{name:{zh:"国际生 Merit 奖",en:"International merit award"},type:{zh:"部分减免",en:"Partial"},benefit:{zh:"学费减免为主；名额有限",en:"Mostly tuition discount; limited"},bond:"none",bondZh:"无强制绑定",bondEn:"No mandatory bond",apply:{zh:"随录取评审",en:"Reviewed with admission"}}],
+  src:["https://www.usnews.com/education/best-global-universities/australia"]
+},
+{
+  id:"uq", cat:"au", valid:true, lat:-27.4983, lon:153.0150,
+  rank:{qs:"~40", us:"43"},
+  name:{zh:"昆士兰大学 UQ",en:"University of Queensland"},
+  loc:{zh:"St Lucia · 布里斯班",en:"St Lucia, Brisbane"},
+  img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UVygbxemNoLDtwx6OnQcOPgKndh",
+  strengths:{zh:["生命科学","兽医","工程","商科","环境科学","心理学"],en:["Life Science","Veterinary","Engineering","Business","Environmental Sci","Psychology"]},
+  req:{
+    zh:["学历：高中毕业文凭，AP / SAT / ACT / A-Level / IB 均可换算入学分","先修：理科须数学方法 + 生物 / 化学 / 物理之一（C 等以上）","英语：雅思 6.5（各项 ≥6.0），TOEFL iBT 87 / PTE 64","生命科学、兽医、医学竞争高；布里斯班生活成本低于悉尼 / 墨尔本"],
+    en:["Qualification: high-school diploma; AP/SAT/ACT/A-Level/IB converted to entry rank","Prerequisites: Science needs Maths Methods + one of Bio/Chem/Physics (grade C+)","English: IELTS 6.5 (6.0 each), TOEFL iBT 87 / PTE 64","Life science/vet/medicine competitive; Brisbane cheaper than Sydney/Melbourne"]
+  },
+  cost:{
+    zh:"<div class='row'><b>学费（国际生 / 年，A$）：</b>文 / 商 / 工程 / 理科约 35,000–43,000（约 ¥15.4 万–18.9 万）；医学 / 兽医更高。</div><div class='row'><b>生活费：</b>约 A$24,000–28,000 / 年（约 ¥10.6 万–12.3 万）。</div>",
+    en:"<div class='row'><b>Tuition (international / yr, A$):</b> Arts/Business/Eng/Science ~35,000–43,000 (~US$23.1k–28.4k); Medicine/Vet higher.</div><div class='row'><b>Living:</b> ~A$24,000–28,000 / yr (~US$15.8k–18.5k).</div>"
+  },
+  tips:{
+    zh:["生命科学、兽医与环境科学见长","奖学金以部分减免为主"],
+    en:["Strong life science, veterinary, environmental science","Awards mostly partial waivers"]
+  },
+  sch:[{name:{zh:"国际生 Merit 奖",en:"International merit award"},type:{zh:"部分减免",en:"Partial"},benefit:{zh:"学费减免为主；名额有限",en:"Mostly tuition discount; limited"},bond:"none",bondZh:"无强制绑定",bondEn:"No mandatory bond",apply:{zh:"随录取评审",en:"Reviewed with admission"}}],
+  src:["https://www.usnews.com/education/best-global-universities/australia"]
+},
+{
+  id:"anu", cat:"au", valid:true, lat:-35.2810, lon:149.1180,
+  rank:{qs:"32", us:"81"},
+  name:{zh:"澳大利亚国立大学 ANU",en:"Australian National University"},
+  loc:{zh:"堪培拉 Acton",en:"Acton, Canberra"},
+  img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JPf8bNHmfoz9tRx6FU5c3c9AnJe",
+  strengths:{zh:["政治与国际关系","经济","计算机","精算","物理 / 天文","亚洲研究"],en:["Politics & IR","Economics","Computing","Actuarial","Physics/Astronomy","Asian Studies"]},
+  req:{
+    zh:["学历：美高或中国高中文凭，配 AP 直入","标化 AP：3–4 门，仅 3/4/5 计入，合计分对应入学排名（3 门 80–99，4 门 68–99.5），须 College Board 官方核验；或 SAT：1090≈排 70、1210≈85、1350≈95、1470≈99","英语：雅思 6.5（各项 ≥6.0），TOEFL iBT 80","研究型公立，社科、经济、物理 / 天文方向竞争较高"],
+    en:["Qualification: US or Chinese high-school diploma with AP direct entry","AP: 3–4 subjects, only 3/4/5 counted; aggregate maps to rank (3 subj 80–99, 4 subj 68–99.5), official CB verification; or SAT 1090≈70, 1210≈85, 1350≈95, 1470≈99","English: IELTS 6.5 (6.0 each), TOEFL iBT 80","Research public; social science, economics, physics/astronomy competitive"]
+  },
+  cost:{
+    zh:"<div class='row'><b>学费（国际生 / 年，A$）：</b>文 / 商 / 理科约 36,000–43,000（约 ¥15.8 万–18.9 万）；工程 / 计算机约 40,000–45,000（约 ¥17.6 万–19.8 万）。</div><div class='row'><b>生活费：</b>约 A$24,000–28,000 / 年（约 ¥10.6 万–12.3 万）。</div>",
+    en:"<div class='row'><b>Tuition (international / yr, A$):</b> Arts/Business/Science ~36,000–43,000 (~US$23.8k–28.4k); Eng/CS ~40,000–45,000 (~US$26.4k–29.7k).</div><div class='row'><b>Living:</b> ~A$24,000–28,000 / yr (~US$15.8k–18.5k).</div>"
+  },
+  tips:{
+    zh:["研究型公立，社科、经济与物理/天文见长","奖学金以部分减免为主"],
+    en:["Research public; strong social science, economics, physics/astronomy","Awards mostly partial waivers"]
+  },
+  sch:[{name:{zh:"国际生 Merit 奖",en:"International merit award"},type:{zh:"部分减免",en:"Partial"},benefit:{zh:"学费减免为主；名额有限",en:"Mostly tuition discount; limited"},bond:"none",bondZh:"无强制绑定",bondEn:"No mandatory bond",apply:{zh:"随录取评审",en:"Reviewed with admission"}}],
+  src:["https://www.usnews.com/education/best-global-universities/australia"]
+},
+{
+  id:"uwa", cat:"au", valid:true, lat:-31.9753, lon:115.8930,
+  rank:{qs:"—", us:"90"},
+  name:{zh:"西澳大学 UWA",en:"University of Western Australia"},
+  loc:{zh:"Crawley · 珀斯",en:"Crawley, Perth"},
+  img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Vql0b9MCNoMJ0Exx6PmcRPvqndc",
+  strengths:{zh:["工程","计算机","商科","生命科学","农业科学","理科"],en:["Engineering","Computing","Business","Life Science","Agricultural Sci","Science"]},
+  req:{
+    zh:["学历：美高文凭（或同等），配 AP / SAT / ACT","标化：AP 达到对应积分；或 SAT / ACT 两年内配美高文凭——SAT1100·ACT20≈ATAR70，SAT1170·ACT24≈ATAR80","英语：Year12 English 成绩 B，或 ACT English 25 / SAT English 600；通用雅思 6.5（各项 ≥6.0）","先修科目按专业核定；珀斯房租与生活成本低于东海岸"],
+    en:["Qualification: US high-school diploma (or equivalent) with AP/SAT/ACT","Test: AP to required points; or SAT/ACT within 2 yrs with US diploma — SAT1100·ACT20≈ATAR70, SAT1170·ACT24≈ATAR80","English: Year12 English grade B, or ACT English 25 / SAT English 600; general IELTS 6.5 (6.0 each)","Prerequisites per programme; Perth cheaper than east coast"]
+  },
+  cost:{
+    zh:"<div class='row'><b>学费（国际生 / 年，A$）：</b>文 / 商 / 工程 / 理科约 35,000–43,000（约 ¥15.4 万–18.9 万）。</div><div class='row'><b>生活费：</b>约 A$24,000–27,000 / 年（约 ¥10.6 万–11.9 万；珀斯偏低）。</div>",
+    en:"<div class='row'><b>Tuition (international / yr, A$):</b> Arts/Business/Eng/Science ~35,000–43,000 (~US$23.1k–28.4k).</div><div class='row'><b>Living:</b> ~A$24,000–27,000 / yr (~US$15.8k–17.8k; Perth lower).</div>"
+  },
+  tips:{
+    zh:["西澳唯一 Go8；工程与生命科学为主","奖学金以部分减免为主"],
+    en:["Only Go8 in WA; engineering & life science focus","Awards mostly partial waivers"]
+  },
+  sch:[{name:{zh:"国际生 Merit 奖",en:"International merit award"},type:{zh:"部分减免",en:"Partial"},benefit:{zh:"学费减免为主；名额有限",en:"Mostly tuition discount; limited"},bond:"none",bondZh:"无强制绑定",bondEn:"No mandatory bond",apply:{zh:"随录取评审",en:"Reviewed with admission"}}],
+  src:["https://www.usnews.com/education/best-global-universities/australia"]
+},
+{
+  id:"adelaide", cat:"au", valid:true, lat:-34.9210, lon:138.6050,
+  rank:{qs:"—", us:"85"},
+  name:{zh:"阿德莱德大学",en:"University of Adelaide"},
+  loc:{zh:"North Terrace · 阿德莱德",en:"North Terrace, Adelaide"},
+  img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CgKBblpllogN9YxSDhFcRK6AnDf",
+  strengths:{zh:["工程","计算机","商科","农学","生命科学","理科"],en:["Engineering","Computing","Business","Agriculture","Life Science","Science"]},
+  req:{
+    zh:["学历：高中毕业文凭，AP / SAT / ACT / A-Level / IB 同等换算入学分","标化：按国际 ATAR 评定；工程 / 理科先修数学与一门实验科学","英语：雅思 6.5（各项 ≥6.0）","Go8 中成本较友好，竞争相对温和；具体线以当年课程页为准"],
+    en:["Qualification: high-school diploma; AP/SAT/ACT/A-Level/IB converted to rank","Test: ranked on international ATAR; Eng/Sci need Maths + a lab science","English: IELTS 6.5 (6.0 each)","Among the more affordable Go8, relatively moderate competition; check current course page"]
+  },
+  cost:{
+    zh:"<div class='row'><b>学费（国际生 / 年，A$）：</b>文 / 商 / 工程 / 理科约 34,000–42,000（约 ¥14.9 万–18.5 万）。</div><div class='row'><b>生活费：</b>约 A$23,000–26,000 / 年（约 ¥10.1 万–11.4 万；阿德莱德偏低）。</div>",
+    en:"<div class='row'><b>Tuition (international / yr, A$):</b> Arts/Business/Eng/Science ~34,000–42,000 (~US$22.4k–27.7k).</div><div class='row'><b>Living:</b> ~A$23,000–26,000 / yr (~US$15.2k–17.2k; Adelaide lower).</div>"
+  },
+  tips:{
+    zh:["Go8 中成本较友好；工程、农学与理科见长","奖学金以部分减免为主"],
+    en:["More affordable Go8; engineering, agriculture, science strong","Awards mostly partial waivers"]
+  },
+  sch:[{name:{zh:"国际生 Merit 奖",en:"International merit award"},type:{zh:"部分减免",en:"Partial"},benefit:{zh:"学费减免为主；名额有限",en:"Mostly tuition discount; limited"},bond:"none",bondZh:"无强制绑定",bondEn:"No mandatory bond",apply:{zh:"随录取评审",en:"Reviewed with admission"}}],
+  src:["https://www.usnews.com/education/best-global-universities/australia"]
+},
+{
+  id:"uts", cat:"au", valid:true, lat:-33.8887, lon:151.2025,
+  rank:{qs:"96", us:"85"},
+  name:{zh:"悉尼科技大学 UTS",en:"University of Technology Sydney"},
+  loc:{zh:"Ultimo · 悉尼",en:"Ultimo, Sydney"},
+  img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QjymbJDltoh5jPxQQLzcKTXbnEe",
+  strengths:{zh:["工程","计算机 / IT","设计","商科","护理","传媒"],en:["Engineering","Computing/IT","Design","Business","Nursing","Media"]},
+  req:{
+    zh:["学历：高中毕业文凭，AP / SAT / ACT 同等换算入学分","标化：按课程入学分评定；应用型专业（设计、工程、IT）看重作品集与实践背景","英语：雅思 6.5（各项 ≥6.0）","地处悉尼市中心，就业便利；具体 AP / SAT 分数线以当年课程页为准"],
+    en:["Qualification: high-school diploma; AP/SAT/ACT converted to entry rank","Test: per-course entry rank; applied majors (Design/Eng/IT) value portfolio and practical background","English: IELTS 6.5 (6.0 each)","Central Sydney, strong employment access; current AP/SAT cut-offs on the course page"]
+  },
+  cost:{
+    zh:"<div class='row'><b>学费（国际生 / 年，A$）：</b>文 / 商 / IT / 工程约 36,000–44,000（约 ¥15.8 万–19.3 万）。</div><div class='row'><b>生活费：</b>约 A$26,000–30,000 / 年（约 ¥11.4 万–13.2 万；悉尼偏高）。</div>",
+    en:"<div class='row'><b>Tuition (international / yr, A$):</b> Arts/Business/IT/Eng ~36,000–44,000 (~US$23.8k–29.0k).</div><div class='row'><b>Living:</b> ~A$26,000–30,000 / yr (~US$17.2k–19.8k; Sydney higher).</div>"
+  },
+  tips:{
+    zh:["应用型强校，IT/工程/设计口碑好","奖学金以部分减免为主"],
+    en:["Applied strongholder; good IT/engineering/design reputation","Awards mostly partial waivers"]
+  },
+  sch:[{name:{zh:"国际生 Merit 奖",en:"International merit award"},type:{zh:"部分减免",en:"Partial"},benefit:{zh:"学费减免为主；名额有限",en:"Mostly tuition discount; limited"},bond:"none",bondZh:"无强制绑定",bondEn:"No mandatory bond",apply:{zh:"随录取评审",en:"Reviewed with admission"}}],
+  src:["https://www.usnews.com/education/best-global-universities/australia"]
+},
+
+/* ---------- 澳大利亚：标灰禁用（100 外代表校） ---------- */
+{id:"curtin-au", cat:"au", valid:false, lat:-32.0019, lon:115.8945, rank:{qs:"—", us:"155"}, name:{zh:"科廷大学 Curtin",en:"Curtin University"}, loc:{zh:"珀斯 Bentley",en:"Bentley, Perth"}},
+{id:"swinburne-au", cat:"au", valid:false, lat:-37.8219, lon:145.0370, rank:{qs:"—", us:"164"}, name:{zh:"斯威本科技大学",en:"Swinburne University of Technology"}, loc:{zh:"墨尔本 Hawthorn",en:"Hawthorn, Melbourne"}},
+{id:"rmit-au", cat:"au", valid:false, lat:-37.8072, lon:144.9653, rank:{qs:"—", us:"173"}, name:{zh:"墨尔本皇家理工 RMIT",en:"RMIT University"}, loc:{zh:"墨尔本市中心",en:"Melbourne CBD"}},
+{id:"mq-au", cat:"au", valid:false, lat:-33.7732, lon:151.1115, rank:{qs:"—", us:"173"}, name:{zh:"麦考瑞大学",en:"Macquarie University"}, loc:{zh:"悉尼 North Ryde",en:"North Ryde, Sydney"}},
+{id:"deakin-au", cat:"au", valid:false, lat:-37.8486, lon:145.1357, rank:{qs:"—", us:"142"}, name:{zh:"迪肯大学",en:"Deakin University"}, loc:{zh:"墨尔本 Burwood",en:"Burwood, Melbourne"}},
+{id:"griffith-au", cat:"au", valid:false, lat:-27.5508, lon:153.0504, rank:{qs:"—", us:"226"}, name:{zh:"格里菲斯大学",en:"Griffith University"}, loc:{zh:"布里斯班 Nathan",en:"Nathan, Brisbane"}}
+];
+
+/* ===================== 视图逻辑 ===================== */
+const FILTERS=[
+  {key:"all", label:{zh:"全部",en:"All"}},
+  {key:"sg", label:{zh:"新加坡公立大学",en:"Singapore public"}},
+  {key:"my", label:{zh:"马来西亚本地高校",en:"Malaysia local"}},
+  {key:"branch", label:{zh:"海外分校（新 / 马）",en:"Oversea branches"}},
+  {key:"au", label:{zh:"澳大利亚高校",en:"Australia"}}
+];
+let lang="zh";
+let filter="all";
+let map=null, infoWindow=null, markers={};
+
+const $=id=>document.getElementById(id);
+function setLang(l){lang=l;document.querySelectorAll(".lang-btn").forEach(b=>b.classList.toggle("active",b.dataset.l===l));render();}
+
+function rankText(s){
+  const q=s.rank.qs==="—"?"—":`#${s.rank.qs}`;
+  const u=s.rank.us==="—"?"—":`#${s.rank.us}`;
+  const note=s.rank.note?`（${s.rank.note}）`:"";
+  return `QS ${q} · US News ${u}${note}`;
+}
+function bondBadge(b){
+  const m={none:["none",lang==="zh"?"无绑定":"No bond"],tg:["tg",lang==="zh"?"TG 3 年绑定":"TG 3-yr bond"],long:["long",lang==="zh"?"长年限专项绑定":"Long specialist bond"]};
+  const [cls,txt]=m[b]; return `<span class="bond ${cls}">${txt}</span>`;
+}
+
+function popupHtml(s){
+  if(!s.valid){
+    return `<div class="pop"><h3>${s.name[lang]}</h3>
+      <div class="row"><b>${lang==="zh"?"状态":"Status"}</b><span>${lang==="zh"?"已过滤：QS / US News 前 100 之外，不展示详情。":"Filtered: outside QS/US News top100, no detail."}</span></div></div>`;
+  }
+  const src=s.src.map(u=>`<a href="${u}" target="_blank" rel="noopener">${u.replace(/^https?:\/\//,"").split("/")[0]}</a>`).join(" · ");
+  const req=s.req[lang].join("；");
+  const strong=s.strengths[lang].join("、");
+  const sch=s.sch.map(sc=>`${sc.name[lang]}（${sc.type[lang]}）${bondBadge(sc.bond)}：${sc.benefit[lang]}；${lang==="zh"?sc.bondZh:sc.bondEn}。`).join("<br>");
+  return `<div class="pop">
+    <h3>${s.name[lang]}<span class="rank-badge">${rankText(s)}</span></h3>
+    ${s.img?`<img class="pop-img" src="${s.img}" alt="${s.name[lang]}" loading="lazy">`:""}
+    <div class="row"><b>${lang==="zh"?"地区":"Location"}</b><span>${s.loc[lang]}</span></div>
+    <div class="row"><b>${lang==="zh"?"强势专业":"Strengths"}</b><span>${strong}</span></div>
+    <div class="row"><b>${lang==="zh"?"录取标准":"Admission"}</b><span>${req}</span></div>
+    <div class="row"><b>${lang==="zh"?"年费用":"Annual cost"}</b><span>${s.cost[lang]}</span></div>
+    <div class="row"><b>${lang==="zh"?"奖学金":"Scholarship"}</b><span>${sch}</span></div>
+    <div class="row"><b>${lang==="zh"?"官网":"Website"}</b><span>${src}</span></div>
+  </div>`;
+}
+
+function initMap(){
+  if(typeof AMap==="undefined"){ $("map").innerHTML=`<div class="map-fallback">${lang==="zh"?"高德地图加载失败：请检查 JS API key / 安全密钥与域名白名单。":"Amap failed to load: check key, security code and whitelist."}</div>`; return; }
+  try{
+    map=new AMap.Map("map",{zoom:3.5,center:[122,-5],mapStyle:"amap://dark",showOversea:true});
+    map.addControl(new AMap.Scale());
+    map.addControl(new AMap.ToolBar({position:"RB"}));
+    infoWindow=new AMap.InfoWindow({isCustom:true,offset:[0,-16],closeWhenClickMap:true,anchor:"bottom-center"});
+    SCHOOLS.forEach(s=>{
+      const color=s.valid?CATS[s.cat].color:"var(--coff)";
+      const marker=new AMap.Marker({
+        position:[s.lon,s.lat], anchor:"center",
+        content:`<div class="amap-marker-dot" style="background:${color};${s.valid?"":"opacity:.35"}"></div>`,
+        title:s.name[lang]
+      });
+      marker.on("click",()=>openPopup(s));
+      map.add(marker);
+      markers[s.id]=marker;
+    });
+  }catch(e){ $("map").innerHTML=`<div class="map-fallback">${lang==="zh"?"地图初始化失败。":"Map init failed."}</div>`; }
+}
+function openPopup(s){
+  infoWindow.setContent(popupHtml(s));
+  infoWindow.open(map,[s.lon,s.lat]);
+}
+
+function visible(s){ return filter==="all"||s.cat===filter; }
+
+function renderToolbar(){
+  const tb=$("toolbar"); tb.innerHTML="";
+  const row=document.createElement("div"); row.className="filter-group";
+  FILTERS.forEach(f=>{
+    const c=f.key==="all"?null:CATS[f.key];
+    const b=document.createElement("button");
+    b.className="filter"+(filter===f.key?" active":"");
+    const dot=f.key==="all"?"":`<span class="dot" style="background:${c.color}"></span>`;
+    b.innerHTML=`${dot}<span>${f.label[lang]}</span>`;
+    b.onclick=()=>{ filter=f.key; render(); };
+    row.appendChild(b);
+  });
+  tb.appendChild(row);
+}
+
+function renderList(){
+  const list=$("list"); list.innerHTML="";
+  let n=0;
+  SCHOOLS.forEach(s=>{
+    if(!visible(s)) return;
+    const c=CATS[s.cat];
+    const el=document.createElement("div");
+    if(!s.valid){ el.className="item off"; } else { el.className="item"; n++; }
+    const catLabel=c[lang].split(" · ")[0];
+    const metaReq=s.valid?s.req[lang][0]:"";
+    const metaCost=s.valid?s.cost[lang].replace(/<[^>]+>/g," "):"";
+    el.innerHTML=`
+      <div class="top">
+        <span class="name">${s.name[lang]}</span>
+        <span class="cat" style="background:${s.valid?c.color:"var(--coff)"}">${catLabel}</span>
+      </div>
+      <div class="city">${s.loc[lang]} · ${rankText(s)}</div>
+      ${s.valid?`<div class="meta"><b>${lang==="zh"?"录取":"Admission"}：</b>${metaReq}</div>`:""}
+      ${s.valid?`<div class="meta"><b>${lang==="zh"?"费用":"Cost"}：</b>${metaCost.slice(0,90)}</div>`:""}
+      ${s.valid?`<div class="meta"><b>${lang==="zh"?"强势":"Strengths"}：</b>${s.strengths[lang].slice(0,4).join("、")}</div>`:""}`;
+    if(s.valid){ el.onclick=()=>{ openPopup(s); }; }
+    list.appendChild(el);
+  });
+  const cnt=document.createElement("div"); cnt.className="count";
+  cnt.textContent=`${lang==="zh"?"共":"Total"} ${n} ${lang==="zh"?"所可查看院校":"accessible schools"}`;
+  list.appendChild(cnt);
+}
+
+function render(){
+  renderToolbar(); renderList();
+  if(!map) return;
+  SCHOOLS.forEach(s=>{ const m=markers[s.id]; if(m) m.setMap(visible(s)?map:null); });
+}
+
+initMap();
+render();
+</script>
+</body>
+</html>
