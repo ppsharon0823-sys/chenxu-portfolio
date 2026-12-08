@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>欧洲选校地图 · 内地户籍 AP 体系本科升学路径（英文授课标注）</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --c1:#38bdf8; --c2:#34d399; --c3:#f472b6; --c4:#a78bfa; --coff:#64748b;
+  --bg:#0c121c; --card:#151f2e; --card2:#1c2939; --ink:#e7edf5; --sub:#98a6bb; --line:#263548;
+  --accent:#2dd4bf; --warn:#fbbf24; --danger:#f87171; --my:#34d399;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Sans SC","Inter","PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+nav{position:sticky;top:0;z-index:1000;background:#0a1626;border-bottom:1px solid var(--line);padding:16px 22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;text-align:center}
+nav h1{font-size:19px;font-weight:700;text-align:center}
+nav > div:first-child{flex:1 1 auto;text-align:center}
+nav .tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+nav .tag{font-size:12px;color:#bcd0f5;border:1px solid #33507f;border-radius:999px;padding:2px 10px}
+nav .lang{margin-left:auto;display:flex;gap:8px}
+.lang-btn{background:var(--card2);border:1px solid var(--line);color:var(--sub);border-radius:8px;padding:6px 13px;cursor:pointer;font-size:13px}
+.lang-btn.active{background:var(--accent);color:#06231f;border-color:var(--accent);font-weight:700}
+.wrap{max-width:1500px;margin:0 auto;padding:18px 22px}
+.sec-label{font-size:12px;color:var(--sub);font-weight:600;margin-bottom:10px;letter-spacing:.02em}
+.intro{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:16px}
+.path-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}
+.path{border:1px solid var(--line);border-left:4px solid var(--c1);border-radius:12px;padding:12px 14px;background:var(--card2)}
+.path b{display:block;font-size:13.5px;margin-bottom:4px}
+.path span{font-size:12.5px;color:var(--sub)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:16px}
+.toolbar{display:flex;flex-direction:column;gap:12px}
+.filter-group{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.group-label{flex:0 0 auto;min-width:150px;font-size:12px;color:var(--sub);font-weight:600}
+@media(max-width:1000px){.group-label{min-width:100%}}
+.filter{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer;color:var(--sub);display:inline-flex;align-items:center;gap:7px}
+.filter .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.filter.active{border-color:#3d5a82;color:#fff;font-weight:600;background:var(--card2)}
+.layout{display:grid;grid-template-columns:380px 1fr;gap:16px}
+@media(max-width:1000px){.layout{grid-template-columns:1fr}}
+#map{height:640px;border-radius:16px;border:1px solid var(--line);position:relative;overflow:hidden}
+#drawer{position:fixed;top:0;right:0;height:100%;width:420px;max-width:92vw;background:var(--card);border-left:1px solid var(--line);box-shadow:-24px 0 60px -34px rgba(0,0,0,.7);z-index:1200;display:flex;flex-direction:column;overflow:hidden;transform:translateX(103%);transition:transform .34s cubic-bezier(.3,.9,.25,1)}
+#drawer.open{transform:translateX(0)}
+.drawer-head{position:relative;flex:0 0 auto}
+.drawer-head .pop-img{height:180px;margin:0;border-radius:0 0 0}
+.drawer-head .head-text{padding:16px 20px 14px;border-bottom:1px solid var(--line)}
+.drawer-close{position:absolute;top:14px;right:14px;z-index:2;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:rgba(12,18,28,.82);color:var(--sub);cursor:pointer;font-size:15px;line-height:1;display:flex;align-items:center;justify-content:center}
+.drawer-close:hover{color:#fff;border-color:#41608c}
+.drawer-body{flex:1;overflow-y:auto;padding:18px 20px 26px;min-height:0}
+.drawer-body::-webkit-scrollbar{width:8px}
+.drawer-body::-webkit-scrollbar-thumb{background:#2b3b52;border-radius:8px}
+.list{display:flex;flex-direction:column;gap:10px;max-height:640px;overflow-y:auto;padding-right:4px}
+.list::-webkit-scrollbar{width:8px}
+.list::-webkit-scrollbar-thumb{background:#2b3b52;border-radius:8px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 15px;cursor:pointer;transition:.15s}
+.item:hover{border-color:#41608c;box-shadow:0 4px 14px rgba(59,130,246,.15)}
+.item .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.item .name{font-size:14px;font-weight:700}
+.item .cat{font-size:11px;border-radius:6px;padding:2px 8px;color:#fff;white-space:nowrap}
+.item .meta{font-size:12.5px;color:var(--sub);margin-top:5px}
+.item .meta b{color:var(--ink);font-weight:500}
+.item .city{font-size:12px;color:var(--sub);margin-top:3px}
+.item.off{opacity:.4;cursor:not-allowed}
+.count{font-size:12px;color:var(--sub);margin-top:4px}
+.pop{font-size:12.5px;color:var(--ink)}
+.pop h3{font-size:18px;margin-bottom:8px;color:#fff;line-height:1.45;padding-right:36px}
+.pop .row{margin-top:9px;display:flex;gap:10px;line-height:1.65}
+.pop .row b{flex:0 0 86px;color:var(--sub);font-weight:600;flex-shrink:0}
+.pop a{color:#60a5fa;text-decoration:none;word-break:break-all}
+.pop-img{width:100%;height:180px;object-fit:cover;background:#1c2939;display:block;loading:"lazy";decoding:"async"}
+.rank-badge{display:inline-block;font-size:11px;border-radius:6px;padding:1px 8px;margin-left:6px;background:#263548;color:#c3cfdf;font-weight:500}
+.tier{display:inline-block;font-size:11px;border-radius:6px;padding:1px 7px;margin-left:6px;background:#263548;color:#c3cfdf}
+.bond{font-size:11px;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.bond.none{background:rgba(52,211,153,.15);color:var(--my)}
+.bond.tg{background:rgba(251,191,36,.15);color:var(--warn)}
+.bond.long{background:rgba(248,113,113,.15);color:var(--danger)}
+.foot{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;font-size:12.5px;color:var(--sub)}
+.foot h3{font-size:13.5px;color:var(--ink);margin-bottom:8px}
+.foot ul{padding-left:18px}
+.foot li{margin:5px 0}
+.foot a{color:#60a5fa;text-decoration:none}
+.amap-marker-dot{width:14px;height:14px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.map-fallback{padding:20px;color:var(--sub);text-align:center}
+#map .amap-maps{background:#0c121c}
+#map .amap-layer-tile,
+#map .amap-layer-overlay{filter:brightness(.45) saturate(.6) contrast(1.12)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div>
+    <h1>欧洲选校地图（英文授课标注）</h1>
+    <div class="tags" style="margin-top:6px">
+      <span class="tag">内地户籍 · AP 国际课程 · 不参加高考</span>
+      <span class="tag">数据口径 2026/27 · 以各校当年招生章程为准</span>
+    </div>
+  </div>
+  <div class="lang">
+    <button class="lang-btn active" onclick="setLang('zh')">中文</button>
+    <button class="lang-btn" onclick="setLang('en')">EN</button>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <div class="intro">
+    <div class="sec-label">身份与选校口径</div>
+    <div class="path-grid">
+      <div class="path" style="border-left-color:var(--c1)">
+        <b>内地户籍 · 读 AP / IB / A-Level，不参加高考</b>
+        <span>本图收录欧洲可凭国际课程成绩直申的本科院校：英国、爱尔兰为英语国家全英文授课；荷兰、意大利、法国、德国、瑞典等欧陆高校仅部分专业提供英文本科，其余本科以本地语授课（英文主要在硕士阶段）。弹窗"授课语言"一行已逐校标注，点击彩色点位或左侧卡片查看录取画像、年费用与奖学金条款。</span>
+      </div>
+      <div class="path" style="border-left-color:var(--warn)">
+        <b>排名过滤规则</b>
+        <span>QS World 2026 与 US News BGU 2025–26 任一在前 100 放行；两榜均在 100 之外（或研究生层级不直录本科）标灰，不可查看详情。本地语名校虽排名靠前，弹窗仍明确标注本科语言证书要求，请勿仅凭排名判断可直申英文本科。</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="sec-label" style="margin-bottom:10px">院校分组</div>
+    <div class="toolbar" id="toolbar"></div>
+  </div>
+
+  <div class="layout">
+    <div class="list" id="list"></div>
+    <div id="map"></div>
+  </div>
+
+  <div class="foot">
+    <h3>官方核验与风险提示</h3>
+    <ul>
+      <li>排名口径：QS World University Rankings 2026 + US News Best Global Universities 2025–26；名次逐年变动，申请前以两榜当年版本与各校官网为准。</li>
+      <li>费用为国际生本科公开区间估算，币种、专业与学年不同有差异；学费与生活费逐年调整，以录取信与学校财务页面为准。</li>
+      <li>币种换算按 2026-12-07 参考汇率：1 GBP ≈ 8.66 CNY（≈US$0.77）、1 EUR ≈ 7.23 CNY（≈US$0.92）、1 CHF ≈ 7.82 CNY（≈US$0.85）、1 SEK ≈ 0.646 CNY（≈US$0.098）、1 USD ≈ 6.66 CNY；人民币 / 美元为近似折算，实际以缴费当日银行牌价为准。</li>
+      <li>语言是欧陆本科最大门槛：本地语名校（德 / 法 / 荷 / 瑞典 / 意 / 荷语区）本科须相应语言证书，英文授课多集中在硕士阶段；申请英文本科前务必在课程页核对授课语言与名额限制（numerus fixus）。</li>
+      <li>欧洲国际生本科奖学金以部分学费减免 / 校内 merit 奖为主，全奖名额极少；德国、法国、瑞士公立学费极低，主要支出为生活费；签约前核对奖学金是否附带服务或回国义务条款。</li>
+      <li>地图点位为城市 / 校区级示意坐标（WGS84）；"强势专业"为代表性方向，每年招生专业以学校本科招生网公布为准。</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+window._AMapSecurityConfig = { securityJsCode: "0b76599e7aa5d3ecfb2cb145ece64dc7" };
+</script>
+<script src="https://webapi.amap.com/maps?v=2.0&key=42cea19dfbb669bcf472866fae4e5f28&plugin=AMap.Scale,AMap.ToolBar"></script>
+
+<script>
+const CATS = {
+  uk:     {zh:"英国 · 全英文授课",en:"UK · English-taught",color:"#38bdf8"},
+  ie:     {zh:"爱尔兰 · 全英文授课",en:"Ireland · English-taught",color:"#34d399"},
+  eu:     {zh:"欧陆 · 部分英文本科",en:"Continental · some English BSc",color:"#f472b6"},
+  local:  {zh:"本地语为主（英文硕士）",en:"Local-language BSc (English MSc)",color:"#a78bfa"}
+};
+
+/* ================= 数据 =================
+   valid: true  → QS 或 US News 任一在前 100，可点击查看详情
+   valid: false → 两榜均在 100 之外（或研究生层级不直录本科），标灰禁用
+   rank.qs / rank.us 为已核实名次；未核实标 "—"
+*/
+const SCHOOLS = [
+/* ---------- 英国 · 全英文授课 ---------- */
+{
+  id:"imperial", cat:"uk", valid:true, lat:51.4988, lon:-0.1749,
+  rank:{qs:"2", us:"—"},
+  img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Wz4mba1MtohPXyxcf9QcCPy4nJb",
+  name:{zh:"帝国理工学院",en:"Imperial College London"},
+  loc:{zh:"伦敦 · South Kensington",en:"South Kensington, London"},
+  lang:{zh:"全英文授课（本科）",en:"English-taught undergraduate"},
+  strengths:{zh:["工程","计算机","医学","自然科学","商科","环境科学"],en:["Engineering","Computing","Medicine","Natural Sciences","Business","Environmental Sci"]},
+  req:{
+    zh:["学历：高中毕业文凭 + 成绩单；AP 路径 3–5 门 AP（4/5 为主），或 2 门 AP + SAT/ACT","顶尖口径：A*AA 对应 AP 5,5,5,5,4（5 门）或 AP 5,5 + SAT1470 / ACT33；工程/医学多需先修数学、物理、化学及入学考试","语言：雅思 6.5–7.0（按专业，小分 6.0–6.5）；医学/部分理工要求更高"],
+    en:["Qualification: high-school diploma + transcript; 3–5 AP (mostly 4/5), or 2 AP + SAT/ACT","Top: A*AA ≈ AP 5,5,5,5,4 (5 subjects) or AP 5,5 + SAT1470/ACT33; Eng/Med require Maths/Physics/Chem + admissions tests","English: IELTS 6.5–7.0 by programme (6.0–6.5 sub); Medicine/Eng higher"]
+  },
+  cost:{
+    zh:"<div class='row'><b>学费（国际生 / 年，£）：</b>约 32,000–38,000（约 ¥27.7万–32.9万；US$24.6k–29.2k）；医学更高。</div><div class='row'><b>生活费：</b>约 £15,000–18,000 / 年（约 ¥13.0万–15.6万；伦敦偏高）。</div>",
+    en:"<div class='row'><b>Tuition (int'l / yr, £):</b> ~32,000–38,000 (~¥277k–329k; US$24.6k–29.2k); Medicine higher.</div><div class='row'><b>Living:</b> ~£15,000–18,000 / yr (~¥130k–156k; London higher).</div>"
+  },
+  tips:{zh:["G5 顶尖，工程/医学/商科竞争极激烈","国际生本科奖学金名额少，无强制服务绑定"],en:["G5 top; Eng/Med/Business highly competitive","Few int'l undergraduate awards; no service bond"]},
+  sch:[{name:{zh:"学院 / 系所 Merit 减免",en:"Faculty merit waiver"},type:{zh:"部分减免",en:"Partial"},benefit:{zh:"按学业评定的学费折扣，名额有限",en:"Merit-based tuition discount, limited"},bond:"none",bondZh:"无强制绑定",bondEn:"No mandatory bond",apply:{zh:"随录取评审",en:"Reviewed with admission"}}],
+  src:["https://www.imperial.ac.uk/study/apply/"]
+},
+{
+  id:"oxford", cat:"uk", valid:true, lat:51.7549, lon:-1.2544,
+  rank:{qs:"4", us:"—"},
+  img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UdgYbv39goQhJtxuXZ8cNA5YnMq",
+  name:{zh:"牛津大学",en:"University of Oxford"},
+  loc:{zh:"牛津",en:"Oxford"},
+  lang:{zh:"全英文授课（本科）",en:"English-taught undergraduate"},
+  strengths:{zh:["人文","法律","政治经济","医学","数学","工程","哲学"],en:["Humanities","Law","PPE/Econ","Medicine","Maths","Engineering","Philosophy"]},
+  req:{
+    zh:["学历：高中毕业文凭；AP 5 分组合或 SAT/ACT + AP；按专业先修，部分需入学考试（PAT/MAT/TSA/LNAT/UCAT 等）与面试","语言：雅思 7.0（小分 6.5–7.0）；法律/人文/医学要求高","录取高度看重面试、个人陈述与学科潜能"],
+    en:["Qualification: high-school diploma; AP 5s or SAT/ACT + AP; prerequisites per subject, admissions test (PAT/MAT/TSA/LNAT/UCAT) + interview","English: IELTS 7.0 (6.5–7.0 sub); Law/Humanities/Medicine high","Admission weighs interview, personal statement, subject potential"]
+  },
+  cost:{
+    zh:"<div class='row'><b>学费（国际生 / 年，£）：</b>约 32,000–40,000（约 ¥27.7万–34.6万；US$24.6k–30.8k）；医学/牙科更高。</div><div class='row'><b>生活费：</b>约 £13,000–16,000 / 年（约 ¥11.3万–13.9万）。</div>",
+    en:"<div class='row'><b>Tuition (int'l / yr, £):</b> ~32,000–40,000 (~¥277k–346k; US$24.6k–30.8k); Med/Dent higher.</div><div class='row'><b>Living:</b> ~£13,000–16,000 / yr (~¥113k–139k).</div>"
+  },
+  tips:{zh:["G5 之首，多数专业需笔试 + 面试","国际生奖学金有限"],en:["G5 leading; most courses require test + interview","Limited int'l awards"]},
+  sch:[{name:{zh:"学院奖学金 / 助学金",en:"College awards & bursaries"},type:{zh:"部分减免 / 助学金",en:"Partial / bursary"},benefit:{zh:"按学业与家庭评定，名额有限",en:"Merit & means-tested, limited"},bond:"none",bondZh:"无强制绑定",bondEn:"No mandatory bond",apply:{zh:"随录取/单独申请",en:"With admission / separate"}}],
+  src:["https://www.ox.ac.uk/admissions/undergraduate"]
+},
+{
+  id:"cambridge", cat:"uk", valid:true, lat:52.2053, lon:0.1218,
+  rank:{qs:"6", us:"—"},
+  img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LlbmbgRkuo9ZqLxF8yacyUcfnNd",
+  name:{zh:"剑桥大学",en:"University of Cambridge"},
+  loc:{zh:"剑桥",en:"Cambridge"},
+  lang:{zh:"全英文授课（本科）",en:"English-taught undergraduate"},
+  strengths:{zh:["数学","工程","自然科学","经济","法律","医学","计算机"],en:["Maths","Engineering","Natural Sciences","Economics","Law","Medicine","Computing"]},
+  req:{
+    zh:["学历：高中毕业文凭；AP 5 分组合或 SAT/ACT + AP；多数专业需入学考试（ENGAA/NSAA/MAT/STEP 等）+ 学院面试","语言：雅思 7.0（小分 6.5–7.0）","先修科目按专业严格核定"],
+    en:["Qualification: high-school diploma; AP 5s or SAT/ACT + AP; most courses need test (ENGAA/NSAA/MAT/STEP) + college interview","English: IELTS 7.0 (6.5–7.0 sub)","Prerequisites strictly per programme"]
+  },
+  cost:{
+    zh:"<div class='row'><b>学费（国际生 / 年，£）：</b>约 32,000–40,000（约 ¥27.7万–34.6万；US$24.6k–30.8k）；医学更高。</div><div class='row'><b>生活费：</b>约 £13,000–16,000 / 年（约 ¥11.3万–13.9万）。</div>",
+    en:"<div class='row'><b>Tuition (int'l / yr, £):</b> ~32,000–40,000 (~¥277k–346k; US$24.6k–30.8k); Medicine higher.</div><div class='row'><b>Living:</b> ~£13,000–16,000 / yr (~¥113k–139k).</div>"
+  },
+  tips:{zh:["G5，笔试 + 面试为核心筛选","国际生奖学金有限"],en:["G5; test + interview are core filters","Limited int'l awards"]},
+  sch:[{name:{zh:"学院奖学金 / 助学金",en:"College awards & bursaries"},type:{zh:"部分减免 / 助学金",en:"Partial / bursary"},benefit:{zh:"按学业与家庭评定，名额有限",en:"Merit & means-tested, limited"},bond:"none",bondZh:"无强制绑定",bondEn:"No mandatory bond",apply:{zh:"随录取/单独申请",en:"With admission / separate"}}],
+  src:["https://www.undergraduate.study.cam.ac.uk/"]
+},
+{
+  id:"ucl", cat:"uk", valid:true, lat:51.5246, lon:-0.1340,
+  rank:{qs:"9", us:"—"},
+  img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TFXzb5V3KolCTgx7ZP0cWIMon2c",
+  name:{zh:"伦敦大学学院 UCL",en:"University College London"},
+  loc:{zh:"伦敦 · Bloomsbury",en:"Bloomsbury, London"},
+  lang:{zh:"全英文授课（本科）",en:"English-taught undergraduate"},
+  strengths:{zh:["建筑","法律","经济","工程","计算机","医学","人文","教育"],en:["Architecture","Law","Economics","Engineering","Computing","Medicine","Humanities","Education"]},
+  req:{
+    zh:["学历：高中毕业文凭；3–5 门 AP，或 2 门 AP + SAT/ACT；A*AA 对应 AP 5,5,5,5,4，AAA 对应 AP 5,5,5,5","语言：雅思 6.5–7.0（小分 6.0–6.5）；法律/医学/建筑更高","先修科目按专业核定"],
+    en:["Qualification: high-school diploma; 3–5 AP, or 2 AP + SAT/ACT; A*AA ≈ AP 5,5,5,5,4; AAA ≈ AP 5,5,5,5","English: IELTS 6.5–7.0 (6.0–6.5 sub); Law/Med/Architecture higher","Prerequisites per programme"]
+  },
+  cost:{
+    zh:"<div class='row'><b>学费（国际生 / 年，£）：</b>约 30,000–38,000（约 ¥26.0万–32.9万；US$23.1k–29.2k）；医学/建筑更高。</div><div class='row'><b>生活费：</b>约 £15,000–18,000 / 年（约 ¥13.0万–15.6万；伦敦偏高）。</div>",
+    en:"<div class='row'><b>Tuition (int'l / yr, £):</b> ~30,000–38,000 (~¥260k–329k; US$23.1k–29.2k); Med/Architecture higher.</div><div class='row'><b>Living:</b> ~£15,000–18,000 / yr (~¥130k–156k; London higher).</div>"
+  },
+  tips:{zh:["G5，伦敦综合名校，专业面广","国际生奖学金名额有限"],en:["G5, broad London comprehensive","Limited int'l awards"]},
+  sch:[{name:{zh:"国际生 Merit 奖",en:"Int'l merit award"},type:{zh:"部分减免",en:"Partial"},benefit:{zh:"按学业评定，名额有限",en:"Merit-based, limited"},bond:"none",bondZh:"无强制绑定",bondEn:"No mandatory bond",apply:{zh:"随录取评审",en:"Reviewed with admission"}}],
+  src:["https://www.ucl.ac.uk/prospective-students"]
+},
+{
+  id:"kcl", cat:"uk", valid:true, lat:51.5113, lon:-0.1167,
+  rank:{qs:"31", us:"—"},
+  img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GxmfbxayAoz7dpxHI6RcmPESn4g",
+  name:{zh:"伦敦国王学院 KCL",en:"King's College London"},
+  loc:{zh:"伦敦 · Strand",en:"Strand, London"},
+  lang:{zh:"全英文授课（本科）",en:"English-taught undergraduate"},
+  strengths:{zh:["法律","医学","国际关系","商科","人文","牙科","护理"],en:["Law","Medicine","IR","Business","Humanities","Dentistry","Nursing"]},
+  req:{
+    zh:["学历：高中毕业文凭 + AP/SAT/ACT 组合；按专业先修","语言：雅思 6.5–7.0（小分 6.0–6.5）；医学/法律/牙科更高","部分专业需面试或作品集"],
+    en:["Qualification: high-school diploma + AP/SAT/ACT combo; prerequisites per subject","English: IELTS 6.5–7.0 (6.0–6.5 sub); Med/Law/Dentistry higher","Some courses interview or portfolio"]
+  },
+  cost:{
+    zh:"<div class='row'><b>学费（国际生 / 年，£）：</b>约 28,000–36,000（约 ¥24.2万–31.2万；US$21.5k–27.7k）；医学/牙科更高。</div><div class='row'><b>生活费：</b>约 £15,000–18,000 / 年（约 ¥13.0万–15.6万；伦敦偏高）。</div>",
+    en:"<div class='row'><b>Tuition (int'l / yr, £):</b> ~28,000–36,000 (~¥242k–312k; US$21.5k–27.7k); Med/Dent higher.</div><div class='row'><b>Living:</b> ~£15,000–18,000 / yr (~¥130k–156k; London higher).</div>"
+  },
+  tips:{zh:["伦敦名校，法律/医学/国际关系见长","奖学金以部分减免为主"],en:["London strong in Law/Med/IR","Awards mostly partial"]},
+  sch:[{name:{zh:"国际生 Merit 奖",en:"Int'l merit award"},type:{zh:"部分减免",en:"Partial"},benefit:{zh:"按学业评定，名额有限",en:"Merit-based, limited"},bond:"none",bondZh:"无强制绑定",bondEn:"No mandatory bond",apply:{zh:"随录取评审",en:"Reviewed with admission"}}],
+  src:["https://www.kcl.ac.uk/study/undergraduate"]
+},
+{
+  id:"edinburgh", cat:"uk", valid:true, lat:55.9443, lon:-3.1868,
+  rank:{qs:"34", us:"—"},
+  img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SKiJbfB5DoKgTcxDcIVcwmUbnNe",
+  name:{zh:"爱丁堡大学",en:"University of Edinburgh"},
+  loc:{zh:"爱丁堡",en:"Edinburgh"},
+  lang:{zh:"全英文授课（本科）",en:"English-taught undergraduate"},
+  strengths:{zh:["商科","计算机","医学","工程","人文","兽医","心理","生物科学"],en:["Business","Computing","Medicine","Engineering","Humanities","Veterinary","Psychology","Biological Sci"]},
+  req:{
+    zh:["学历：高中毕业文凭 + AP/SAT/ACT 组合；热门专业竞争高，看重先修科目成绩","语言：雅思 6.5（小分 6.0–6.5）；医学/部分专业 7.0","部分专业需作品集或面试"],
+    en:["Qualification: high-school diploma + AP/SAT/ACT; competitive courses weigh prerequisites","English: IELTS 6.5 (6.0–6.5 sub); Medicine/some 7.0","Some courses portfolio or interview"]
+  },
+  cost:{
+    zh:"<div class='row'><b>学费（国际生 / 年，£）：</b>约 28,000–36,000（约 ¥24.2万–31.2万；US$21.5k–27.7k）；医学/兽医更高。</div><div class='row'><b>生活费：</b>约 £12,000–15,000 / 年（约 ¥10.4万–13.0万；爱丁堡适中）。</div>",
+    en:"<div class='row'><b>Tuition (int'l / yr, £):</b> ~28,000–36,000 (~¥242k–312k; US$21.5k–27.7k); Med/Vet higher.</div><div class='row'><b>Living:</b> ~£12,000–15,000 / yr (~¥104k–130k; Edinburgh moderate).</div>"
+  },
+  tips:{zh:["苏格兰头部综合校，商科/CS/医学热门","奖学金以部分减免为主"],en:["Leading Scottish comprehensive; Business/CS/Med popular","Awards mostly partial"]},
+  sch:[{name:{zh:"国际生 Merit 奖",en:"Int'l merit award"},type:{zh:"部分减免",en:"Partial"},benefit:{zh:"按学业评定，名额有限",en:"Merit-based, limited"},bond:"none",bondZh:"无强制绑定",bondEn:"No mandatory bond",apply:{zh:"随录取评审",en:"Reviewed with admission"}}],
+  src:["https://www.ed.ac.uk/studying/undergraduate"]
+},
+{
+  id:"manchester", cat:"uk", valid:true, lat:53.4679, lon:-2.2335,
+  rank:{qs:"35", us:"—"},
+  img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/V5NlbbwW6oU4zixXKNwc3GpBnue",
+  name:{zh:"曼彻斯特大学",en:"University of Manchester"},
+  loc:{zh:"曼彻斯特",en:"Manchester"},
+  lang:{zh:"全英文授课（本科）",en:"English-taught undergraduate"},
+  strengths:{zh:["工程","商科","计算机","化学","医学","生物医学","人文","社科"],en:["Engineering","Business","Computing","Chemistry","Medicine","Biomedicine","Humanities","Social Sci"]},
+  req:{
+    zh:["学历：高中毕业文凭 + AP/SAT/ACT 组合；工程/理科先修数学、物理/化学","语言：雅思 6.5（小分 6.0–6.5，部分理工小分 6.5）；TOEFL iBT 90","按专业入学排名竞争择优"],
+    en:["Qualification: high-school diploma + AP/SAT/ACT; Eng/Sci prerequisites Maths/Physics/Chem","English: IELTS 6.5 (6.0–6.5 sub, some Eng 6.5); TOEFL iBT 90","Ranked by course-entry merit"]
+  },
+  cost:{
+    zh:"<div class='row'><b>学费（国际生 / 年，£）：</b>工程/理科约 35,700–37,800（约 ¥30.9万–32.7万；US$27.5k–29.1k）；人文/商科约 26,000–32,000；医学更高。</div><div class='row'><b>生活费：</b>约 £12,000–15,000 / 年（约 ¥10.4万–13.0万；曼市偏低）。</div>",
+    en:"<div class='row'><b>Tuition (int'l / yr, £):</b> Eng/Sci ~35,700–37,800 (~¥309k–327k; US$27.5k–29.1k); Arts/Business ~26,000–32,000; Medicine higher.</div><div class='row'><b>Living:</b> ~£12,000–15,000 / yr (~¥104k–130k; Manchester lower).</div>"
+  },
+  tips:{zh:["罗素集团，工程/商科/化学强势","奖学金以部分减免为主"],en:["Russell Group; strong Eng/Business/Chem","Awards mostly partial"]},
+  sch:[{name:{zh:"国际生 Merit 奖",en:"Int'l merit award"},type:{zh:"部分减免",en:"Partial"},benefit:{zh:"按学业评定，名额有限",en:"Merit-based, limited"},bond:"none",bondZh:"无强制绑定",bondEn:"No mandatory bond",apply:{zh:"随录取评审",en:"Reviewed with admission"}}],
+  src:["https://www.manchester.ac.uk/study/undergraduate"]
+},
+{
+  id:"bristol", cat:"uk", valid:true, lat:51.4555, lon:-2.6064,
+  rank:{qs:"51", us:"—"},
+  img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BslybZTpFokVzDxxz5bc8Bz4nne",
+  name:{zh:"布里斯托大学",en:"University of Bristol"},
+  loc:{zh:"布里斯托",en:"Bristol"},
+  lang:{zh:"全英文授课（本科）",en:"English-taught undergraduate"},
+  strengths:{zh:["工程","计算机","航空","商科","法律","医学","自然科学"],en:["Engineering","Computing","Aerospace","Business","Law","Medicine","Natural Sci"]},
+  req:{
+    zh:["学历：高中毕业文凭 + AP/SAT/ACT 组合；工程/理科先修数学、物理","语言：雅思 6.5（小分 6.0–6.5）；法律/医学更高","按专业入学排名竞争"],
+    en:["Qualification: high-school diploma + AP/SAT/ACT; Eng/Sci prerequisites Maths/Physics","English: IELTS 6.5 (6.0–6.5 sub); Law/Medicine higher","Ranked by course merit"]
+  },
+  cost:{
+    zh:"<div class='row'><b>学费（国际生 / 年，£）：</b>约 27,000–35,000（约 ¥23.4万–30.3万；US$20.8k–26.9k）；医学更高。</div><div class='row'><b>生活费：</b>约 £12,000–15,000 / 年（约 ¥10.4万–13.0万）。</div>",
+    en:"<div class='row'><b>Tuition (int'l / yr, £):</b> ~27,000–35,000 (~¥234k–303k; US$20.8k–26.9k); Medicine higher.</div><div class='row'><b>Living:</b> ~£12,000–15,000 / yr (~¥104k–130k).</div>"
+  },
+  tips:{zh:["工程/航空/计算机口碑强","奖学金以部分减免为主"],en:["Strong Eng/Aerospace/Computing","Awards mostly partial"]},
+  sch:[{name:{zh:"国际生 Merit 奖",en:"Int'l merit award"},type:{zh:"部分减免",en:"Partial"},benefit:{zh:"按学业评定，名额有限",en:"Merit-based, limited"},bond:"none",bondZh:"无强制绑定",bondEn:"No mandatory bond",apply:{zh:"随录取评审",en:"Reviewed with admission"}}],
+  src:["https://www.bristol.ac.uk/study/undergraduate"]
+},
+{
+  id:"lse", cat:"uk", valid:true, lat:51.5144, lon:-0.1167,
+  rank:{qs:"56", us:"—"},
+  img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KkuBbBImqo8eOwxOgmVc2OcAnXf",
+  name:{zh:"伦敦政治经济学院 LSE",en:"London School of Economics"},
+  loc:{zh:"伦敦 · Houghton St",en:"Houghton St, London"},
+  lang:{zh:"全英文授课（本科）",en:"English-taught undergraduate"},
+  strengths:{zh:["经济","金融","法律","国际关系","社科","管理","数据科学"],en:["Economics","Finance","Law","IR","Social Sci","Management","Data Sci"]},
+  req:{
+    zh:["学历：高中毕业文凭；高 AP 分组合或 SAT/ACT + AP；经济/金融先修数学，竞争极高","语言：雅思 7.0（小分 6.5–7.0）","看重个人陈述与量化成绩"],
+    en:["Qualification: high-school diploma; high AP combo or SAT/ACT + AP; Econ/Finance need Maths, very competitive","English: IELTS 7.0 (6.5–7.0 sub)","Weighs personal statement & grades"]
+  },
+  cost:{
+    zh:"<div class='row'><b>学费（国际生 / 年，£）：</b>约 30,000–36,000（约 ¥26.0万–31.2万；US$23.1k–27.7k）。</div><div class='row'><b>生活费：</b>约 £15,000–18,000 / 年（约 ¥13.0万–15.6万；伦敦偏高）。</div>",
+    en:"<div class='row'><b>Tuition (int'l / yr, £):</b> ~30,000–36,000 (~¥260k–312k; US$23.1k–27.7k).</div><div class='row'><b>Living:</b> ~£15,000–18,000 / yr (~¥130k–156k; London higher).</div>"
+  },
+  tips:{zh:["社科/经济金融全球顶尖，录取极竞争","奖学金名额少"],en:["Top social science/Econ/Finance, highly competitive","Few awards"]},
+  sch:[{name:{zh:"国际生 Merit 奖",en:"Int'l merit award"},type:{zh:"部分减免",en:"Partial"},benefit:{zh:"按学业评定，名额有限",en:"Merit-based, limited"},bond:"none",bondZh:"无强制绑定",bondEn:"No mandatory bond",apply:{zh:"随录取评审",en:"Reviewed with admission"}}],
+  src:["https://www.lse.ac.uk/study-at-lse/Undergraduate"]
+},
+{
+  id:"warwick", cat:"uk", valid:true, lat:52.3763, lon:-1.5606,
+  rank:{qs:"74", us:"—"},
+  img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FqBYb8Svko6L2KxkGXZcKU43nab",
+  name:{zh:"华威大学",en:"University of Warwick"},
+  loc:{zh:"考文垂 · 华威",en:"Coventry, Warwickshire"},
+  lang:{zh:"全英文授课（本科）",en:"English-taught undergraduate"},
+  strengths:{zh:["商科","经济","工程","计算机","数学","法律","人文"],en:["Business","Economics","Engineering","Computing","Maths","Law","Humanities"]},
+  req:{
+    zh:["学历：高中毕业文凭 + AP/SAT/ACT 组合；商科/经济先修数学","语言：雅思 6.5（小分 6.0–6.5）；商科/法律部分 7.0","部分专业竞争高"],
+    en:["Qualification: high-school diploma + AP/SAT/ACT; Business/Econ need Maths","English: IELTS 6.5 (6.0–6.5 sub); Business/Law some 7.0","Some courses competitive"]
+  },
+  cost:{
+    zh:"<div class='row'><b>学费（国际生 / 年，£）：</b>约 26,000–33,000（约 ¥22.5万–28.6万；US$20.0k–25.4k）；商科/工程偏高。</div><div class='row'><b>生活费：</b>约 £12,000–14,000 / 年（约 ¥10.4万–12.1万）。</div>",
+    en:"<div class='row'><b>Tuition (int'l / yr, £):</b> ~26,000–33,000 (~¥225k–286k; US$20.0k–25.4k); Business/Eng higher.</div><div class='row'><b>Living:</b> ~£12,000–14,000 / yr (~¥104k–121k).</div>"
+  },
+  tips:{zh:["商科/经济/工程口碑强","奖学金以部分减免为主"],en:["Strong Business/Econ/Eng","Awards mostly partial"]},
+  sch:[{name:{zh:"国际生 Merit 奖",en:"Int'l merit award"},type:{zh:"部分减免",en:"Partial"},benefit:{zh:"按学业评定，名额有限",en:"Merit-based, limited"},bond:"none",bondZh:"无强制绑定",bondEn:"No mandatory bond",apply:{zh:"随录取评审",en:"Reviewed with admission"}}],
+  src:["https://warwick.ac.uk/study/undergraduate"]
+},
+{
+  id:"birmingham", cat:"uk", valid:true, lat:52.4550, lon:-1.9302,
+  rank:{qs:"76", us:"—"},
+  img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/X33vbD5aOoNe7Rx0DNNcSkiynZf",
+  name:{zh:"伯明翰大学",en:"University of Birmingham"},
+  loc:{zh:"伯明翰",en:"Birmingham"},
+  lang:{zh:"全英文授课（本科）",en:"English-taught undergraduate"},
+  strengths:{zh:["工程","商科","计算机","医学","法律","化学","社科"],en:["Engineering","Business","Computing","Medicine","Law","Chemistry","Social Sci"]},
+  req:{
+    zh:["学历：高中毕业文凭 + AP/SAT/ACT 组合；按专业先修","语言：雅思 6.5（小分 6.0–6.5）；医学/法律更高","按专业入学排名"],
+    en:["Qualification: high-school diploma + AP/SAT/ACT; prerequisites per subject","English: IELTS 6.5 (6.0–6.5 sub); Med/Law higher","Ranked by course merit"]
+  },
+  cost:{
+    zh:"<div class='row'><b>学费（国际生 / 年，£）：</b>约 26,000–33,000（约 ¥22.5万–28.6万；US$20.0k–25.4k）；医学更高。</div><div class='row'><b>生活费：</b>约 £12,000–14,000 / 年（约 ¥10.4万–12.1万；伯明翰偏低）。</div>",
+    en:"<div class='row'><b>Tuition (int'l / yr, £):</b> ~26,000–33,000 (~¥225k–286k; US$20.0k–25.4k); Medicine higher.</div><div class='row'><b>Living:</b> ~£12,000–14,000 / yr (~¥104k–121k; Birmingham lower).</div>"
+  },
+  tips:{zh:["罗素集团综合校，成本适中","奖学金以部分减免为主"],en:["Russell Group, moderate cost","Awards mostly partial"]},
+  sch:[{name:{zh:"国际生 Merit 奖",en:"Int'l merit award"},type:{zh:"部分减免",en:"Partial"},benefit:{zh:"按学业评定，名额有限",en:"Merit-based, limited"},bond:"none",bondZh:"无强制绑定",bondEn:"No mandatory bond",apply:{zh:"随录取评审",en:"Reviewed with admission"}}],
+  src:["https://www.birmingham.ac.uk/undergraduate"]
+},
+{
+  id:"glasgow", cat:"uk", valid:true, lat:55.8723, lon:-4.2948,
+  rank:{qs:"79", us:"—"},
+  img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JbWkbVMYOofQSux1QDrcuDhknJe",
+  name:{zh:"格拉斯哥大学",en:"University of Glasgow"},
+  loc:{zh:"格拉斯哥",en:"Glasgow"},
+  lang:{zh:"全英文授课（本科）",en:"English-taught undergraduate"},
+  strengths:{zh:["医学","商科","工程","法律","兽医","生物科学","人文"],en:["Medicine","Business","Engineering","Law","Veterinary","Biological Sci","Humanities"]},
+  req:{
+    zh:["学历：高中毕业文凭 + AP/SAT/ACT 组合；按专业先修","语言：雅思 6.5（小分 6.0–6.5）；医学/兽医更高","部分专业竞争高"],
+    en:["Qualification: high-school diploma + AP/SAT/ACT; prerequisites per subject","English: IELTS 6.5 (6.0–6.5 sub); Med/Vet higher","Some courses competitive"]
+  },
+  cost:{
+    zh:"<div class='row'><b>学费（国际生 / 年，£）：</b>约 26,000–33,000（约 ¥22.5万–28.6万；US$20.0k–25.4k）；医学/兽医更高。</div><div class='row'><b>生活费：</b>约 £11,000–14,000 / 年（约 ¥9.5万–12.1万；格拉斯哥偏低）。</div>",
+    en:"<div class='row'><b>Tuition (int'l / yr, £):</b> ~26,000–33,000 (~¥225k–286k; US$20.0k–25.4k); Med/Vet higher.</div><div class='row'><b>Living:</b> ~£11,000–14,000 / yr (~¥95k–121k; Glasgow lower).</div>"
+  },
+  tips:{zh:["苏格兰老牌名校，医学/兽医见长","奖学金以部分减免为主"],en:["Historic Scottish; strong Med/Vet","Awards mostly partial"]},
+  sch:[{name:{zh:"国际生 Merit 奖",en:"Int'l merit award"},type:{zh:"部分减免",en:"Partial"},benefit:{zh:"按学业评定，名额有限",en:"Merit-based, limited"},bond:"none",bondZh:"无强制绑定",bondEn:"No mandatory bond",apply:{zh:"随录取评审",en:"Reviewed with admission"}}],
+  src:["https://www.gla.ac.uk/study/undergraduate"]
+},
+{
+  id:"leeds", cat:"uk", valid:true, lat:53.8083, lon:-1.5553,
+  rank:{qs:"86", us:"—"},
+  img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/B2kbbflkUo3LKtx6SQocpqx0nue",
+  name:{zh:"利兹大学",en:"University of Leeds"},
+  loc:{zh:"利兹",en:"Leeds"},
+  lang:{zh:"全英文授课（本科）",en:"English-taught undergraduate"},
+  strengths:{zh:["商科","工程","计算机","法律","医学","人文","设计"],en:["Business","Engineering","Computing","Law","Medicine","Humanities","Design"]},
+  req:{
+    zh:["学历：高中毕业文凭 + AP/SAT/ACT 组合；按专业先修","语言：雅思 6.5（小分 6.0–6.5）；部分专业 7.0","按专业入学排名"],
+    en:["Qualification: high-school diploma + AP/SAT/ACT; prerequisites per subject","English: IELTS 6.5 (6.0–6.5 sub); some 7.0","Ranked by course merit"]
+  },
+  cost:{
+    zh:"<div class='row'><b>学费（国际生 / 年，£）：</b>约 25,000–32,000（约 ¥21.7万–27.7万；US$19.2k–24.6k）；医学更高。</div><div class='row'><b>生活费：</b>约 £11,000–14,000 / 年（约 ¥9.5万–12.1万；利兹偏低）。</div>",
+    en:"<div class='row'><b>Tuition (int'l / yr, £):</b> ~25,000–32,000 (~¥217k–277k; US$19.2k–24.6k); Medicine higher.</div><div class='row'><b>Living:</b> ~£11,000–14,000 / yr (~¥95k–121k; Leeds lower).</div>"
+  },
+  tips:{zh:["罗素集团，商科/工程口碑稳","奖学金以部分减免为主"],en:["Russell Group; steady Business/Eng","Awards mostly partial"]},
+  sch:[{name:{zh:"国际生 Merit 奖",en:"Int'l merit award"},type:{zh:"部分减免",en:"Partial"},benefit:{zh:"按学业评定，名额有限",en:"Merit-based, limited"},bond:"none",bondZh:"无强制绑定",bondEn:"No mandatory bond",apply:{zh:"随录取评审",en:"Reviewed with admission"}}],
+  src:["https://www.leeds.ac.uk/study/undergraduate"]
+},
+{
+  id:"southampton", cat:"uk", valid:true, lat:50.9375, lon:-1.3907,
+  rank:{qs:"87", us:"—"},
+  img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NUGCbOA8Hox39xxtufvc21Hdnrd",
+  name:{zh:"南安普敦大学",en:"University of Southampton"},
+  loc:{zh:"南安普敦",en:"Southampton"},
+  lang:{zh:"全英文授课（本科）",en:"English-taught undergraduate"},
+  strengths:{zh:["工程","计算机","商科","海洋","电子","医学","人文"],en:["Engineering","Computing","Business","Marine","Electronics","Medicine","Humanities"]},
+  req:{
+    zh:["学历：高中毕业文凭 + AP/SAT/ACT 组合；工程/电子先修数学、物理","语言：雅思 6.5（小分 6.0–6.5）","按专业入学排名"],
+    en:["Qualification: high-school diploma + AP/SAT/ACT; Eng/Electronics need Maths/Physics","English: IELTS 6.5 (6.0–6.5 sub)","Ranked by course merit"]
+  },
+  cost:{
+    zh:"<div class='row'><b>学费（国际生 / 年，£）：</b>约 26,000–33,000（约 ¥22.5万–28.6万；US$20.0k–25.4k）；工程/计算机偏高。</div><div class='row'><b>生活费：</b>约 £12,000–15,000 / 年（约 ¥10.4万–13.0万）。</div>",
+    en:"<div class='row'><b>Tuition (int'l / yr, £):</b> ~26,000–33,000 (~¥225k–286k; US$20.0k–25.4k); Eng/CS higher.</div><div class='row'><b>Living:</b> ~£12,000–15,000 / yr (~¥104k–130k).</div>"
+  },
+  tips:{zh:["工程/电子/海洋见长","奖学金以部分减免为主"],en:["Strong Eng/Electronics/Marine","Awards mostly partial"]},
+  sch:[{name:{zh:"国际生 Merit 奖",en:"Int'l merit award"},type:{zh:"部分减免",en:"Partial"},benefit:{zh:"按学业评定，名额有限",en:"Merit-based, limited"},bond:"none",bondZh:"无强制绑定",bondEn:"No mandatory bond",apply:{zh:"随录取评审",en:"Reviewed with admission"}}],
+  src:["https://www.southampton.ac.uk/study/undergraduate"]
+},
+{
+  id:"sheffield", cat:"uk", valid:true, lat:53.3806, lon:-1.4883,
+  rank:{qs:"92", us:"—"},
+  img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HFzObekVnoierjxDE7YcW90unfd",
+  name:{zh:"谢菲尔德大学",en:"University of Sheffield"},
+  loc:{zh:"谢菲尔德",en:"Sheffield"},
+  lang:{zh:"全英文授课（本科）",en:"English-taught undergraduate"},
+  strengths:{zh:["工程","材料","计算机","商科","法律","医学","建筑"],en:["Engineering","Materials","Computing","Business","Law","Medicine","Architecture"]},
+  req:{
+    zh:["学历：高中毕业文凭 + AP/SAT/ACT 组合；工程先修数学、物理","语言：雅思 6.5（小分 6.0–6.5）","按专业入学排名"],
+    en:["Qualification: high-school diploma + AP/SAT/ACT; Eng needs Maths/Physics","English: IELTS 6.5 (6.0–6.5 sub)","Ranked by course merit"]
+  },
+  cost:{
+    zh:"<div class='row'><b>学费（国际生 / 年，£）：</b>约 25,000–32,000（约 ¥21.7万–27.7万；US$19.2k–24.6k）；医学更高。</div><div class='row'><b>生活费：</b>约 £11,000–14,000 / 年（约 ¥9.5万–12.1万；谢菲偏低）。</div>",
+    en:"<div class='row'><b>Tuition (int'l / yr, £):</b> ~25,000–32,000 (~¥217k–277k; US$19.2k–24.6k); Medicine higher.</div><div class='row'><b>Living:</b> ~£11,000–14,000 / yr (~¥95k–121k; Sheffield lower).</div>"
+  },
+  tips:{zh:["工程/材料/工科口碑稳","奖学金以部分减免为主"],en:["Steady Eng/Materials/STEM","Awards mostly partial"]},
+  sch:[{name:{zh:"国际生 Merit 奖",en:"Int'l merit award"},type:{zh:"部分减免",en:"Partial"},benefit:{zh:"按学业评定，名额有限",en:"Merit-based, limited"},bond:"none",bondZh:"无强制绑定",bondEn:"No mandatory bond",apply:{zh:"随录取评审",en:"Reviewed with admission"}}],
+  src:["https://www.sheffield.ac.uk/undergraduate"]
+},
+{
+  id:"durham", cat:"uk", valid:true, lat:54.7726, lon:-1.5779,
+  rank:{qs:"94", us:"—"},
+  img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Tl2fbm5ffo2r77xyFpicrtvTnSh",
+  name:{zh:"杜伦大学",en:"Durham University"},
+  loc:{zh:"杜伦",en:"Durham"},
+  lang:{zh:"全英文授课（本科）",en:"English-taught undergraduate"},
+  strengths:{zh:["法律","商科","人文","工程","物理","计算机","地理"],en:["Law","Business","Humanities","Engineering","Physics","Computing","Geography"]},
+  req:{
+    zh:["学历：高中毕业文凭 + AP/SAT/ACT 组合；按专业先修","语言：雅思 6.5–7.0（小分 6.0–6.5）；法律/部分人文 7.0","学院制，看重个人陈述"],
+    en:["Qualification: high-school diploma + AP/SAT/ACT; prerequisites per subject","English: IELTS 6.5–7.0 (6.0–6.5 sub); Law/some Humanities 7.0","Collegiate; personal statement weighed"]
+  },
+  cost:{
+    zh:"<div class='row'><b>学费（国际生 / 年，£）：</b>约 26,000–33,000（约 ¥22.5万–28.6万；US$20.0k–25.4k）。</div><div class='row'><b>生活费：</b>约 £12,000–15,000 / 年（约 ¥10.4万–13.0万）。</div>",
+    en:"<div class='row'><b>Tuition (int'l / yr, £):</b> ~26,000–33,000 (~¥225k–286k; US$20.0k–25.4k).</div><div class='row'><b>Living:</b> ~£12,000–15,000 / yr (~¥104k–130k).</div>"
+  },
+  tips:{zh:["学院制名校，法律/人文/商科见长","奖学金以部分减免为主"],en:["Collegiate; strong Law/Humanities/Business","Awards mostly partial"]},
+  sch:[{name:{zh:"国际生 Merit 奖",en:"Int'l merit award"},type:{zh:"部分减免",en:"Partial"},benefit:{zh:"按学业评定，名额有限",en:"Merit-based, limited"},bond:"none",bondZh:"无强制绑定",bondEn:"No mandatory bond",apply:{zh:"随录取评审",en:"Reviewed with admission"}}],
+  src:["https://www.durham.ac.uk/study/undergraduate"]
+},
+{
+  id:"nottingham", cat:"uk", valid:true, lat:52.9366, lon:-1.1906,
+  rank:{qs:"97", us:"—"},
+  img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BmWxbeUtjoQK9yxcpOZcKvrNnec",
+  name:{zh:"诺丁汉大学",en:"University of Nottingham"},
+  loc:{zh:"诺丁汉",en:"Nottingham"},
+  lang:{zh:"全英文授课（本科）",en:"English-taught undergraduate"},
+  strengths:{zh:["工程","商科","计算机","药学","法律","兽医","人文"],en:["Engineering","Business","Computing","Pharmacy","Law","Veterinary","Humanities"]},
+  req:{
+    zh:["学历：高中毕业文凭 + AP/SAT/ACT 组合；按专业先修","语言：雅思 6.5（小分 6.0–6.5）；医学/兽医更高","按专业入学排名"],
+    en:["Qualification: high-school diploma + AP/SAT/ACT; prerequisites per subject","English: IELTS 6.5 (6.0–6.5 sub); Med/Vet higher","Ranked by course merit"]
+  },
+  cost:{
+    zh:"<div class='row'><b>学费（国际生 / 年，£）：</b>约 25,000–32,000（约 ¥21.7万–27.7万；US$19.2k–24.6k）；医学/兽医更高。</div><div class='row'><b>生活费：</b>约 £11,000–14,000 / 年（约 ¥9.5万–12.1万；诺丁汉偏低）。</div>",
+    en:"<div class='row'><b>Tuition (int'l / yr, £):</b> ~25,000–32,000 (~¥217k–277k; US$19.2k–24.6k); Med/Vet higher.</div><div class='row'><b>Living:</b> ~£11,000–14,000 / yr (~¥95k–121k; Nottingham lower).</div>"
+  },
+  tips:{zh:["罗素集团，工程/药学/商科稳","奖学金以部分减免为主"],en:["Russell Group; steady Eng/Pharm/Business","Awards mostly partial"]},
+  sch:[{name:{zh:"国际生 Merit 奖",en:"Int'l merit award"},type:{zh:"部分减免",en:"Partial"},benefit:{zh:"按学业评定，名额有限",en:"Merit-based, limited"},bond:"none",bondZh:"无强制绑定",bondEn:"No mandatory bond",apply:{zh:"随录取评审",en:"Reviewed with admission"}}],
+  src:["https://www.nottingham.ac.uk/study/undergraduate"]
+},
+
+/* ---------- 爱尔兰 · 全英文授课 ---------- */
+{
+  id:"tcd", cat:"ie", valid:true, lat:53.3436, lon:-6.2546,
+  rank:{qs:"75", us:"—"},
+  img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Tisrb6STWoXylExtOhTcKvrYnvb",
+  name:{zh:"都柏林三一学院",en:"Trinity College Dublin"},
+  loc:{zh:"都柏林",en:"Dublin"},
+  lang:{zh:"全英文授课（本科）",en:"English-taught undergraduate"},
+  strengths:{zh:["医学","法律","商科","计算机","人文","工程","心理"],en:["Medicine","Law","Business","Computing","Humanities","Engineering","Psychology"]},
+  req:{
+    zh:["学历：高中毕业文凭 + AP/SAT/ACT 组合；按专业先修","语言：雅思 6.5（小分 6.0–6.5）；医学/法律 7.0","热门专业按竞争择优"],
+    en:["Qualification: high-school diploma + AP/SAT/ACT; prerequisites per subject","English: IELTS 6.5 (6.0–6.5 sub); Med/Law 7.0","Competitive courses shortlisted by merit"]
+  },
+  cost:{
+    zh:"<div class='row'><b>学费（国际生 / 年，€）：</b>约 18,000–28,000（约 ¥13.0万–20.2万；US$16.6k–25.8k）；医学/商科偏高。</div><div class='row'><b>生活费：</b>约 €13,000–17,000 / 年（约 ¥9.4万–12.3万；都柏林偏高）。</div>",
+    en:"<div class='row'><b>Tuition (int'l / yr, €):</b> ~18,000–28,000 (~¥130k–202k; US$16.6k–25.8k); Med/Business higher.</div><div class='row'><b>Living:</b> ~€13,000–17,000 / yr (~¥94k–123k; Dublin higher).</div>"
+  },
+  tips:{zh:["爱尔兰头部研究型大学，全英文","国际生奖学金名额有限"],en:["Leading Irish research university, English-taught","Limited int'l awards"]},
+  sch:[{name:{zh:"国际生 Merit 奖",en:"Int'l merit award"},type:{zh:"部分减免",en:"Partial"},benefit:{zh:"按学业评定，名额有限",en:"Merit-based, limited"},bond:"none",bondZh:"无强制绑定",bondEn:"No mandatory bond",apply:{zh:"随录取评审",en:"Reviewed with admission"}}],
+  src:["https://www.tcd.ie/study/undergraduate/"]
+},
+{id:"ucd", cat:"ie", valid:false, lat:53.3072, lon:-6.2219, rank:{qs:"118", us:"—"}, name:{zh:"都柏林大学学院 UCD",en:"University College Dublin"}, loc:{zh:"都柏林 · Belfield",en:"Belfield, Dublin"}},
+
+/* ---------- 欧陆 · 部分英文本科 ---------- */
+{
+  id:"tudelft", cat:"eu", valid:true, lat:52.0116, lon:4.3571,
+  rank:{qs:"47", us:"—"},
+  img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XKucbl7zOoWeCBxypwOcpR40nxh",
+  name:{zh:"代尔夫特理工大学",en:"Delft University of Technology"},
+  loc:{zh:"代尔夫特",en:"Delft"},
+  lang:{zh:"仅少数 BSc 英文：航空工程、计算机科学与工程、地球气候与技术、纳米生物；其余工程本科荷兰语",en:"Few English BSc: Aerospace, CSE, Earth Climate & Tech, Nanobiology; other Eng BSc Dutch"},
+  strengths:{zh:["航空","工程","计算机","纳米生物","建筑","工业设计","海洋"],en:["Aerospace","Engineering","Computing","Nanobiology","Architecture","Industrial Design","Marine"]},
+  req:{
+    zh:["学历：高中毕业文凭 + AP/SAT/ACT 组合；英文项目先修数学、物理/化学","语言（英文项目）：雅思 6.5，TOEFL iBT 90，或 C1 Advanced；无需荷兰语","numerus fixus 限额专业按选拔排名录取"],
+    en:["Qualification: high-school diploma + AP/SAT/ACT; English courses prerequisites Maths/Physics/Chem","English: IELTS 6.5, TOEFL iBT 90, or C1 Advanced; no Dutch required","Numerus fixus courses admit by selection ranking"]
+  },
+  cost:{
+    zh:"<div class='row'><b>学费（国际生 / 年，€）：</b>英文 BSc 约 15,000–22,000（约 ¥10.8万–15.9万；US$13.8k–20.3k）。</div><div class='row'><b>生活费：</b>约 €12,000–15,000 / 年（约 ¥8.7万–10.8万）。</div>",
+    en:"<div class='row'><b>Tuition (int'l / yr, €):</b> English BSc ~15,000–22,000 (~¥108k–159k; US$13.8k–20.3k).</div><div class='row'><b>Living:</b> ~€12,000–15,000 / yr (~¥87k–108k).</div>"
+  },
+  tips:{zh:["荷兰工科顶尖；申请前务必核对目标专业授课语言","奖学金以部分减免为主"],en:["Top Dutch engineering; verify target course language before applying","Awards mostly partial"]},
+  sch:[{name:{zh:"国际生 Merit 奖",en:"Int'l merit award"},type:{zh:"部分减免",en:"Partial"},benefit:{zh:"按学业评定，名额有限",en:"Merit-based, limited"},bond:"none",bondZh:"无强制绑定",bondEn:"No mandatory bond",apply:{zh:"随录取/单独申请",en:"With admission / separate"}}],
+  src:["https://www.tudelft.nl/en/education/programmes/bachelors"]
+},
+{
+  id:"uva", cat:"eu", valid:true, lat:52.3616, lon:4.9036,
+  rank:{qs:"53", us:"—"},
+  img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/E3VXbTVFLoLZ5ZxDTPqcHfzqnWO",
+  name:{zh:"阿姆斯特丹大学",en:"University of Amsterdam"},
+  loc:{zh:"阿姆斯特丹",en:"Amsterdam"},
+  lang:{zh:"部分本科英文（心理、经济、商管、政治、PPLE 等），部分荷兰语",en:"Some English BSc (Psychology, Economics, Business Admin, Politics, PPLE); others Dutch"},
+  strengths:{zh:["经济","商科","心理学","政治学","计算机","传媒","法律"],en:["Economics","Business","Psychology","Politics","Computing","Media","Law"]},
+  req:{
+    zh:["学历：高中毕业文凭 + AP/SAT/ACT 组合；英文项目按专业先修","语言（英文项目）：雅思 6.5（小分 6.0），TOEFL iBT 90 左右","部分英文 track 为 numerus fixus 限额选拔"],
+    en:["Qualification: high-school diploma + AP/SAT/ACT; prerequisites per English course","English: IELTS 6.5 (6.0 sub), TOEFL iBT ~90","Some English tracks are numerus fixus selection"]
+  },
+  cost:{
+    zh:"<div class='row'><b>学费（国际生 / 年，€）：</b>英文本科约 14,000–20,000（约 ¥10.1万–14.5万；US$12.9k–18.4k）。</div><div class='row'><b>生活费：</b>约 €12,000–15,000 / 年（约 ¥8.7万–10.8万；阿姆偏高）。</div>",
+    en:"<div class='row'><b>Tuition (int'l / yr, €):</b> English BSc ~14,000–20,000 (~¥101k–145k; US$12.9k–18.4k).</div><div class='row'><b>Living:</b> ~€12,000–15,000 / yr (~¥87k–108k; Amsterdam higher).</div>"
+  },
+  tips:{zh:["荷兰综合研究型大学；选专业前核对授课语言","奖学金以部分减免为主"],en:["Dutch comprehensive; verify course language first","Awards mostly partial"]},
+  sch:[{name:{zh:"国际生 Merit 奖",en:"Int'l merit award"},type:{zh:"部分减免",en:"Partial"},benefit:{zh:"按学业评定，名额有限",en:"Merit-based, limited"},bond:"none",bondZh:"无强制绑定",bondEn:"No mandatory bond",apply:{zh:"随录取/单独申请",en:"With admission / separate"}}],
+  src:["https://www.uva.nl/en/education/bachelor-s/bachelor-s-programmes.html"]
+},
+{
+  id:"polimi", cat:"eu", valid:true, lat:45.4774, lon:9.2346,
+  rank:{qs:"98", us:"—"},
+  img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FkIRbW5gaos4Kxxh9xfc52zPnMd",
+  name:{zh:"米兰理工大学",en:"Politecnico di Milano"},
+  loc:{zh:"米兰",en:"Milan"},
+  lang:{zh:"工程 / 设计部分英文本科；在读期间需补意大利语 B2",en:"Some English Eng/Design BSc; Italian B2 required during the programme"},
+  strengths:{zh:["工程","建筑","设计","工业设计","计算机","材料","土木"],en:["Engineering","Architecture","Design","Industrial Design","Computing","Materials","Civil"]},
+  req:{
+    zh:["学历：高中毕业文凭 + AP/SAT/ACT；工程先修数学、物理","语言（英文项目）：雅思 ≥5.0，TOEFL iBT ≥59；入学后须达到意大利语 B2","建筑/设计可能需作品集"],
+    en:["Qualification: high-school diploma + AP/SAT/ACT; Eng prerequisites Maths/Physics","English: IELTS ≥5.0, TOEFL iBT ≥59; Italian B2 due during the BSc","Architecture/Design may require portfolio"]
+  },
+  cost:{
+    zh:"<div class='row'><b>学费（国际生 / 年，€）：</b>约 3,000–5,000（按收入分级，约 ¥2.2万–3.6万；US$2.8k–4.6k）。</div><div class='row'><b>生活费：</b>约 €10,000–14,000 / 年（约 ¥7.2万–10.1万；米兰偏高）。</div>",
+    en:"<div class='row'><b>Tuition (int'l / yr, €):</b> ~3,000–5,000 (income-based; ~¥22k–36k; US$2.8k–4.6k).</div><div class='row'><b>Living:</b> ~€10,000–14,000 / yr (~¥72k–101k; Milan higher).</div>"
+  },
+  tips:{zh:["欧洲设计/工程名校；英文项目有限，注意意大利语要求","有按家庭收入的学费减免"],en:["Top European design/engineering; limited English tracks, note Italian","Income-based tuition reduction"]},
+  sch:[{name:{zh:"学费分级减免 / 奖学金",en:"Tuition tiering / scholarship"},type:{zh:"部分减免",en:"Partial"},benefit:{zh:"按家庭收入与学业评定",en:"Income & merit based"},bond:"none",bondZh:"无强制绑定",bondEn:"No mandatory bond",apply:{zh:"随录取申请",en:"Applied with admission"}}],
+  src:["https://www.polimi.it/en/education/laurea-programmes"]
+},
+{
+  id:"ipparis", cat:"eu", valid:true, lat:48.7137, lon:2.2063,
+  rank:{qs:"41", us:"—"},
+  img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/M4I5bfmsSoobZOxiD9acigwQn5g",
+  name:{zh:"巴黎理工学院 IP Paris",en:"Institut Polytechnique de Paris"},
+  loc:{zh:"帕莱索 · 巴黎南部",en:"Palaiseau, South Paris"},
+  lang:{zh:"部分英文 / 法文混合本科项目（X、ENSAE、Télécom 等）",en:"Some English/French-mixed BSc programmes (X, ENSAE, Télécom)"},
+  strengths:{zh:["工程","数据科学","经济统计","计算机","航空","数学","物理"],en:["Engineering","Data Sci","Econ/Stats","Computing","Aerospace","Maths","Physics"]},
+  req:{
+    zh:["学历：高中毕业文凭 + AP/SAT/ACT 组合；工程/理科先修数学、物理","语言：英文项目雅思 6.5 上下；部分项目需法文 B1–B2，以课程页为准","选拔偏竞争，看重量化成绩与文书"],
+    en:["Qualification: high-school diploma + AP/SAT/ACT; Eng/Sci Maths/Physics prerequisites","English: IELTS ~6.5 for English tracks; some need French B1–B2, per course","Competitive; quant grades & essay weighed"]
+  },
+  cost:{
+    zh:"<div class='row'><b>学费（国际生 / 年，€）：</b>约 3,000–6,000（约 ¥2.2万–4.3万；US$2.8k–5.5k）；工程师项目另计。</div><div class='row'><b>生活费：</b>约 €12,000–16,000 / 年（约 ¥8.7万–11.6万；巴黎偏高）。</div>",
+    en:"<div class='row'><b>Tuition (int'l / yr, €):</b> ~3,000–6,000 (~¥22k–43k; US$2.8k–5.5k); engineer track separate.</div><div class='row'><b>Living:</b> ~€12,000–16,000 / yr (~¥87k–116k; Paris higher).</div>"
+  },
+  tips:{zh:["法国顶尖工程师集团；英文本科项目有限，务必核对语言","部分奖学金面向国际生"],en:["Top French engineer cluster; limited English BSc, check language","Some int'l scholarships"]},
+  sch:[{name:{zh:"国际生奖学金",en:"Int'l scholarship"},type:{zh:"部分减免",en:"Partial"},benefit:{zh:"按学业评定，名额有限",en:"Merit-based, limited"},bond:"none",bondZh:"无强制绑定",bondEn:"No mandatory bond",apply:{zh:"随录取/单独申请",en:"With admission / separate"}}],
+  src:["https://www.ip-paris.fr/en/education"]
+},
+{
+  id:"tum", cat:"eu", valid:true, lat:48.1490, lon:11.5660,
+  rank:{qs:"22", us:"—"},
+  img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FVDEbEPCwofh7oxSrnZcFcTqnyg",
+  name:{zh:"慕尼黑工业大学 TUM",en:"Technical University of Munich"},
+  loc:{zh:"慕尼黑",en:"Munich"},
+  lang:{zh:"少数本科英文（航空、信息工程、管理与数据科学、管理与技术、政治科学等），多数德语",en:"Few English BSc (Aerospace, Info Eng, Mgmt & Data Sci, Mgt & Tech, Politics); mostly German"},
+  strengths:{zh:["工程","计算机","数学","自然科学","商科","医学","体育科学"],en:["Engineering","Computing","Maths","Natural Sci","Business","Medicine","Sports Sci"]},
+  req:{
+    zh:["学历：高中毕业文凭 + AP/SAT/ACT；英文项目先修数学/物理；多数德语本科需德语 C1","语言（英文项目）：雅思 6.5 上下；德语项目须 TestDaF/DSH/歌德 C1","按专业选拔，部分含面试/评估"],
+    en:["Qualification: high-school diploma + AP/SAT/ACT; English courses Maths/Physics; German BSc need German C1","English: IELTS ~6.5; German courses TestDaF/DSH/Goethe C1","Selected per programme, some interview/assessment"]
+  },
+  cost:{
+    zh:"<div class='row'><b>学费：</b>巴伐利亚公立学费近乎免，仅学期注册费约 €300/学期（约 ¥1.5万/年）；非欧盟部分项目可能收学费。</div><div class='row'><b>生活费：</b>约 €11,000–14,000 / 年（约 ¥8.0万–10.1万；慕尼黑偏高）。</div>",
+    en:"<div class='row'><b>Tuition:</b> Bavarian public ~free; term fee ~€300/semester (~¥15k/yr); some non-EU courses may charge.</div><div class='row'><b>Living:</b> ~€11,000–14,000 / yr (~¥80k–101k; Munich higher).</div>"
+  },
+  tips:{zh:["德国工科顶尖；英文本科有限，多数路径需德语","公立学费低，生活费为主要支出"],en:["Top German engineering; few English BSc, mostly German","Low public tuition, living costs are main spend"]},
+  sch:[{name:{zh:"DAAD / 校内奖学金",en:"DAAD / internal awards"},type:{zh:"部分减免 / 助学金",en:"Partial / bursary"},benefit:{zh:"按学业评定，名额有限",en:"Merit-based, limited"},bond:"none",bondZh:"无强制绑定",bondEn:"No mandatory bond",apply:{zh:"单独申请",en:"Separate application"}}],
+  src:["https://www.tum.de/en/studies"]
+},
+{
+  id:"kth", cat:"eu", valid:true, lat:59.3476, lon:18.0731,
+  rank:{qs:"78", us:"—"},
+  img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BZuKbBwbXoDHZHxSqpQc4s48n9g",
+  name:{zh:"瑞典皇家理工 KTH",en:"KTH Royal Institute of Technology"},
+  loc:{zh:"斯德哥尔摩",en:"Stockholm"},
+  lang:{zh:"仅 ICT 一个本科英文授课，其余本科瑞典语；英文主要在硕士",en:"Only one English BSc (ICT); other BSc Swedish; English mainly at MSc"},
+  strengths:{zh:["工程","计算机","电子","可持续能源","建筑","工业管理","物理"],en:["Engineering","Computing","Electronics","Sustainable Energy","Architecture","Industrial Mgt","Physics"]},
+  req:{
+    zh:["学历：高中毕业文凭 + AP/SAT/ACT；英文 ICT 先修数学、物理","语言（ICT 英文本科）：雅思 6.5 / TOEFL 90；瑞典语本科须瑞典语 3","英文授课以硕士为主，本科英文通道极少"],
+    en:["Qualification: high-school diploma + AP/SAT/ACT; English ICT prerequisites Maths/Physics","English (ICT BSc): IELTS 6.5 / TOEFL 90; Swedish BSc need Svenska 3","English mainly at MSc; very few English BSc tracks"]
+  },
+  cost:{
+    zh:"<div class='row'><b>学费（非欧盟 / 年，SEK）：</b>英文项目约 130,000–160,000（约 ¥8.4万–10.3万；US$12.7k–15.6k）。</div><div class='row'><b>生活费：</b>约 SEK 100,000–130,000 / 年（约 ¥6.5万–8.4万；斯德哥尔摩偏高）。</div>",
+    en:"<div class='row'><b>Tuition (non-EU / yr, SEK):</b> English ~130,000–160,000 (~¥84k–103k; US$12.7k–15.6k).</div><div class='row'><b>Living:</b> ~SEK 100,000–130,000 / yr (~¥65k–84k; Stockholm higher).</div>"
+  },
+  tips:{zh:["北欧工科顶尖；本科英文通道仅 ICT，国际生主入口在硕士","有面向非欧盟的奖学金"],en:["Top Nordic engineering; English BSc only ICT; int'l entry mainly MSc","Non-EU scholarships available"]},
+  sch:[{name:{zh:"KTH / 瑞典院奖学金",en:"KTH / Swedish institute award"},type:{zh:"部分减免",en:"Partial"},benefit:{zh:"按学业评定，免学费或减免，名额有限",en:"Merit-based, tuition waiver/discount, limited"},bond:"none",bondZh:"无强制绑定",bondEn:"No mandatory bond",apply:{zh:"随录取/单独申请",en:"With admission / separate"}}],
+  src:["https://www.kth.se/en/studies"]
+},
+
+/* ---------- 本地语为主（前 100 提示条目：本科本地语，英文硕士） ---------- */
+{
+  id:"eth", cat:"local", valid:true, lat:47.3763, lon:8.5477,
+  rank:{qs:"7", us:"—"},
+  img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GUVEbJNZ7o9DiUx0uICcd6hjnOf",
+  name:{zh:"苏黎世联邦理工 ETH",en:"ETH Zurich"},
+  loc:{zh:"苏黎世",en:"Zurich"},
+  lang:{zh:"本科德语（C1）；硕士约 90% 英文",en:"BSc German (C1); ~90% of MSc in English"},
+  strengths:{zh:["工程","计算机","自然科学","数学","建筑","材料","化学"],en:["Engineering","Computing","Natural Sci","Maths","Architecture","Materials","Chemistry"]},
+  req:{
+    zh:["本科主授课语言为德语，须在申请截止前提交德语证书（Goethe C1 / TestDaF / DSH）；高中毕业文凭按瑞士/国别口径核定，部分需入学考试","英文授课通道主要在硕士；AP/SAT 不替代德语要求","先修数学、物理/化学按专业"],
+    en:["BSc mainly German; German certificate (Goethe C1/TestDaF/DSH) due by deadline; diploma per Swiss/country rules, some sit entrance exam","English entry mainly at MSc; AP/SAT do not replace German","Prerequisites Maths/Physics/Chem per programme"]
+  },
+  cost:{
+    zh:"<div class='row'><b>学费：</b>约 CHF 2,190/学期（年约 CHF 4,380，约 ¥3.4万；US$3.7k）。</div><div class='row'><b>生活费：</b>约 CHF 18,000–24,000 / 年（约 ¥14.1万–18.7万；US$15.3k–20.4k；苏黎世偏高）。</div>",
+    en:"<div class='row'><b>Tuition:</b> ~CHF 2,190/semester (~CHF 4,380/yr, ~¥34k; US$3.7k).</div><div class='row'><b>Living:</b> ~CHF 18,000–24,000 / yr (~¥141k–187k; US$15.3k–20.4k; Zurich higher).</div>"
+  },
+  tips:{zh:["全球顶尖，但本科须德语；国际生更常经英文硕士进入","学费极低，生活费高"],en:["World top, but BSc needs German; int'l usually enter via English MSc","Very low tuition, high living cost"]},
+  sch:[{name:{zh:"奖学金 / 助学金",en:"Scholarship / bursary"},type:{zh:"部分减免 / 助学金",en:"Partial / bursary"},benefit:{zh:"主要面向硕士与博士",en:"Mainly MSc/PhD"},bond:"none",bondZh:"无强制绑定",bondEn:"No mandatory bond",apply:{zh:"单独申请",en:"Separate application"}}],
+  src:["https://ethz.ch/en/studies.html"]
+},
+{
+  id:"epfl", cat:"local", valid:true, lat:46.5197, lon:6.5662,
+  rank:{qs:"22", us:"—"},
+  img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HsLGbrO4QovhupxwbLEcLLsEnbd",
+  name:{zh:"洛桑联邦理工 EPFL",en:"École Polytechnique Fédérale de Lausanne"},
+  loc:{zh:"洛桑",en:"Lausanne"},
+  lang:{zh:"本科多数法语（B2–C1）；硕士多英文",en:"BSc mostly French (B2–C1); MSc mostly English"},
+  strengths:{zh:["工程","计算机","物理","生命科学","化学","建筑","数据科学"],en:["Engineering","Computing","Physics","Life Sci","Chemistry","Architecture","Data Sci"]},
+  req:{
+    zh:["本科多数课程法语授课，建议法语 C1；高中毕业文凭按国别核定，第一学年 Basisprüfung 淘汰率较高","英文授课主要在硕士；新 AI 本科 2027 起大二起英文","先修数学、物理"],
+    en:["Most BSc courses French, C1 recommended; diploma per country rules; first-year Basisprüfung high fail rate","English mainly MSc; new AI BSc from 2nd year English (2027)","Prerequisites Maths/Physics"]
+  },
+  cost:{
+    zh:"<div class='row'><b>学费：</b>约 CHF 2,190/学期（年约 CHF 4,380，约 ¥3.4万；US$3.7k）。</div><div class='row'><b>生活费：</b>约 CHF 18,000–24,000 / 年（约 ¥14.1万–18.7万；US$15.3k–20.4k）。</div>",
+    en:"<div class='row'><b>Tuition:</b> ~CHF 2,190/semester (~CHF 4,380/yr, ~¥34k; US$3.7k).</div><div class='row'><b>Living:</b> ~CHF 18,000–24,000 / yr (~¥141k–187k; US$15.3k–20.4k).</div>"
+  },
+  tips:{zh:["顶尖理工，本科须法语；国际生多经英文硕士进入","学费低，生活费高"],en:["Top engineering, BSc French; int'l usually enter via English MSc","Low tuition, high living cost"]},
+  sch:[{name:{zh:"奖学金 / 助学金",en:"Scholarship / bursary"},type:{zh:"部分减免 / 助学金",en:"Partial / bursary"},benefit:{zh:"主要面向硕士与博士",en:"Mainly MSc/PhD"},bond:"none",bondZh:"无强制绑定",bondEn:"No mandatory bond",apply:{zh:"单独申请",en:"Separate application"}}],
+  src:["https://www.epfl.ch/en/education/"]
+},
+{
+  id:"uzh", cat:"local", valid:true, lat:47.3744, lon:8.5411,
+  rank:{qs:"100", us:"—"},
+  img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MOgebR21no3uGrxhpPpcpVA3nTM",
+  name:{zh:"苏黎世大学",en:"University of Zurich"},
+  loc:{zh:"苏黎世",en:"Zurich"},
+  lang:{zh:"本科德语；硕士部分英文",en:"BSc German; some MSc English"},
+  strengths:{zh:["医学","经济","法律","人文","生物科学","计算机","哲学"],en:["Medicine","Economics","Law","Humanities","Biological Sci","Computing","Philosophy"]},
+  req:{
+    zh:["本科授课语言德语，须德语证书；高中毕业文凭按国别口径核定，部分专业受限额选拔","英文通道主要在硕士；先修按专业"],
+    en:["BSc in German, German certificate required; diploma per country rules, some programmes capped","English entry mainly MSc; prerequisites per course"]
+  },
+  cost:{
+    zh:"<div class='row'><b>学费：</b>约 CHF 1,500–2,500/年（约 ¥1.2万–2.0万；US$1.3k–2.1k）。</div><div class='row'><b>生活费：</b>约 CHF 18,000–24,000 / 年（约 ¥14.1万–18.7万；US$15.3k–20.4k）。</div>",
+    en:"<div class='row'><b>Tuition:</b> ~CHF 1,500–2,500/yr (~¥12k–20k; US$1.3k–2.1k).</div><div class='row'><b>Living:</b> ~CHF 18,000–24,000 / yr (~¥141k–187k; US$15.3k–20.4k).</div>"
+  },
+  tips:{zh:["瑞士综合研究型大学，本科德语","学费低，生活费高"],en:["Swiss comprehensive, BSc German","Low tuition, high living cost"]},
+  sch:[{name:{zh:"奖学金 / 助学金",en:"Scholarship / bursary"},type:{zh:"部分减免 / 助学金",en:"Partial / bursary"},benefit:{zh:"主要面向硕士与博士",en:"Mainly MSc/PhD"},bond:"none",bondZh:"无强制绑定",bondEn:"No mandatory bond",apply:{zh:"单独申请",en:"Separate application"}}],
+  src:["https://www.uzh.ch/en/studies.html"]
+},
+{
+  id:"lmu", cat:"local", valid:true, lat:48.1500, lon:11.5810,
+  rank:{qs:"58", us:"—"},
+  img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/EB3vbrQ1VoAa3txLCl6c4wYInTb",
+  name:{zh:"慕尼黑大学 LMU",en:"Ludwig-Maximilians-Universität München"},
+  loc:{zh:"慕尼黑",en:"Munich"},
+  lang:{zh:"本科德语；硕士部分英文",en:"BSc German; some MSc English"},
+  strengths:{zh:["医学","法律","经济","人文","自然科学","生物","心理"],en:["Medicine","Law","Economics","Humanities","Natural Sci","Biology","Psychology"]},
+  req:{
+    zh:["本科授课语言德语，须 TestDaF/DSH/歌德 C1；高中毕业文凭按德国国别口径核定","英文通道主要在硕士；先修按专业"],
+    en:["BSc in German, TestDaF/DSH/Goethe C1; diploma per German country rules","English entry mainly MSc; prerequisites per course"]
+  },
+  cost:{
+    zh:"<div class='row'><b>学费：</b>公立近乎免学费，仅学期注册费约 €300/学期（约 ¥1.5万/年）。</div><div class='row'><b>生活费：</b>约 €11,000–14,000 / 年（约 ¥8.0万–10.1万；慕尼黑偏高）。</div>",
+    en:"<div class='row'><b>Tuition:</b> public ~free; term fee ~€300/semester (~¥15k/yr).</div><div class='row'><b>Living:</b> ~€11,000–14,000 / yr (~¥80k–101k; Munich higher).</div>"
+  },
+  tips:{zh:["德国综合名校，本科德语；英文硕士为主","公立学费低"],en:["German comprehensive, BSc German; English MSc mostly","Low public tuition"]},
+  sch:[{name:{zh:"DAAD / 校内奖学金",en:"DAAD / internal award"},type:{zh:"助学金",en:"Bursary"},benefit:{zh:"主要面向硕士与博士",en:"Mainly MSc/PhD"},bond:"none",bondZh:"无强制绑定",bondEn:"No mandatory bond",apply:{zh:"单独申请",en:"Separate application"}}],
+  src:["https://www.lmu.de/en/study.html"]
+},
+{
+  id:"fuberlin", cat:"local", valid:true, lat:52.4336, lon:13.3017,
+  rank:{qs:"88", us:"—"},
+  img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BGQdbcNbToqQ14xjTTDcvybjn60",
+  name:{zh:"柏林自由大学",en:"Freie Universität Berlin"},
+  loc:{zh:"柏林",en:"Berlin"},
+  lang:{zh:"本科德语；硕士部分英文",en:"BSc German; some MSc English"},
+  strengths:{zh:["人文","法律","经济","生物科学","地质","数学","计算机"],en:["Humanities","Law","Economics","Biological Sci","Geosciences","Maths","Computing"]},
+  req:{
+    zh:["本科授课语言德语，须德语证书；高中毕业文凭按德国国别口径核定","英文通道主要在硕士"],
+    en:["BSc in German, German certificate required; diploma per German country rules","English entry mainly MSc"]
+  },
+  cost:{
+    zh:"<div class='row'><b>学费：</b>公立近乎免学费，仅学期注册费约 €300/学期（约 ¥1.5万/年）。</div><div class='row'><b>生活费：</b>约 €10,000–13,000 / 年（约 ¥7.2万–9.4万；柏林适中）。</div>",
+    en:"<div class='row'><b>Tuition:</b> public ~free; term fee ~€300/semester (~¥15k/yr).</div><div class='row'><b>Living:</b> ~€10,000–13,000 / yr (~¥72k–94k; Berlin moderate).</div>"
+  },
+  tips:{zh:["德国研究型大学，本科德语","公立学费低，生活费适中"],en:["German research university, BSc German","Low tuition, moderate living"]},
+  sch:[{name:{zh:"DAAD / 校内奖学金",en:"DAAD / internal award"},type:{zh:"助学金",en:"Bursary"},benefit:{zh:"主要面向硕士与博士",en:"Mainly MSc/PhD"},bond:"none",bondZh:"无强制绑定",bondEn:"No mandatory bond",apply:{zh:"单独申请",en:"Separate application"}}],
+  src:["https://www.fu-berlin.de/en/studium.html"]
+},
+{
+  id:"kit", cat:"local", valid:true, lat:49.0135, lon:8.4044,
+  rank:{qs:"98", us:"—"},
+  img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZE6qbmubfozixsxoychcmkqsnee",
+  name:{zh:"卡尔斯鲁厄理工 KIT",en:"Karlsruhe Institute of Technology"},
+  loc:{zh:"卡尔斯鲁厄",en:"Karlsruhe"},
+  lang:{zh:"本科德语；硕士部分英文",en:"BSc German; some MSc English"},
+  strengths:{zh:["工程","计算机","物理","机械","电气","化学","环境"],en:["Engineering","Computing","Physics","Mechanical","Electrical","Chemistry","Environment"]},
+  req:{
+    zh:["本科授课语言德语，须德语证书；工程先修数学、物理","英文通道主要在硕士"],
+    en:["BSc in German, German certificate; Eng prerequisites Maths/Physics","English entry mainly MSc"]
+  },
+  cost:{
+    zh:"<div class='row'><b>学费：</b>公立近乎免学费，仅学期注册费约 €300/学期（约 ¥1.5万/年）。</div><div class='row'><b>生活费：</b>约 €10,000–13,000 / 年（约 ¥7.2万–9.4万）。</div>",
+    en:"<div class='row'><b>Tuition:</b> public ~free; term fee ~€300/semester (~¥15k/yr).</div><div class='row'><b>Living:</b> ~€10,000–13,000 / yr (~¥72k–94k).</div>"
+  },
+  tips:{zh:["德国工科院校，本科德语","公立学费低"],en:["German engineering, BSc German","Low public tuition"]},
+  sch:[{name:{zh:"DAAD / 校内奖学金",en:"DAAD / internal award"},type:{zh:"助学金",en:"Bursary"},benefit:{zh:"主要面向硕士与博士",en:"Mainly MSc/PhD"},bond:"none",bondZh:"无强制绑定",bondEn:"No mandatory bond",apply:{zh:"单独申请",en:"Separate application"}}],
+  src:["https://www.kit.edu/english/study.php"]
+},
+{
+  id:"psl", cat:"local", valid:true, lat:48.8471, lon:2.3439,
+  rank:{qs:"28", us:"—"},
+  img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/C5e0bapQMo09rVxpFLmcIgNOnjh",
+  name:{zh:"巴黎科学艺术人文大学 PSL",en:"Université PSL"},
+  loc:{zh:"巴黎",en:"Paris"},
+  lang:{zh:"本科法语为主；硕士部分英文",en:"BSc mainly French; some MSc English"},
+  strengths:{zh:["人文","科学","经济","法律","艺术","工程","跨学科"],en:["Humanities","Science","Economics","Law","Arts","Engineering","Interdisciplinary"]},
+  req:{
+    zh:["本科授课语言法语，须法语 B2–C1；高中毕业文凭按法国国别口径核定","英文通道主要在硕士；先修按专业"],
+    en:["BSc in French, French B2–C1; diploma per French country rules","English entry mainly MSc; prerequisites per course"]
+  },
+  cost:{
+    zh:"<div class='row'><b>学费（公立 / 年，€）：</b>约 3,000–5,000（约 ¥2.2万–3.6万；US$2.8k–4.6k）。</div><div class='row'><b>生活费：</b>约 €12,000–16,000 / 年（约 ¥8.7万–11.6万；巴黎偏高）。</div>",
+    en:"<div class='row'><b>Tuition (public / yr, €):</b> ~3,000–5,000 (~¥22k–36k; US$2.8k–4.6k).</div><div class='row'><b>Living:</b> ~€12,000–16,000 / yr (~¥87k–116k; Paris higher).</div>"
+  },
+  tips:{zh:["法国顶尖研究型大学，本科法语","学费低，巴黎生活费高"],en:["Top French research, BSc French","Low tuition, Paris living high"]},
+  sch:[{name:{zh:"奖学金 / 助学金",en:"Scholarship / bursary"},type:{zh:"部分减免 / 助学金",en:"Partial / bursary"},benefit:{zh:"按学业评定，名额有限",en:"Merit-based, limited"},bond:"none",bondZh:"无强制绑定",bondEn:"No mandatory bond",apply:{zh:"单独申请",en:"Separate application"}}],
+  src:["https://www.psl.eu/en/education"]
+},
+{
+  id:"sorbonne", cat:"local", valid:true, lat:48.8467, lon:2.3439,
+  rank:{qs:"72", us:"—"},
+  img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QyxYbOF1EokR6oxmu6jcMpylngh",
+  name:{zh:"索邦大学",en:"Sorbonne University"},
+  loc:{zh:"巴黎",en:"Paris"},
+  lang:{zh:"本科法语；硕士部分英文",en:"BSc French; some MSc English"},
+  strengths:{zh:["人文","法律","医学","科学","语言文学","地理","计算机"],en:["Humanities","Law","Medicine","Science","Languages","Geography","Computing"]},
+  req:{
+    zh:["本科授课语言法语，须法语 B2；高中毕业文凭按法国国别口径核定","英文通道主要在硕士"],
+    en:["BSc in French, French B2; diploma per French country rules","English entry mainly MSc"]
+  },
+  cost:{
+    zh:"<div class='row'><b>学费（公立 / 年，€）：</b>约 3,000–5,000（约 ¥2.2万–3.6万；US$2.8k–4.6k）。</div><div class='row'><b>生活费：</b>约 €12,000–16,000 / 年（约 ¥8.7万–11.6万；巴黎偏高）。</div>",
+    en:"<div class='row'><b>Tuition (public / yr, €):</b> ~3,000–5,000 (~¥22k–36k; US$2.8k–4.6k).</div><div class='row'><b>Living:</b> ~€12,000–16,000 / yr (~¥87k–116k; Paris higher).</div>"
+  },
+  tips:{zh:["法国综合研究型大学，本科法语","学费低，巴黎生活费高"],en:["French comprehensive, BSc French","Low tuition, Paris living high"]},
+  sch:[{name:{zh:"奖学金 / 助学金",en:"Scholarship / bursary"},type:{zh:"部分减免 / 助学金",en:"Partial / bursary"},benefit:{zh:"按学业评定，名额有限",en:"Merit-based, limited"},bond:"none",bondZh:"无强制绑定",bondEn:"No mandatory bond",apply:{zh:"单独申请",en:"Separate application"}}],
+  src:["https://www.sorbonne-universite.fr/en/education"]
+},
+{
+  id:"lund", cat:"local", valid:true, lat:55.7053, lon:13.1924,
+  rank:{qs:"72", us:"—"},
+  img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/AiifbEMwJoDTHxxzdlwcIPiFnnb",
+  name:{zh:"隆德大学",en:"Lund University"},
+  loc:{zh:"隆德",en:"Lund"},
+  lang:{zh:"本科瑞典语；英文主要在硕士",en:"BSc Swedish; English mainly MSc"},
+  strengths:{zh:["工程","经济","法律","心理","生物科学","计算机","人文"],en:["Engineering","Economics","Law","Psychology","Biological Sci","Computing","Humanities"]},
+  req:{
+    zh:["本科授课语言瑞典语，须瑞典语 3/Tisus；高中毕业文凭按瑞典口径核定","英文授课以硕士为主，本科英文通道极少"],
+    en:["BSc in Swedish, Svenska 3/Tisus required; diploma per Swedish rules","English mainly MSc; very few English BSc tracks"]
+  },
+  cost:{
+    zh:"<div class='row'><b>学费（非欧盟 / 年，SEK）：</b>英文项目约 130,000–160,000（约 ¥8.4万–10.3万；US$12.7k–15.6k）。</div><div class='row'><b>生活费：</b>约 SEK 100,000–130,000 / 年（约 ¥6.5万–8.4万）。</div>",
+    en:"<div class='row'><b>Tuition (non-EU / yr, SEK):</b> English ~130,000–160,000 (~¥84k–103k; US$12.7k–15.6k).</div><div class='row'><b>Living:</b> ~SEK 100,000–130,000 / yr (~¥65k–84k).</div>"
+  },
+  tips:{zh:["北欧综合名校，本科瑞典语；国际生主入口在英文硕士","有非欧盟奖学金"],en:["Nordic comprehensive, BSc Swedish; int'l entry via English MSc","Non-EU scholarships"]},
+  sch:[{name:{zh:"隆德 / 瑞典院奖学金",en:"Lund / Swedish award"},type:{zh:"部分减免",en:"Partial"},benefit:{zh:"按学业评定，学费减免，名额有限",en:"Merit-based tuition waiver, limited"},bond:"none",bondZh:"无强制绑定",bondEn:"No mandatory bond",apply:{zh:"随录取/单独申请",en:"With admission / separate"}}],
+  src:["https://www.lunduniversity.lu.se/study"]
+},
+{
+  id:"uppsala", cat:"local", valid:true, lat:59.8586, lon:17.6384,
+  rank:{qs:"93", us:"—"},
+  img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JHY6bydAfopt6cxVnLdcP8AonVc",
+  name:{zh:"乌普萨拉大学",en:"Uppsala University"},
+  loc:{zh:"乌普萨拉",en:"Uppsala"},
+  lang:{zh:"本科瑞典语；英文主要在硕士",en:"BSc Swedish; English mainly MSc"},
+  strengths:{zh:["医学","生物科学","人文","法律","计算机","物理","社会科学"],en:["Medicine","Biological Sci","Humanities","Law","Computing","Physics","Social Sci"]},
+  req:{
+    zh:["本科授课语言瑞典语，须瑞典语 3/Tisus；高中毕业文凭按瑞典口径核定","英文授课以硕士为主"],
+    en:["BSc in Swedish, Svenska 3/Tisus; diploma per Swedish rules","English mainly MSc"]
+  },
+  cost:{
+    zh:"<div class='row'><b>学费（非欧盟 / 年，SEK）：</b>英文项目约 130,000–160,000（约 ¥8.4万–10.3万；US$12.7k–15.6k）。</div><div class='row'><b>生活费：</b>约 SEK 100,000–130,000 / 年（约 ¥6.5万–8.4万）。</div>",
+    en:"<div class='row'><b>Tuition (non-EU / yr, SEK):</b> English ~130,000–160,000 (~¥84k–103k; US$12.7k–15.6k).</div><div class='row'><b>Living:</b> ~SEK 100,000–130,000 / yr (~¥65k–84k).</div>"
+  },
+  tips:{zh:["北欧老牌研究型大学，本科瑞典语；国际生主入口在硕士","有非欧盟奖学金"],en:["Historic Nordic research, BSc Swedish; int'l entry via English MSc","Non-EU scholarships"]},
+  sch:[{name:{zh:"乌普萨拉奖学金",en:"Uppsala scholarship"},type:{zh:"部分减免",en:"Partial"},benefit:{zh:"按学业评定，学费减免，名额有限",en:"Merit-based tuition waiver, limited"},bond:"none",bondZh:"无强制绑定",bondEn:"No mandatory bond",apply:{zh:"随录取/单独申请",en:"With admission / separate"}}],
+  src:["https://www.uu.se/en/education"]
+},
+{
+  id:"kuleuven", cat:"local", valid:true, lat:50.8747, lon:4.7011,
+  rank:{qs:"60", us:"—"},
+  img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/V0zhblRX2o5TQIx0tONcmqaKnyh",
+  name:{zh:"鲁汶大学 KU Leuven",en:"KU Leuven"},
+  loc:{zh:"鲁汶",en:"Leuven"},
+  lang:{zh:"本科荷兰语；硕士部分英文",en:"BSc Dutch; some MSc English"},
+  strengths:{zh:["医学","工程","商科","法律","生物科学","人文","计算机"],en:["Medicine","Engineering","Business","Law","Biological Sci","Humanities","Computing"]},
+  req:{
+    zh:["本科授课语言荷兰语，须荷兰语证书；高中毕业文凭按比利时国别口径核定","英文通道主要在硕士"],
+    en:["BSc in Dutch, Dutch certificate required; diploma per Belgian country rules","English entry mainly MSc"]
+  },
+  cost:{
+    zh:"<div class='row'><b>学费（非欧盟 / 年，€）：</b>约 1,500–4,000（约 ¥1.1万–2.9万；US$1.4k–3.7k）。</div><div class='row'><b>生活费：</b>约 €10,000–13,000 / 年（约 ¥7.2万–9.4万）。</div>",
+    en:"<div class='row'><b>Tuition (non-EU / yr, €):</b> ~1,500–4,000 (~¥11k–29k; US$1.4k–3.7k).</div><div class='row'><b>Living:</b> ~€10,000–13,000 / yr (~¥72k–94k).</div>"
+  },
+  tips:{zh:["比利时顶尖研究型大学，本科荷兰语；英文硕士为主","学费较低"],en:["Top Belgian research, BSc Dutch; English MSc mostly","Relatively low tuition"]},
+  sch:[{name:{zh:"奖学金 / 助学金",en:"Scholarship / bursary"},type:{zh:"部分减免 / 助学金",en:"Partial / bursary"},benefit:{zh:"主要面向硕士，名额有限",en:"Mainly MSc, limited"},bond:"none",bondZh:"无强制绑定",bondEn:"No mandatory bond",apply:{zh:"单独申请",en:"Separate application"}}],
+  src:["https://www.kuleuven.be/english/education"]
+}
+];
+
+/* ===================== 视图逻辑 ===================== */
+const FILTERS=[
+  {key:"all", label:{zh:"全部",en:"All"}},
+  {key:"uk", label:{zh:"英国 · 全英文",en:"UK · English"}},
+  {key:"ie", label:{zh:"爱尔兰 · 全英文",en:"Ireland · English"}},
+  {key:"eu", label:{zh:"欧陆 · 部分英文",en:"Continental · some English"}},
+  {key:"local", label:{zh:"本地语为主",en:"Local-language"}}
+];
+let lang="zh";
+let filter="all";
+let map=null, infoWindow=null, markers={};
+
+const $=id=>document.getElementById(id);
+function setLang(l){lang=l;document.querySelectorAll(".lang-btn").forEach(b=>b.classList.toggle("active",b.dataset.l===l));render();}
+
+function rankText(s){
+  const q=s.rank.qs==="—"?"—":`#${s.rank.qs}`;
+  const u=s.rank.us==="—"?"—":`#${s.rank.us}`;
+  const note=s.rank.note?`（${s.rank.note}）`:"";
+  return `QS ${q} · US News ${u}${note}`;
+}
+function bondBadge(b){
+  const m={none:["none",lang==="zh"?"无绑定":"No bond"],tg:["tg",lang==="zh"?"TG 3 年绑定":"TG 3-yr bond"],long:["long",lang==="zh"?"长年限专项绑定":"Long specialist bond"]};
+  const [cls,txt]=m[b]; return `<span class="bond ${cls}">${txt}</span>`;
+}
+
+function drawerHtml(s){
+  const src=s.src.map(u=>`<a href="${u}" target="_blank" rel="noopener">${u.replace(/^https?:\/\//,"").split("/")[0]}</a>`).join(" · ");
+  const req=s.req[lang].join("；");
+  const strong=s.strengths[lang].join("、");
+  const sch=s.sch.map(sc=>`${sc.name[lang]}（${sc.type[lang]}）${bondBadge(sc.bond)}：${sc.benefit[lang]}；${lang==="zh"?sc.bondZh:sc.bondEn}。`).join("<br>");
+  return `
+    <div class="drawer-head">
+      <button class="drawer-close" onclick="closePopup()" aria-label="close">×</button>
+      ${s.img?`<img class="pop-img" src="${s.img}" alt="${s.name[lang]}" width="380" height="180" loading="lazy" decoding="async">`:""}
+      <div class="head-text">
+        <h3>${s.name[lang]}<span class="rank-badge">${rankText(s)}</span></h3>
+        <div class="row" style="margin-top:4px"><b>${lang==="zh"?"地区":"Location"}</b><span>${s.loc[lang]}</span></div>
+      </div>
+    </div>
+    <div class="drawer-body pop">
+      ${s.lang?`<div class="row"><b>${lang==="zh"?"授课语言":"Language"}</b><span>${s.lang[lang]}</span></div>`:""}
+      <div class="row"><b>${lang==="zh"?"强势专业":"Strengths"}</b><span>${strong}</span></div>
+      <div class="row"><b>${lang==="zh"?"录取标准":"Admission"}</b><span>${req}</span></div>
+      <div class="row"><b>${lang==="zh"?"年费用":"Annual cost"}</b><span>${s.cost[lang]}</span></div>
+      <div class="row"><b>${lang==="zh"?"奖学金":"Scholarship"}</b><span>${sch}</span></div>
+      <div class="row"><b>${lang==="zh"?"官网":"Website"}</b><span>${src}</span></div>
+    </div>`;
+}
+
+function initMap(){
+  if(typeof AMap==="undefined"){ $("map").innerHTML=`<div class="map-fallback">${lang==="zh"?"高德地图加载失败：请检查 JS API key / 安全密钥与域名白名单。":"Amap failed to load: check key, security code and whitelist."}</div>`; return; }
+  try{
+    map=new AMap.Map("map",{zoom:4.5,center:[12,50],mapStyle:"amap://dark",showOversea:true});
+    map.addControl(new AMap.Scale());
+    map.addControl(new AMap.ToolBar({position:"RB"}));
+    map.on("click",closePopup);
+    SCHOOLS.forEach(s=>{
+      const color=s.valid?CATS[s.cat].color:"var(--coff)";
+      const marker=new AMap.Marker({
+        position:[s.lon,s.lat], anchor:"center",
+        content:`<div class="amap-marker-dot" style="background:${color};${s.valid?"":"opacity:.35"}"></div>`,
+        title:s.name[lang]
+      });
+      marker.on("click",()=>openPopup(s));
+      map.add(marker);
+      markers[s.id]=marker;
+    });
+  }catch(e){ $("map").innerHTML=`<div class="map-fallback">${lang==="zh"?"地图初始化失败。":"Map init failed."}</div>`; }
+}
+let drawerEl=null;
+function ensureDrawer(){
+  if(!drawerEl){ drawerEl=document.createElement("aside"); drawerEl.id="drawer"; document.body.appendChild(drawerEl); }
+  return drawerEl;
+}
+function openPopup(s){
+  if(!s.valid) return;
+  const el=ensureDrawer();
+  el.innerHTML=drawerHtml(s);
+  el.classList.remove("open");
+  requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add("open")));
+}
+function closePopup(){ if(drawerEl) drawerEl.classList.remove("open"); }
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") closePopup(); });
+
+function visible(s){ return filter==="all"||s.cat===filter; }
+
+function renderToolbar(){
+  const tb=$("toolbar"); tb.innerHTML="";
+  const row=document.createElement("div"); row.className="filter-group";
+  FILTERS.forEach(f=>{
+    const c=f.key==="all"?null:CATS[f.key];
+    const b=document.createElement("button");
+    b.className="filter"+(filter===f.key?" active":"");
+    const dot=f.key==="all"?"":`<span class="dot" style="background:${c.color}"></span>`;
+    b.innerHTML=`${dot}<span>${f.label[lang]}</span>`;
+    b.onclick=()=>{ filter=f.key; render(); };
+    row.appendChild(b);
+  });
+  tb.appendChild(row);
+}
+
+function renderList(){
+  const list=$("list"); list.innerHTML="";
+  let n=0;
+  SCHOOLS.forEach(s=>{
+    if(!visible(s)) return;
+    const c=CATS[s.cat];
+    const el=document.createElement("div");
+    if(!s.valid){ el.className="item off"; } else { el.className="item"; n++; }
+    const catLabel=c[lang].split(" · ")[0];
+    const metaReq=s.valid?s.req[lang][0]:"";
+    const metaCost=s.valid?s.cost[lang].replace(/<[^>]+>/g," "):"";
+    el.innerHTML=`
+      <div class="top">
+        <span class="name">${s.name[lang]}</span>
+        <span class="cat" style="background:${s.valid?c.color:"var(--coff)"}">${catLabel}</span>
+      </div>
+      <div class="city">${s.loc[lang]} · ${rankText(s)}</div>
+      ${s.valid?`<div class="meta"><b>${lang==="zh"?"录取":"Admission"}：</b>${metaReq}</div>`:""}
+      ${s.valid?`<div class="meta"><b>${lang==="zh"?"费用":"Cost"}：</b>${metaCost.slice(0,90)}</div>`:""}
+      ${s.valid?`<div class="meta"><b>${lang==="zh"?"强势":"Strengths"}：</b>${s.strengths[lang].slice(0,4).join("、")}</div>`:""}`;
+    if(s.valid){ el.onclick=()=>{ openPopup(s); }; }
+    list.appendChild(el);
+  });
+  const cnt=document.createElement("div"); cnt.className="count";
+  cnt.textContent=`${lang==="zh"?"共":"Total"} ${n} ${lang==="zh"?"所可查看院校":"accessible schools"}`;
+  list.appendChild(cnt);
+}
+
+function render(){
+  renderToolbar(); renderList();
+  if(!map) return;
+  SCHOOLS.forEach(s=>{ const m=markers[s.id]; if(m) m.setMap(visible(s)?map:null); });
+}
+
+initMap();
+render();
+</script>
+</body>
+</html>
