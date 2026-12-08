@@ -38,7 +38,17 @@ nav .lang{margin-left:auto;display:flex;gap:8px}
 .filter.active{border-color:#3d5a82;color:#fff;font-weight:600;background:var(--card2)}
 .layout{display:grid;grid-template-columns:380px 1fr;gap:16px}
 @media(max-width:1000px){.layout{grid-template-columns:1fr}}
-#map{height:640px;border-radius:16px;border:1px solid var(--line)}
+#map{height:640px;border-radius:16px;border:1px solid var(--line);position:relative;overflow:hidden}
+#drawer{position:fixed;top:0;right:0;height:100%;width:420px;max-width:92vw;background:var(--card);border-left:1px solid var(--line);box-shadow:-24px 0 60px -34px rgba(0,0,0,.7);z-index:1200;display:flex;flex-direction:column;overflow:hidden;transform:translateX(103%);transition:transform .34s cubic-bezier(.3,.9,.25,1)}
+#drawer.open{transform:translateX(0)}
+.drawer-head{position:relative;flex:0 0 auto}
+.drawer-head .pop-img{height:180px;margin:0;border-radius:0}
+.drawer-head .head-text{padding:16px 20px 14px;border-bottom:1px solid var(--line)}
+.drawer-close{position:absolute;top:14px;right:14px;z-index:2;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:rgba(12,18,28,.82);color:var(--sub);cursor:pointer;font-size:15px;line-height:1;display:flex;align-items:center;justify-content:center}
+.drawer-close:hover{color:#fff;border-color:#41608c}
+.drawer-body{flex:1;overflow-y:auto;padding:18px 20px 26px;min-height:0}
+.drawer-body::-webkit-scrollbar{width:8px}
+.drawer-body::-webkit-scrollbar-thumb{background:#2b3b52;border-radius:8px}
 .list{display:flex;flex-direction:column;gap:10px;max-height:640px;overflow-y:auto;padding-right:4px}
 .list::-webkit-scrollbar{width:8px}
 .list::-webkit-scrollbar-thumb{background:#2b3b52;border-radius:8px}
@@ -52,12 +62,12 @@ nav .lang{margin-left:auto;display:flex;gap:8px}
 .item .city{font-size:12px;color:var(--sub);margin-top:3px}
 .item.off{opacity:.4;cursor:not-allowed}
 .count{font-size:12px;color:var(--sub);margin-top:4px}
-.pop{font-size:12.5px;width:320px;max-width:82vw;max-height:440px;overflow-y:auto;background:var(--card);border:1px solid #33465f;border-radius:14px;padding:16px 18px;color:var(--ink);box-shadow:0 12px 32px rgba(0,0,0,.55)}
-.pop h3{font-size:15px;margin-bottom:8px;color:#fff;line-height:1.45}
-.pop .row{margin-top:7px;display:flex;gap:10px;line-height:1.6}
+.pop{font-size:12.5px;color:var(--ink)}
+.pop h3{font-size:18px;margin-bottom:8px;color:#fff;line-height:1.45;padding-right:36px}
+.pop .row{margin-top:9px;display:flex;gap:10px;line-height:1.65}
 .pop .row b{flex:0 0 78px;color:var(--sub);font-weight:600;flex-shrink:0}
 .pop a{color:#60a5fa;text-decoration:none;word-break:break-all}
-.pop-img{width:100%;height:150px;object-fit:cover;border-radius:10px;margin:2px 0 10px;background:#1c2939;display:block}
+.pop-img{width:100%;height:180px;object-fit:cover;background:#1c2939;display:block;loading:"lazy";decoding:"async"}
 .rank-badge{display:inline-block;font-size:11px;border-radius:6px;padding:1px 8px;margin-left:6px;background:#263548;color:#c3cfdf;font-weight:500}
 .tier{display:inline-block;font-size:11px;border-radius:6px;padding:1px 7px;margin-left:6px;background:#263548;color:#c3cfdf}
 .bond{font-size:11px;padding:2px 9px;border-radius:999px;white-space:nowrap}
@@ -534,25 +544,27 @@ function bondBadge(b){
   const [cls,txt]=m[b]; return `<span class="bond ${cls}">${txt}</span>`;
 }
 
-function popupHtml(s){
-  if(!s.valid){
-    return `<div class="pop"><h3>${s.name[lang]}</h3>
-      <div class="row"><b>${lang==="zh"?"状态":"Status"}</b><span>${lang==="zh"?"已过滤：QS / US News 前 100 之外，不展示详情。":"Filtered: outside QS/US News top100, no detail."}</span></div></div>`;
-  }
+function drawerHtml(s){
   const src=s.src.map(u=>`<a href="${u}" target="_blank" rel="noopener">${u.replace(/^https?:\/\//,"").split("/")[0]}</a>`).join(" · ");
   const req=s.req[lang].join("；");
   const strong=s.strengths[lang].join("、");
   const sch=s.sch.map(sc=>`${sc.name[lang]}（${sc.type[lang]}）${bondBadge(sc.bond)}：${sc.benefit[lang]}；${lang==="zh"?sc.bondZh:sc.bondEn}。`).join("<br>");
-  return `<div class="pop">
-    <h3>${s.name[lang]}<span class="rank-badge">${rankText(s)}</span></h3>
-    ${s.img?`<img class="pop-img" src="${s.img}" alt="${s.name[lang]}" loading="lazy">`:""}
-    <div class="row"><b>${lang==="zh"?"地区":"Location"}</b><span>${s.loc[lang]}</span></div>
-    <div class="row"><b>${lang==="zh"?"强势专业":"Strengths"}</b><span>${strong}</span></div>
-    <div class="row"><b>${lang==="zh"?"录取标准":"Admission"}</b><span>${req}</span></div>
-    <div class="row"><b>${lang==="zh"?"年费用":"Annual cost"}</b><span>${s.cost[lang]}</span></div>
-    <div class="row"><b>${lang==="zh"?"奖学金":"Scholarship"}</b><span>${sch}</span></div>
-    <div class="row"><b>${lang==="zh"?"官网":"Website"}</b><span>${src}</span></div>
-  </div>`;
+  return `
+    <div class="drawer-head">
+      <button class="drawer-close" onclick="closePopup()" aria-label="close">×</button>
+      ${s.img?`<img class="pop-img" src="${s.img}" alt="${s.name[lang]}" width="380" height="180" loading="lazy" decoding="async">`:""}
+      <div class="head-text">
+        <h3>${s.name[lang]}<span class="rank-badge">${rankText(s)}</span></h3>
+        <div class="row" style="margin-top:4px"><b>${lang==="zh"?"地区":"Location"}</b><span>${s.loc[lang]}</span></div>
+      </div>
+    </div>
+    <div class="drawer-body pop">
+      <div class="row"><b>${lang==="zh"?"强势专业":"Strengths"}</b><span>${strong}</span></div>
+      <div class="row"><b>${lang==="zh"?"录取标准":"Admission"}</b><span>${req}</span></div>
+      <div class="row"><b>${lang==="zh"?"年费用":"Annual cost"}</b><span>${s.cost[lang]}</span></div>
+      <div class="row"><b>${lang==="zh"?"奖学金":"Scholarship"}</b><span>${sch}</span></div>
+      <div class="row"><b>${lang==="zh"?"官网":"Website"}</b><span>${src}</span></div>
+    </div>`;
 }
 
 function initMap(){
@@ -561,7 +573,7 @@ function initMap(){
     map=new AMap.Map("map",{zoom:3.5,center:[122,-5],mapStyle:"amap://dark",showOversea:true});
     map.addControl(new AMap.Scale());
     map.addControl(new AMap.ToolBar({position:"RB"}));
-    infoWindow=new AMap.InfoWindow({isCustom:true,offset:[0,-16],closeWhenClickMap:true,anchor:"bottom-center"});
+    map.on("click",closePopup);
     SCHOOLS.forEach(s=>{
       const color=s.valid?CATS[s.cat].color:"var(--coff)";
       const marker=new AMap.Marker({
@@ -575,10 +587,20 @@ function initMap(){
     });
   }catch(e){ $("map").innerHTML=`<div class="map-fallback">${lang==="zh"?"地图初始化失败。":"Map init failed."}</div>`; }
 }
-function openPopup(s){
-  infoWindow.setContent(popupHtml(s));
-  infoWindow.open(map,[s.lon,s.lat]);
+let drawerEl=null;
+function ensureDrawer(){
+  if(!drawerEl){ drawerEl=document.createElement("aside"); drawerEl.id="drawer"; document.body.appendChild(drawerEl); }
+  return drawerEl;
 }
+function openPopup(s){
+  if(!s.valid) return;
+  const el=ensureDrawer();
+  el.innerHTML=drawerHtml(s);
+  el.classList.remove("open");
+  requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add("open")));
+}
+function closePopup(){ if(drawerEl) drawerEl.classList.remove("open"); }
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") closePopup(); });
 
 function visible(s){ return filter==="all"||s.cat===filter; }
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>美国本科选校地图 · 文理学院 + 综合大学 Top 50</title>
+<title>北美本科选校地图 · 文理学院 + 综合大学 Top 50 + 加拿大四大</title>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
 <style>/* required styles */
 
@@ -897,6 +897,8 @@ button{font-family:inherit;cursor:pointer}
   transform-origin:50% 50%;
 }
 .pin:hover{transform:scale(1.12)}
+.pin.pin-zero{filter:grayscale(.92) saturate(.35);opacity:.62}
+.pin.pin-zero:hover{opacity:.95}
 .pin.uni{
   border-radius:6px;width:28px;height:28px;font-size:11px;
   box-shadow:0 3px 10px rgba(30,35,40,.28), 0 0 0 2.5px rgba(255,255,255,.92), inset 0 0 0 1px rgba(255,255,255,.35);
@@ -1124,9 +1126,9 @@ button{font-family:inherit;cursor:pointer}
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <div class="brand">
-      <div class="kicker">U.S. News 2027 · 87 Schools</div>
-      <h1>美国本科<br><em>互动选校地图</em></h1>
-      <p>36 所文理学院 + 50 所综合大学（2027 U.S. News 两榜并列）。圆形 = 文理学院，圆角方点 = 综合大学；带 <b style="color:#8A6A16">★</b> 者为对国际生 Need-blind 且全额资助。</p>
+      <div class="kicker">U.S. News 2027 + QS 2026 · 91 Schools</div>
+      <h1>北美本科<br><em>互动选校地图</em></h1>
+      <p>36 所文理学院 + 50 所综合大学（2027 U.S. News 两榜并列）＋ 加拿大 QS 前 100 四校。圆形 = 文理学院，圆角方点 = 综合大学；带 <b style="color:#8A6A16">★</b> 者为对国际生 Need-blind 且全额资助；灰点 = 官方零资助，按全自费预算。</p>
     </div>
     <div class="searchbox">
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><circle cx="7" cy="7" r="4.6"/><path d="M10.6 10.6L14 14"/></svg>
@@ -1157,13 +1159,13 @@ button{font-family:inherit;cursor:pointer}
       <div class="chips" id="tagChips"></div>
     </div>
     <div class="listmeta">
-      <span id="resultCount">共 87 所</span>
+      <span id="resultCount">共 91 所</span>
       <button id="resetBtn">重置筛选</button>
     </div>
     <div class="school-list" id="schoolList"></div>
     <details class="disclaimer">
       <summary>口径与免责说明（点击展开）</summary>
-      排名口径：文理学院用 U.S. News 2027 National Liberal Arts Colleges，综合大学用 2027 National Universities（均 2026-09 发布），“并列”为名次并列；规模与排名属两类榜单，不可横向比较。★ = 对国际生 Need-blind 且全额；「按需全奖」= Need-aware 但满足 100% 需求；「无按需·窄奖可争」= 不提供 need-based 但仍有少量 merit 通道可争取；「官方零资助」= 官方明确国际生无资格获得任何大学资助（含 merit），按全自费预算。未标注≠无资助，以官网为准。📊 获奖统计（比例/均奖/人数）仅收录学校官网或 US News 2024-25 有披露的学校，口径为获奖国际生，非全体国际生。<br>资助两维度：①录取看不看钱——Need-blind（盲审，申资助不影响录取）vs Need-aware（需求敏感，申资助会降低录取率）；②录取后给不给够——Full-need met（100% 满足需求）vs 部分/不承诺。<b>申请时点：need-based 资助（★及按需全奖类）一律须与入学申请同步提交（CSS Profile 等，截止≈申请截止），录取后再申基本不受理；Merit 奖学金多数随申请自动考虑，少数大额项目（范德堡/华大圣路易斯/杜克/埃默里/UVA/UNC/俄亥俄州立等）需单独申请或高中校方提名。</b><br>生物强项分三档（研究型 / 临床·医工 / 生态·海洋）为编辑判断，依据专业布局、科研平台与升学走向，非官方排名；一校可占多档。<br>夏校口径（2026-11 核实官网）：<b>零费用</b>＝所有录取者免学费食宿，免费对国际生一视同仁，但多数免费项目本身不收国际生——国际生可申的免费项仅 RSI（走参与国提名通道）、TASS（国际生仅 10 年级可申）、NDLS（需提交语言成绩）。<b>按需全奖</b>＝按需资助最高覆盖 100%，YYGS/SSP/Mathcamp/SUMaC/PROMYS 五项对国际生开放且同等评审；PROMYS 资助个案审核、不保证全额，已单独标注。公民/绿卡专属：MITES、WTP、Clark、SAMS、LEDA、PSJP、Simons；SSRP/BSSP/MSK/JAX 需美国工作资格＋当地通勤，国际生实际不可申。营地/站点每年可能变动，报名前请核对官网当年信息。
+      排名口径：文理学院用 U.S. News 2027 National Liberal Arts Colleges，综合大学用 2027 National Universities（均 2026-09 发布），“并列”为名次并列；规模与排名属两类榜单，不可横向比较。加拿大四校采用 QS 2026 世界大学排名（麦吉尔 27＝加拿大第 1、多伦多 29、UBC 40、阿尔伯塔 =94），与 U.S. News 美国榜单分属不同体系，同图仅作参考。★ = 对国际生 Need-blind 且全额；「按需全奖」= Need-aware 但满足 100% 需求；「无按需·窄奖可争」= 不提供 need-based 但仍有少量 merit 通道可争取；「官方零资助」= 官方明确国际生无资格获得任何大学资助（含 merit），按全自费预算。未标注≠无资助，以官网为准。📊 获奖统计（比例/均奖/人数）仅收录学校官网或 US News 2024-25 有披露的学校，口径为获奖国际生，非全体国际生。<br>资助两维度：①录取看不看钱——Need-blind（盲审，申资助不影响录取）vs Need-aware（需求敏感，申资助会降低录取率）；②录取后给不给够——Full-need met（100% 满足需求）vs 部分/不承诺。<b>申请时点：need-based 资助（★及按需全奖类）一律须与入学申请同步提交（CSS Profile 等，截止≈申请截止），录取后再申基本不受理；Merit 奖学金多数随申请自动考虑，少数大额项目（范德堡/华大圣路易斯/杜克/埃默里/UVA/UNC/俄亥俄州立等）需单独申请或高中校方提名。</b><br>生物强项分三档（研究型 / 临床·医工 / 生态·海洋）为编辑判断，依据专业布局、科研平台与升学走向，非官方排名；一校可占多档。<br>夏校口径（2026-11 核实官网）：<b>零费用</b>＝所有录取者免学费食宿，免费对国际生一视同仁，但多数免费项目本身不收国际生——国际生可申的免费项仅 RSI（走参与国提名通道）、TASS（国际生仅 10 年级可申）、NDLS（需提交语言成绩）。<b>按需全奖</b>＝按需资助最高覆盖 100%，YYGS/SSP/Mathcamp/SUMaC/PROMYS 五项对国际生开放且同等评审；PROMYS 资助个案审核、不保证全额，已单独标注。公民/绿卡专属：MITES、WTP、Clark、SAMS、LEDA、PSJP、Simons；SSRP/BSSP/MSK/JAX 需美国工作资格＋当地通勤，国际生实际不可申。营地/站点每年可能变动，报名前请核对官网当年信息。
     </details>
   </aside>
 
@@ -1171,13 +1173,13 @@ button{font-family:inherit;cursor:pointer}
     <div id="map"></div>
     <div class="map-head">
       <div class="map-title">
-        <b>87 所 · 36 文理 + 51 综合 · 20 夏校站点（国际生可申 9）</b>
+        <b>91 所 · 36 文理 + 51 综合 + 4 加拿大 · 20 夏校站点（国际生可申 9）</b>
         <span>数字＝各自榜单排名</span>
       </div>
       <div class="legend" id="legend"></div>
     </div>
     <div class="map-actions">
-      <button class="ghost-btn" id="fitBtn">回到全美视图</button>
+      <button class="ghost-btn" id="fitBtn">回到全图视图</button>
     </div>
     <button class="list-toggle" id="listToggle">学校列表</button>
     <div class="compare-bar" id="compareBar">
@@ -1218,7 +1220,11 @@ const REGIONS = {
   nj:{name:"新泽西·特区",color:"var(--nj)",hex:"#6C5D93"},
   mw:{name:"中西部",color:"var(--mw)",hex:"#BC8639"},
   so:{name:"南部",color:"var(--so)",hex:"#8B4360"},
-  we:{name:"西部",color:"var(--we)",hex:"#386A93"}
+  we:{name:"西部",color:"var(--we)",hex:"#386A93"},
+  "ca-on":{name:"安大略",color:"var(--ca)",hex:"#B3402F"},
+  "ca-qc":{name:"魁北克",color:"var(--ca)",hex:"#B85B8A"},
+  "ca-bc":{name:"不列颠哥伦比亚",color:"var(--ca)",hex:"#3D9BB5"},
+  "ca-ab":{name:"阿尔伯塔",color:"var(--ca)",hex:"#46508C"}
 };
 
 const SCHOOLS = [
@@ -2080,7 +2086,35 @@ highlights:["公立大校中的计算机/CS 神校，西雅图科技业（亚马
 "国际生 CS 等热门专业录取竞争激烈，建议备选专业策略。"],
 majors:["计算机科学","工程","生物学","护理","经济学","环境科学","海洋学","公共卫生"],
 area:"位于西雅图联合湖区，微软、亚马逊总部都会区；雨水多但夏季宜人。",
-fit:"适合目标 CS/进入西雅图科技业、能接受阴雨天气的学生。"}
+fit:"适合目标 CS/进入西雅图科技业、能接受阴雨天气的学生。"},
+
+{id:"toronto",type:"u",zh:"多伦多大学",en:"University of Toronto",city:"Toronto",state:"安大略省",stateCode:"ON",country:"ca",region:"ca-on",lat:43.6629,lng:-79.3957,rank:29,tie:false,caRank:2,size:74000,site:"https://www.utoronto.ca",
+tags:["理工·工程","医学预科","城市资源","商科·经济"],
+highlights:["加拿大规模最大、经费最高的大学，三个校区（St. George / Mississauga / Scarborough），主校区位于多伦多市中心。","医学、工程、计算机与商科全面强势，Rotman 商学院与人工智能向量研究院（Vector Institute）加持 CS 方向。","实行「校区＋学院」双重选择（Trinity、Victoria 等七个学院），本科竞争与淘汰强度高于一般加拿大高校。","国际学费约 CAD 62,000/年（2026-27），不提供国际生 need-based，主要靠 merit 奖学金通道。"],
+majors:["计算机科学","工程","商科（Rotman）","生命科学","医学预科","数学与统计","经济学","心理学"],
+area:"St. George 主校区嵌入多伦多市中心，南接安大略湖，与金融区、大学医院网络（UHN）及创业街区为邻；生活成本加拿大最高档。",
+fit:"适合目标加拿大顶级研究型大学、能适应大体量竞争环境的学生。"},
+
+{id:"mcgill",type:"u",zh:"麦吉尔大学",en:"McGill University",city:"Montréal",state:"魁北克省",stateCode:"QC",country:"ca",region:"ca-qc",lat:45.5048,lng:-73.5772,rank:27,tie:false,caRank:1,size:32000,site:"https://www.mcgill.ca",
+tags:["医学预科","理工·工程","城市资源","写作·传媒"],
+highlights:["QS 2026 加拿大第 1、世界第 27；医博类常年榜首，医学、法学、音乐与基础学科顶尖。","录取看硬核学术成绩（课程体系换算＋分数敏感），「综合素质」权重低，被称为加拿大最难录取之一。","教学语言全英语，身处法语区蒙特利尔——毕业即握英法双语环境履历。","学费为加拿大名校最低档（魁省政策，约 CAD 30,000–45,000/年），生活成本也低于多伦多/温哥华。"],
+majors:["医学预科","生物","工程","计算机科学","法学预科","经济学","心理学","音乐"],
+area:"市中心校区位于皇家山南麓、蒙特利尔市中心，地铁直达；冬季寒冷漫长，文化设施与餐饮丰富、性价比极高。",
+fit:"适合分数硬核、目标医工/基础学科、希望控制总花费的学生。"},
+
+{id:"ubc",type:"u",zh:"不列颠哥伦比亚大学",en:"University of British Columbia",city:"Vancouver",state:"不列颠哥伦比亚省",stateCode:"BC",country:"ca",region:"ca-bc",lat:49.2606,lng:-123.2460,rank:40,tie:false,caRank:3,size:58000,site:"https://www.ubc.ca",
+tags:["理工·工程","商科·经济","环境·户外","城市资源"],
+highlights:["加拿大西部学术旗舰，温哥华 Point Grey 主校区临海，Sauder 商学院与 CS 强。","录取按高中课程体系换算均分，商科/CS 等热门方向竞争激烈。","国际生有 IMES 大额 merit（CAD 20,000/年，自动考虑）与极少量 need-based 全奖（Karen McKellin 奖）。","校园自然环境世界级：海洋、森林、滑雪资源步行/短途可达。"],
+majors:["计算机科学","商科（Sauder）","工程","环境科学","海洋学","心理学","经济学","国际关系"],
+area:"Point Grey 半岛上，西临太平洋、北望雪山，距温哥华市中心约 20 分钟车程；冬季多雨不冷，华人社区成熟。",
+fit:"适合看重自然环境＋城市便利、目标 CS/商科/环境方向的学生。"},
+
+{id:"alberta",type:"u",zh:"阿尔伯塔大学",en:"University of Alberta",city:"Edmonton",state:"阿尔伯塔省",stateCode:"AB",country:"ca",region:"ca-ab",lat:53.5232,lng:-113.5263,rank:94,tie:true,caRank:4,size:35000,site:"https://www.ualberta.ca",
+tags:["理工·工程","医学预科","环境·户外","小镇静谧"],
+highlights:["QS 2026 世界第 94、加拿大第 4；工程（化工/土木/石油）、CS 与 AI 突出，Amii（阿尔伯塔机器智能研究所）为 AlphaGo 系列成果诞生地之一。","四校中录取门槛最友好，学费＋生活成本合计最低；阿省省提名移民政策对毕业生友好。","入学奖学金额度有限（约 CAD 3,000–9,000），按全自费做预算。","冬季严寒（-30°C 常见），校园位于河谷地带，景致开阔。"],
+majors:["计算机科学","工程（化工/土木/石油）","人工智能","医学预科","环境科学","经济学","数学","护理"],
+area:"位于埃德蒙顿市中心北萨斯喀彻温河谷北侧，市内轻轨直达；冬季漫长寒冷，夏季日照极长。",
+fit:"适合预算敏感、目标工程/AI、能接受寒冷气候的学生。"}
 ];
 
 /* ---------- state ---------- */
@@ -2195,7 +2229,11 @@ const AID_U = {
   ucsb:{t:"zero",n:"UC 系统口径一致：国际生无按需与校内资助，需自筹全额（约 $80,000/年）。"},
   umd:{t:"none",n:"公立口径：国际生无按需资助，仅有少量 merit，需自筹全额。"},
   rochester:{t:"partial",n:"官网明示国际生可申请 need-based，但名额与额度有限，非100%需求保证；另有大额 merit（如国际学生专项奖）需单独申请。"},
-  uwashington:{t:"zero",n:"公立口径：国际生无按需资助资格，Purple & Gold 等校级 merit 原则上不向国际新生开放——按官方口径视为零资助，需自筹全额（约 $65,000/年）。"}
+  uwashington:{t:"zero",n:"公立口径：国际生无按需资助资格，Purple & Gold 等校级 merit 原则上不向国际新生开放——按官方口径视为零资助，需自筹全额（约 $65,000/年）。"},
+  toronto:{t:"merit",n:"国际生无 need-based 资格（仅公民/PR/难民）；最大通道是 Lester B. Pearson 国际奖学金（四年全奖、每年约 37 人，须高中校长提名）与自动考虑的入学奖学金（约 $2,000–$10,000）。2026-27 国际学费约 CAD 62,000/年。"},
+  mcgill:{t:"merit",n:"国际新生以 merit 为主：Major Entrance Scholarships（$3,000–$12,000/年，可续，随申请自动考虑）＋少量 in-course 资助；魁省学费政策下约 CAD 30,000–45,000/年，为加拿大名校最低档。"},
+  ubc:{t:"merit",n:"IMES 国际生大额 merit（CAD 20,000/年，自动考虑顶尖国际新生）；另有 Karen McKellin 国际领袖奖按需求覆盖全额（极少量名额，需单独申请）。国际学费约 CAD 50,000–62,000/年。"},
+  alberta:{t:"partial",n:"入学奖学金约 CAD 3,000–9,000（首年/一次性）及多项院系 merit，额度有限、无 need-based；学费＋生活总预算四校中最低。"}
 };
 /* 资助申请时点：sync=须与入学申请同步提交（need-based 默认） auto=随申请自动考虑 sep=need随申请同步+大额merit需单独申请/提名 na=无可申 */
 const AID_W = {
@@ -2459,7 +2497,8 @@ const TAGS = [
 const typeChips = document.getElementById("typeChips");
 [
   {k:"lac", label:"文理学院 "+SCHOOLS.filter(s=>s.type==="lac").length},
-  {k:"u", label:"综合大学 "+SCHOOLS.filter(s=>s.type==="u").length}
+  {k:"u", label:"综合大学 "+SCHOOLS.filter(s=>s.type==="u" && s.country!=="ca").length},
+  {k:"ca", label:"加拿大 "+SCHOOLS.filter(s=>s.country==="ca").length}
 ].forEach(o=>{
   const b = document.createElement("button");
   b.className = "chip";
@@ -2604,7 +2643,8 @@ legend.appendChild(lgSumI);
 
 /* ---------- filtering ---------- */
 function matches(s){
-  if (state.type && s.type !== state.type) return false;
+  if (state.type === "ca"){ if (s.country !== "ca") return false; }
+  else if (state.type && s.type !== state.type) return false;
   if (state.bio && s.bio.indexOf(state.bio) < 0) return false;
   if (state.region && s.region !== state.region) return false;
   if (state.tag && !s.tags.includes(state.tag)) return false;
@@ -2615,7 +2655,7 @@ function matches(s){
   if (state.aid === "none" && s.aid.t !== "none") return false;
   if (state.aid === "zero" && s.aid.t !== "zero") return false;
   if (state.q){
-    const hay = (s.zh+" "+s.en+" "+s.city+" "+s.state+" "+(s.type==="u"?"综合大学":"文理学院")+" "+s.majors.join(" ")+" "+s.tags.join(" ")+" "+
+    const hay = (s.zh+" "+s.en+" "+s.city+" "+s.state+" "+(s.type==="u"?"综合大学":"文理学院")+(s.country==="ca"?" 加拿大 QS Top100":"")+" "+s.majors.join(" ")+" "+s.tags.join(" ")+" "+
       s.bio.map(k=>BIO_TIER[k].label).join(" ")+" "+
       (AID_LABEL[s.aid.t]||"")+" "+s.aid.n).toLowerCase();
     if (!hay.includes(state.q.toLowerCase())) return false;
@@ -2675,7 +2715,7 @@ SCHOOLS.forEach(s=>{
   const m = L.marker([s.lat,s.lng],{
     icon: L.divIcon({
       className:"pin-wrap",
-      html:'<div class="pin'+(s.type==="u"?" uni":"")+'" style="--c:'+REGIONS[s.region].hex+'">'+s.rank+'</div>'+
+      html:'<div class="pin'+(s.type==="u"?" uni":"")+(s.aid.t==="zero"?" pin-zero":"")+'" style="--c:'+REGIONS[s.region].hex+'">'+s.rank+'</div>'+
            (s.aid.t==="blind" ? '<div class="pin-star">★</div>' : '')+
            (s.bio.length ? '<div class="pin-bio">'+s.bio.map(k=>'<i style="background:'+BIO_TIER[k].hex+'"></i>').join("")+'</div>' : ''),
       iconSize:[30,30], iconAnchor:[15,15]
@@ -2729,13 +2769,14 @@ function render(){
   listEl.innerHTML = "";
   let lastType = null;
   visible.forEach(s=>{
-    if (!state.type && s.type !== lastType){
+    const grp = s.country==="ca" ? "ca" : s.type;
+    if (!state.type && grp !== lastType){
       const head = document.createElement("div");
       head.className = "group-head";
-      head.innerHTML = (s.type==="lac" ? "文理学院 <em>Liberal Arts</em>" : "综合大学 <em>National Universities</em>")
-        + '<span>'+visible.filter(x=>x.type===s.type).length+' 所</span>';
+      head.innerHTML = (grp==="ca" ? "加拿大大学 <em>Canada · QS 2026 Top 100</em>" : grp==="lac" ? "文理学院 <em>Liberal Arts</em>" : "综合大学 <em>National Universities</em>")
+        + '<span>'+visible.filter(x=>(x.country==="ca" ? "ca" : x.type)===grp).length+' 所</span>';
       listEl.appendChild(head);
-      lastType = s.type;
+      lastType = grp;
     }
     const b = document.createElement("button");
     b.className = "item" + (state.selected===s.id ? " active":"");
@@ -2829,6 +2870,7 @@ function cdsBlock(id){
   '</div>';
 }
 function rankText(s){
+  if (s.country==="ca") return "QS 2026 世界第 "+s.rank+" 名"+(s.tie?"（并列）":"")+" · 加拿大第 "+s.caRank+" 名";
   return "U.S. News 2027 · "+(s.type==="u"?"综合大学":"文理学院")+"第 "+s.rank+" 名"+(s.tie?"（并列）":"");
 }
 function selectSchool(id, fly){
@@ -3008,7 +3050,7 @@ function openModal(){
   const list = state.compare.map(id=>SCHOOLS.find(s=>s.id===id));
   const rows = [
     ["类型", list.map(s=> s.type==="u" ? "综合大学" : "文理学院")],
-    ["排名", list.map(s=>"第 "+s.rank+" 名"+(s.tie?"（并列）":""))],
+    ["排名", list.map(s=> s.country==="ca" ? "QS 2026 世界第 "+s.rank+" 名 · 加拿大第 "+s.caRank : "第 "+s.rank+" 名"+(s.tie?"（并列）":""))],
     ["位置", list.map(s=>s.city+" · "+s.state)],
     ["规模", list.map(s=>"约 "+s.size.toLocaleString()+" 人")],
     ["国际生资助", list.map(s=> s.aid.t
