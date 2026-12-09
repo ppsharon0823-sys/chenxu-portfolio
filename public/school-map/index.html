@@ -681,6 +681,25 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .cds-chip .cds-v{font-size:11.5px;color:#E8E2D6;text-align:right;font-weight:600}
 .cds-line{margin-top:10px;font-size:11.5px;line-height:1.7;color:#CFC8BC;padding:8px 10px;border-left:2px solid #C9A227;background:rgba(201,162,39,.07);border-radius:0 8px 8px 0}
 .cds-line b{color:#C9A227;margin-right:8px;font-size:10.5px;letter-spacing:.08em}
+/* ===== 2026 届中国学生录取画像（浅色主题） ===== */
+.sec.a26 .cds-funnel{margin:2px 0 10px}
+.sec.a26 .cds-fnum{background:#fff;border-color:var(--line)}
+.sec.a26 .cds-fnum b{color:var(--ink)}
+.sec.a26 .cds-fnum span{color:var(--faint)}
+.sec.a26 .cds-farrow{color:#B9A889}
+.sec.a26 .cds-fyield{color:var(--faint)}
+.sec.a26 .cds-fyield b{color:#8A6A16}
+.sec.a26 .cds-chip{background:#fff;border-color:var(--line)}
+.sec.a26 .cds-chip .cds-k{color:var(--faint)}
+.sec.a26 .cds-chip .cds-v{color:var(--ink)}
+.sec.a26 .cds-line{margin-top:10px;background:#FBF6EA;border-left-color:#D9C39A;color:#6A5B3F}
+.sec.a26 .cds-line b{color:#9A7E4C}
+.a26-case{margin-top:12px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.a26-case>b{display:block;font-size:12px;letter-spacing:.03em;color:var(--ink);margin-bottom:2px}
+.a26-case>span{display:block;font-size:10.5px;color:#8A6A16;margin-bottom:8px;letter-spacing:.02em}
+.a26-case p{margin:0 0 6px;font-size:11.5px;line-height:1.75;color:#3A3D42;font-weight:300}
+.a26-case p:last-child{margin-bottom:0}
+.a26-src{margin:10px 0 0;font-size:10px;color:var(--faint);letter-spacing:.03em}
 </style>
 <style>
 :root{
@@ -2849,6 +2868,39 @@ amherst:{applied:"15,818",admitted:"≈1,175",rate:"7.4%",enroll:"≈505",yield:
 notredame:{applied:"35,401",admitted:"≈3,186",rate:"9.0%",enroll:"≈2,050",yield:"",note:"REA 早申；2024 Pathways 计划后对国际生 need-blind，体育强校"},
 wlu:{applied:"8,963",admitted:"1,214",rate:"13.5%",enroll:"499",yield:"41.1%",women:"53.9%",intl:"9.0%",sat:"1430–1530",top10:"85.3%",aidPct:"58.3%",aidAvg:"$80,346",aidNote:"国际生平均资助 $90,617"}
 };
+/* 2025-2026 申请季 · 中国学生录取画像（斯坦福，来源：公众号「我是Jam爸爸」） */
+const ADMIT26 = {
+stanford:{
+  total:"70", domestic:"40", overseas:"30",
+  chips:[["REA · 国内高中","18"],["RD · 国内高中","22"],["REA · 海外高中","12"],["RD · 海外高中","18"],
+         ["全校录取（2025 届）","2,067 人"],["整体录取率","≈3.61%"],["中国学生占比","≈2.42%"],["每届中国籍在读","≈32 人"]],
+  diversity:["对生物热爱到极致的女生","热爱国际交流、学术非顶尖的男生","文理体艺全面发展的理工科学霸","艺术、文学与科技融合型牛娃","在实践中找到热爱的理工科女生","略带「反叛」性格的美高牛娃","兼握奥赛大奖与体育特长的顶尖女生"],
+  caseName:"杜同学 · 成都外国语学校 AP 课程",
+  caseMeta:"女生 · RD 录取 · 人类生物学（交叉专业）",
+  caseRows:["成外时隔 4 年再获斯坦福录取；另获莱斯、北卡教堂山等名校录取。",
+            "竞赛：USABO 金奖 · BBO 金奖 · iGEM 金奖；丘成桐中学生物中国赛区一等奖 + 全球总决赛优胜（细胞生物学方向，西南地区唯一）。",
+            "科研：高一起入选英才计划（优秀学员），进入四川大学实验室开展抗生素相关研究。",
+            "其他：USAP 2022 学术五项全能团队全国第 5；青少年科创大赛；校内学习进步奖、学校领袖奖学金。"],
+  source:"数据与案例来源：公众号「我是Jam爸爸」《今年美本录取的中国学生画像》"
+}
+};
+function admit26Block(id){
+  const d = ADMIT26[id];
+  if(!d) return "";
+  return '<div class="sec a26"><h3><b>26届</b>2026 届中国学生录取画像</h3>'+
+    '<div class="cds-funnel">'+
+      '<div class="cds-fnum"><b>'+d.total+'</b><span>中国学生录取</span></div><div class="cds-farrow">→</div>'+
+      '<div class="cds-fnum"><b>'+d.domestic+'</b><span>国内高中</span></div><div class="cds-farrow">→</div>'+
+      '<div class="cds-fnum"><b>'+d.overseas+'</b><span>海外高中</span></div>'+
+      '<div class="cds-fyield">较上届 +15<b>近 6 年新高</b></div>'+
+    '</div>'+
+    '<div class="cds-grid">'+d.chips.map(c=>'<div class="cds-chip"><span class="cds-k">'+c[0]+'</span><span class="cds-v">'+c[1]+'</span></div>').join("")+'</div>'+
+    '<div class="cds-line"><b>画像</b>录取者类型多元：'+d.diversity.join("；")+'。热爱且专注才是最好的申请规划。</div>'+
+    '<div class="a26-case"><b>案例 ① · '+d.caseName+'</b><span>'+d.caseMeta+'</span>'+
+      d.caseRows.map(r=>'<p>'+r+'</p>').join("")+'</div>'+
+    '<p class="a26-src">'+d.source+'</p>'+
+  '</div>';
+}
 function cdsBlock(id){
   const d = NEEDBLIND_CDS[id];
   if(!d) return "";
@@ -2902,6 +2954,7 @@ function selectSchool(id, fly){
      '<div class="sec"><h3><b>01</b>学校特色</h3>'+
        s.highlights.map(h=>'<div class="hl"><i style="background:'+REGIONS[s.region].hex+'"></i><p>'+h+'</p></div>').join("")+
      '</div>'+
+     admit26Block(s.id)+
      '<div class="sec"><h3><b>02</b>核心专业</h3><div class="majors">'+
        s.majors.map(m=>'<span class="major">'+m+'</span>').join("")+
      '</div>'+
