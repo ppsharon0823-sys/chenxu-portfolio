@@ -84,10 +84,26 @@ nav .lang{margin-left:auto;display:flex;gap:8px}
 #map .amap-maps{background:#0c121c}
 #map .amap-layer-tile,
 #map .amap-layer-overlay{filter:brightness(.45) saturate(.6) contrast(1.12)}
+html,body{overflow-x:hidden}
+/* ===== 移动端适配（2026-12-09）===== */
+@media(max-width:600px){
+  nav{padding:12px 12px}
+  nav h1{font-size:16px}
+  .wrap{padding:12px 14px}
+  .intro,.panel{padding:14px}
+  .path-grid{grid-template-columns:1fr}
+  .path span{overflow-wrap:anywhere}
+  .foot li{overflow-wrap:anywhere}
+  #map{height:56vh;min-height:360px}
+  .list{max-height:46vh}
+  .layout{display:flex;flex-direction:column}
+  .layout #map{order:-1}
+  a.global-hub{top:8px!important;right:8px!important;padding:5px 10px!important;font-size:11px!important}
+}
 </style>
 </head>
 <body>
-<a href="/global-map/" title="全球择校 · 返回总入口" style="position:fixed;top:12px;right:12px;z-index:99999;display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.94);border:1px solid rgba(0,0,0,.14);border-radius:999px;padding:7px 14px;font-size:12.5px;line-height:1;color:#3a3a3a;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.16);font-family:'Noto Sans SC',system-ui,sans-serif;">&#127760; 全球择校</a>
+<a href="/global-map/" title="全球择校 · 返回总入口" class="global-hub" style="position:fixed;top:12px;right:12px;z-index:99999;display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.94);border:1px solid rgba(0,0,0,.14);border-radius:999px;padding:7px 14px;font-size:12.5px;line-height:1;color:#3a3a3a;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.16);font-family:'Noto Sans SC',system-ui,sans-serif;">&#127760; 全球择校</a>
 
 <nav>
   <div>
