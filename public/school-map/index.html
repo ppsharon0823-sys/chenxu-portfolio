@@ -710,6 +710,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .a26-case p{margin:0 0 6px;font-size:11.5px;line-height:1.75;color:#3A3D42;font-weight:300}
 .a26-case p:last-child{margin-bottom:0}
 .a26-src{margin:10px 0 0;font-size:10px;color:var(--faint);letter-spacing:.03em}
+/* ===== 2026-27 早申快报（绿色强调，区别于全周期画像）===== */
+.sec.a27 h3 b{color:#3F7A52}
+.sec.a27 .cds-fnum{background:#F4F9F5;border-color:#CFE3D4}
+.sec.a27 .cds-farrow{color:#9CC3A6}
+.sec.a27 .cds-line{background:#F1F8F3;border-left-color:#9CC3A6;color:#3E5A47}
+.sec.a27 .cds-line b{color:#3F7A52}
 </style>
 <style>
 :root{
@@ -2991,6 +2997,145 @@ northwestern:{
   source:"公众号「我是Jam爸爸」西北大学录取中国学生画像"
 }
 };
+
+/* ===== 2026-27 申请季 · 早申快报（数据来源：公众号「我是Jam爸爸」2026-12-12 早申放榜统计）===== */
+const ADMIT27={
+  stanford:{
+    round:"REA 早申",
+    total:"42",domestic:"24",intlHs:"18",
+    yieldNote:'去年 29 · <b style="color:#C0392B">+44.8%</b>',
+    chips:[
+      ["上海","6 枚（WLSA×2 / 世外×2 均校史）"],
+      ["北京","4 枚（人大附ICC×2 创校史）"],
+      ["广深","4 枚（深国交×3 罕见批量）"],
+      ["江苏","3 枚（南外普高连续5年）"],
+      ["其他国内","7 枚"],
+      ["海外高中","18 枚"],
+      ["校史首录","协和万源 / 狄邦 / 巴蜀 / 济外"]
+    ],
+    line:"恢复标化+保留传承录取，同时扩大经济援助覆盖；偏好「在某一领域热爱且专注」的学生。",
+    source:"公众号「我是Jam爸爸」2026-12-12 早申放榜统计"
+  },
+  caltech:{
+    round:"EA 早申",
+    total:"6",domestic:"3",intlHs:"3",
+    yieldNote:'去年 6 · 持平',
+    chips:[
+      ["全校录取","428 / 11,404（3.75%）"],
+      ["北京","1 枚（十一学校）"],
+      ["上海","1 枚（上中国际部）"],
+      ["广深","1 枚（碧桂园 校史首枚·生物）"],
+      ["海外高中","3 枚"],
+      ["入读规模","中国籍每届约 8 人"]
+    ],
+    line:"国际生录取比例仅 8-10%，女生优势明显；对国内高中背景无明显偏好，随机性高。",
+    source:"公众号「我是Jam爸爸」2026-12-12 早申放榜统计"
+  },
+  jhu:{
+    round:"ED1",
+    total:"28",domestic:"21",intlHs:"7",
+    yieldNote:'去年 21 · <b style="color:#C0392B">+33.3%</b>',
+    chips:[
+      ["上海","9 枚（回升明显）"],
+      ["北京","5 枚"],
+      ["广深","4 枚"],
+      ["江苏","2 枚"],
+      ["其他国内","1 枚（成都树德）"],
+      ["海外高中","7 枚"],
+      ["ED1 录取率","约 20%（ED2 约 10%）"],
+      ["标化","SAT 25%档 1510 / 均分 1540"]
+    ],
+    line:"ED1 缩水两年后回升，ED2/RD 机会或明显增长；生物统计、公共卫生全美第 1。",
+    source:"公众号「我是Jam爸爸」2026-12-12 早申放榜统计"
+  },
+  uva:{
+    round:"ED 早申",
+    total:"22",domestic:"20",intlHs:"2",
+    yieldNote:'去年 29 · <b style="color:#2E6E4E">-24.1%</b>',
+    chips:[
+      ["北京","9 枚"],
+      ["上海","4 枚"],
+      ["广深","2 枚"],
+      ["江苏","1 枚（常州高中）"],
+      ["其他国内","4 枚（效实/济外/树德×2）"],
+      ["海外高中","2 枚"],
+      ["学费","州外 $57,470/年"],
+      ["优势","法学院 T14 · 人文社科"]
+    ],
+    line:"公立常春藤，连续三年录取集中京沪，京外地区减少 4 枚；RD 阶段将于 3 月放榜。",
+    source:"公众号「我是Jam爸爸」2026-12-12 早申放榜统计"
+  },
+  usc:{
+    round:"ED 早申（首年全面开放）",
+    total:"163",domestic:"143",intlHs:"20",
+    yieldNote:'去年 13（仅商学院 ED）· 首年全面开放',
+    chips:[
+      ["上海","60 枚（占约 40%，平和×12）"],
+      ["北京","31 枚（十一×6 · 80中×4）"],
+      ["广深","20 枚（华附国际×6）"],
+      ["江苏","14 枚"],
+      ["其他国内","18 枚（成都4 · 西安3）"],
+      ["海外高中","20 枚"],
+      ["去年 EA","约 4.2 万申请 · 录取率 8.33%"],
+      ["中国学生","约 6,500 人（含研院）"]
+    ],
+    line:"首年全面开放 ED 即录 163 人（Defer 大量高分学生），预计 EA/RD 录取大幅缩水。电影学院、新闻与传播全美第 1。",
+    source:"公众号「我是Jam爸爸」2026-12-12 早申放榜统计"
+  },
+  uf:{
+    round:"ED 早申（首年开放）",
+    total:"25",domestic:"23",intlHs:"2",
+    yieldNote:'去年无 ED · EA 录 169 名',
+    chips:[
+      ["北京","7 枚"],
+      ["江苏","4 枚"],
+      ["其他国内","8 枚（济外国际×3）"],
+      ["上海","2 枚"],
+      ["广深","2 枚（华附国际×2）"],
+      ["海外高中","2 枚"],
+      ["去年 EA","169 名（国内 145）"],
+      ["定位","公立常春藤 · AAU 成员"]
+    ],
+    line:"首年 ED 录取量不大，或进一步压缩 EA；工程、新闻与广告学强势，入学人数全美 TOP3。",
+    source:"公众号「我是Jam爸爸」2026-12-12 早申放榜统计"
+  },
+  rice:{
+    round:"ED1",
+    total:"16",domestic:"14",intlHs:"2",
+    yieldNote:'去年 19 · <b style="color:#2E6E4E">-15.8%</b> · 较2025年 -65%',
+    chips:[
+      ["上海","7 枚"],
+      ["江苏","4 枚（南外普高×3 连续5年）"],
+      ["北京","2 枚（十一 · 101中学）"],
+      ["广深","1 枚（贝赛思蛇口）"],
+      ["其他国内","0 枚"],
+      ["海外高中","2 枚"],
+      ["ED1 录取率","约 13.2%"],
+      ["ED2","录取率约 6% · 去年录 14 名"]
+    ],
+    line:"连续缩招：2025 年 46 名→今年 16 名；ED2 去年仍录 14 名中国学生，来不及 ED1 可转 ED2。工程/建筑顶尖，师生比 1:7。",
+    source:"公众号「我是Jam爸爸」2026-12-13 早申放榜统计"
+  }
+};
+function admit27Block(id){
+  const d=ADMIT27[id];
+  if(!d) return "";
+  let html='<div class="sec a26 a27"><h3><b>早申</b>2026-27 申请季 · '+d.round+' · 中国学生录取快报</h3>';
+  html+='<div class="cds-funnel">'+
+    '<div class="cds-fnum"><b>'+d.total+'</b><span>中国学生录取</span></div>'+
+    '<div class="cds-farrow">→</div>'+
+    '<div class="cds-fnum"><b>'+d.domestic+'</b><span>国内高中</span></div>'+
+    '<div class="cds-farrow">→</div>'+
+    '<div class="cds-fnum"><b>'+d.intlHs+'</b><span>海外高中</span></div>';
+  if(d.yieldNote) html+='<div class="cds-fyield">'+d.yieldNote+'</div>';
+  html+='</div>';
+  if(d.chips&&d.chips.length)
+    html+='<div class="cds-grid">'+d.chips.map(c=>'<div class="cds-chip"><span class="cds-k">'+c[0]+'</span><span class="cds-v">'+c[1]+'</span></div>').join("")+'</div>';
+  if(d.line) html+='<div class="cds-line"><b>看点</b>'+d.line+'</div>';
+  if(d.source) html+='<p class="a26-src">数据来源：'+d.source+'</p>';
+  html+='</div>';
+  return html;
+}
 function admit26Block(id){
   const d = ADMIT26[id];
   if(!d) return "";
@@ -3069,6 +3214,7 @@ function selectSchool(id, fly){
      '<div class="sec"><h3><b>01</b>学校特色</h3>'+
        s.highlights.map(h=>'<div class="hl"><i style="background:'+REGIONS[s.region].hex+'"></i><p>'+h+'</p></div>').join("")+
      '</div>'+
+     admit27Block(s.id)+
      admit26Block(s.id)+
      '<div class="sec"><h3><b>02</b>核心专业</h3><div class="majors">'+
        s.majors.map(m=>'<span class="major">'+m+'</span>').join("")+
