@@ -21,8 +21,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 button{font-family:inherit;color:inherit;background:none;border:none;cursor:pointer}
 a{color:#8fd7ff;text-decoration:none}
 a:hover{text-decoration:underline}
-#map{position:absolute;inset:0;background:
-  radial-gradient(1200px 700px at 70% 10%,#14293d 0%,#0a121b 55%,#070b10 100%)}
+#map{position:absolute;inset:0;background:#eae8e2}
 .maplibregl-canvas{outline:none}
 .maplibregl-ctrl-group{background:rgba(13,19,27,.86)!important;border:1px solid var(--line)!important;
   box-shadow:var(--shadow)!important;backdrop-filter:blur(10px)}
@@ -258,7 +257,7 @@ body.rail-off #railHandle{display:grid}
   --shadow:0 10px 34px rgba(127,22,32,.16);
 }
 /* ---- 深色地图底：高德栅格反相 ---- */
-#map .maplibregl-canvas-container{filter:invert(0.9) hue-rotate(180deg) saturate(0.32) brightness(0.94) contrast(1.02)}
+#map .maplibregl-canvas-container{filter:none /* 浅色底图：与商业选址分析同款高德样式 */}
 .maplibregl-ctrl-attrib{background:rgba(24,17,18,.8)!important;color:#9c8d90}
 .maplibregl-ctrl-attrib a{color:#FBEAEC}
 /* ---- 取消图钉图例 ---- */
