@@ -289,7 +289,7 @@ body.rail-off #railHandle{display:grid}
       <button class="chip" data-tier="S" style="--cc:#ffc857">S 地标</button>
       <button class="chip" data-tier="A" style="--cc:#49d6ea">A 经典</button>
       <button class="chip" data-tier="B" style="--cc:#b39bff">B 精选</button>
-      <button class="chip" id="chipWorks" style="--cc:#ff6b9d">设计师作品</button>
+      <button class="chip" id="chipWorks" style="--cc:#ff6b9d">天规院建筑一院作品</button>
     </div>
   </div>
   <div id="list"></div>
@@ -878,7 +878,7 @@ return maplibregl$1;
       el.className = 'pin pin--w';
       el.setAttribute('aria-label', s.name);
       el.innerHTML = '<span class="pin__beam"></span><span class="pin__label">' + esc(s.name) + '</span>' +
-        '<span class="pin__head"><span class="pin__idx">设</span></span>' +
+        '<span class="pin__head"><span class="pin__idx">院</span></span>' +
         '<span class="pin__stem"></span><span class="pin__foot"></span>';
       el.addEventListener('click', function (ev) {
         ev.stopPropagation();
@@ -920,7 +920,7 @@ return maplibregl$1;
   }
   function renderWorkDetail(i) {
     var s = WORKS[i];
-    var html = '<div class="wCard"><span class="badge">设计师作品 · PORTFOLIO</span>' +
+    var html = '<div class="wCard"><span class="badge">天规院建筑一院作品 · PORTFOLIO</span>' +
       '<h2>' + esc(s.name) + '</h2><div class="en">' + esc(s.en || '') + '</div>' +
       '<div class="role"><b>' + esc(s.role || '') + '</b>　' + esc(s.year || '') + '</div></div>';
     if (s.photo) html += '<img class="wPhoto" src="' + esc(s.photo) + '" alt="' + esc(s.name) + '">';
@@ -938,7 +938,7 @@ return maplibregl$1;
     html += '<div class="sec"><h4>参观信息</h4><div class="infoGrid">' +
       info('类型', '城市设计 / 建筑作品') + info('参观', s.visit) + info('位置', '图层坐标为作品位置') +
       '</div></div>';
-    html += '<div class="srcNote"><b>说明</b>：本条目为设计师个人作品档案 · 底图 © OpenStreetMap contributors · 渲染 MapLibre GL JS</div>';
+    html += '<div class="srcNote"><b>说明</b>：本条目为天规院建筑一院作品档案 · 底图 © OpenStreetMap contributors · 渲染 MapLibre GL JS</div>';
     html += '</div>';
     $('dScroll').innerHTML = html;
     $('dScroll').scrollTop = 0;
@@ -967,7 +967,7 @@ return maplibregl$1;
     });
     if (!shown && !(worksOn && WORKS.length)) html = '<div style="padding:18px 10px;color:var(--tx-3);font-size:12px;text-align:center">没有匹配的景点</div>';
     if (worksOn && WORKS.length) {
-      html += '<div class="wHeadRow"><b>设计师作品</b> · ' + WORKS.length + ' 项</div>';
+      html += '<div class="wHeadRow"><b>天规院建筑一院作品</b> · ' + WORKS.length + ' 项</div>';
       WORKS.forEach(function (s, i) {
         if (query) {
           var q2 = query.toLowerCase();
@@ -1073,7 +1073,7 @@ return maplibregl$1;
     if (tour.on) restartDwell();
     if (voiceOn) speak(s);
   }
-  function bearingFor(i) { return [-16, 12, -24, 9, 20, -8, 14, -20, 6, 17, -12, 10, -22, 8, 15, -18][i % 16]; }
+  function bearingFor(i) { i = (((i | 0) % 16) + 16) % 16; return [-16, 12, -24, 9, 20, -8, 14, -20, 6, 17, -12, 10, -22, 8, 15, -18][i]; }
 
   /* 相机飞行：样式/地形尚未就绪时先挂起，避免被样式加载后的相机重置打断 */
   function requestFly(s) {
