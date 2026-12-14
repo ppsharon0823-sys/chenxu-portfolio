@@ -1231,6 +1231,7 @@ button{font-family:inherit;cursor:pointer}
     </div>
     <div class="map-actions">
       <button class="ghost-btn" id="fitBtn">回到全图视图</button>
+      <button class="ghost-btn on" id="hsrBtn">🚄 高铁线路：开</button>
     </div>
     <button class="list-toggle" id="listToggle">学校列表</button>
     <div class="compare-bar" id="compareBar">
@@ -1385,11 +1386,14 @@ function buildHsr(){
 }
 buildHsr();
 const hsrBtn = document.getElementById("hsrBtn");
-hsrBtn.classList.add("on");
-hsrBtn.onclick = ()=>{
-  if (map.hasLayer(hsrLayer)){ map.removeLayer(hsrLayer); hsrBtn.classList.remove("on"); }
-  else { hsrLayer.addTo(map); hsrBtn.classList.add("on"); }
-};
+if (hsrBtn){
+  hsrBtn.classList.add("on");
+  hsrBtn.onclick = ()=>{
+    const on = map.hasLayer(hsrLayer);
+    if (on){ map.removeLayer(hsrLayer); } else { hsrLayer.addTo(map); }
+    hsrBtn.classList.toggle("on", !on);
+  };
+}
 
 const CITIES = [
   ["北京",39.90,116.40],["天津",39.13,117.20],["石家庄",38.04,114.51],["太原",37.87,112.55],
