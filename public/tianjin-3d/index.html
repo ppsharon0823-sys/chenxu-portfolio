@@ -173,24 +173,6 @@ body.detail-off #detail{transform:translateX(calc(100% + 20px));opacity:0;pointe
 .dFoot{flex:none;border-top:1px solid var(--line);padding:9px 14px;display:flex;gap:8px;align-items:center}
 .dFoot .sp{flex:1}
 
-/* ---------- 导览条 ---------- */
-#tour{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:22;
-  display:flex;align-items:center;gap:12px;padding:9px 13px;min-width:430px;max-width:min(92vw,660px)}
-#tour .tp{display:flex;gap:5px}
-.tb{width:34px;height:34px;border-radius:10px;border:1px solid var(--line-2);display:grid;place-items:center;
-  background:rgba(255,255,255,.05);transition:.16s;color:var(--tx-2)}
-.tb:hover{color:var(--tx);background:rgba(255,255,255,.11)}
-.tb.main{background:linear-gradient(135deg,#ffd27a,#ff9f43);color:#17120a;border-color:transparent;width:40px;height:40px;
-  box-shadow:0 8px 22px rgba(255,160,60,.28)}
-.tb.main:hover{filter:brightness(1.08)}
-.tb svg{width:16px;height:16px;fill:currentColor}
-#tourTxt{min-width:0;flex:1}
-#tourNow{font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#tourNow em{font-style:normal;color:var(--tx-3);font-weight:500;font-size:11px;margin-right:6px}
-#tourBar{height:3px;border-radius:2px;background:rgba(255,255,255,.12);margin-top:6px;overflow:hidden}
-#tourFill{height:100%;width:0;border-radius:2px;background:linear-gradient(90deg,#ffd27a,#ff9f43);transition:width .25s linear}
-#tourMeta{font-size:10.5px;color:var(--tx-3);margin-top:5px;display:flex;gap:8px;align-items:center}
-
 /* ---------- HUD / 图例 ---------- */
 #hud{position:absolute;right:402px;top:14px;z-index:21;display:flex;gap:6px}
 #hud .btn{background:var(--panel);backdrop-filter:blur(12px);box-shadow:var(--shadow)}
@@ -245,7 +227,6 @@ body.rail-off #railHandle{display:grid}
   #detail{width:330px}
   #hud{right:358px}
   #legend{left:318px}
-  #tour{min-width:0;width:calc(100% - 32px)}
 }
 @media (max-width:720px){
   #rail{left:0;right:0;top:auto;bottom:0;width:auto;max-height:52vh;border-radius:18px 18px 0 0}
@@ -253,7 +234,6 @@ body.rail-off #railHandle{display:grid}
   #detail{left:8px;right:8px;width:auto;top:8px;bottom:auto;max-height:74vh}
   #hud{right:12px;top:12px}
   #legend{display:none}
-  #tour{bottom:10px;left:16px;right:16px;transform:none;width:auto}
 }
 /* ---------- 设计师作品图层 ---------- */
 .pin--w{--c:#ff6b9d;--h:38px}
@@ -279,7 +259,6 @@ body.rail-off #railHandle{display:grid}
     <div class="stats">
       <div class="stat"><b id="s1">0</b><span>收录景点</span></div>
       <div class="stat"><b id="s2">0</b><span>实拍照片</span></div>
-      <div class="stat"><b id="s3">0</b><span>自动导览站</span></div>
     </div>
   </div>
   <div id="railTools">
@@ -327,19 +306,6 @@ body.rail-off #railHandle{display:grid}
   <div class="lg"><span class="b a" style="--cc:#49d6ea"></span><span>A 级 · 中</span></div>
   <div class="lg"><span class="b b" style="--cc:#b39bff"></span><span>B 级 · 最低</span></div>
   <div class="lg" style="margin-top:8px"><span class="dotc" style="--cc:#ffc857"></span><span>当前站发光</span></div>
-</div>
-
-<div id="tour" class="glass">
-  <div class="tp">
-    <button class="tb" id="tPrev" title="上一站"><svg viewBox="0 0 24 24"><path d="M18 5v14l-11-7z"/></svg></button>
-    <button class="tb main" id="tPlay" title="开始自动导览"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
-    <button class="tb" id="tNext" title="下一站"><svg viewBox="0 0 24 24"><path d="M6 5l12 7-12 7z"/></svg></button>
-  </div>
-  <div id="tourTxt">
-    <div id="tourNow"><em>自动导览</em>点击播放，按站点顺序飞行并点亮图钉</div>
-    <div id="tourBar"><div id="tourFill"></div></div>
-    <div id="tourMeta"><span id="tourCount">0 / 0</span><span>·</span><span id="tourTip">提示：滚动缩放 · 拖拽平移 · 点击图钉查看详情</span></div>
-  </div>
 </div>
 
 <div id="modal"><div id="modalBox" class="glass">
@@ -764,7 +730,6 @@ return maplibregl$1;
   var fogApplied = false;
   var pendingFly = null;
   var voiceOn = false;
-  var tour = { on: false, idx: 0, dwell: 9000, t0: 0, raf: null, timer: null };
   var HOME = { center: [117.1985, 39.1400], zoom: 11.1, pitch: 56, bearing: -14 };
 
   function esc(s) {
@@ -1055,7 +1020,7 @@ return maplibregl$1;
     return '<div><span>' + esc(k) + '</span><b>' + esc(v || '—') + '</b></div>';
   }
 
-  /* ---------------- selection & tour ---------------- */
+  /* ---------------- selection ---------------- */
   function selectStation(i, opts) {
     opts = opts || {};
     if (i < 0) i = 0; if (i >= N) i = N - 1;
@@ -1069,8 +1034,6 @@ return maplibregl$1;
     var row = $('list').querySelector('.row[data-i="' + i + '"]');
     if (row && row.scrollIntoView) row.scrollIntoView({ block: 'nearest' });
     if (opts.fly !== false) requestFly(s);
-    updateTourText();
-    if (tour.on) restartDwell();
     if (voiceOn) speak(s);
   }
   function bearingFor(i) { i = (((i | 0) % 16) + 16) % 16; return [-16, 12, -24, 9, 20, -8, 14, -20, 6, 17, -12, 10, -22, 8, 15, -18][i]; }
@@ -1086,53 +1049,6 @@ return maplibregl$1;
       center: [s.lon, s.lat], zoom: s.zoom || 15, pitch: s.pitch || 60, bearing: bearingFor(cur),
       duration: 2800, curve: 1.4, essential: false
     });
-  }
-
-  function updateTourText() {
-    var s = cur >= 0 ? ST[cur] : null;
-    $('tourNow').innerHTML = s
-      ? '<em>' + (tour.on ? '导览中' : '已选') + '</em>' + esc(s.name) + '　' + esc(s.cat || '')
-      : '<em>自动导览</em>点击播放，按站点顺序飞行并点亮图钉';
-    $('tourCount').textContent = (cur >= 0 ? cur + 1 : 0) + ' / ' + N;
-    if (!tour.on) $('tourFill').style.width = '0%';
-  }
-
-  function startTour() {
-    if (tour.on) return;
-    tour.on = true;
-    if (cur < 0) selectStation(0, { fly: true });
-    else selectStation(cur, { fly: true });
-    $('tPlay').innerHTML = '<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
-    $('tPlay').title = '暂停导览';
-    restartDwell();
-    toast('自动导览开始 · 共 ' + N + ' 站');
-  }
-  function pauseTour() {
-    tour.on = false;
-    clearTimeout(tour.timer);
-    cancelAnimationFrame(tour.raf);
-    $('tPlay').innerHTML = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
-    $('tPlay').title = '开始自动导览';
-    $('tourFill').style.width = '0%';
-    updateTourText();
-    toast('导览已暂停');
-  }
-  function restartDwell() {
-    clearTimeout(tour.timer);
-    cancelAnimationFrame(tour.raf);
-    tour.t0 = Date.now();
-    var dur = tour.dwell;
-    (function step() {
-      if (!tour.on) return;
-      var p = Math.min(1, (Date.now() - tour.t0) / dur);
-      $('tourFill').style.width = (p * 100).toFixed(1) + '%';
-      if (p < 1) tour.raf = requestAnimationFrame(step);
-    })();
-    tour.timer = setTimeout(function () {
-      if (!tour.on) return;
-      var nx = (cur + 1) % N;
-      selectStation(nx, { fly: true });
-    }, dur);
   }
 
   /* ---------------- voice ---------------- */
@@ -1190,9 +1106,6 @@ return maplibregl$1;
   }
 
   /* ---------------- events ---------------- */
-  $('tPlay').addEventListener('click', function () { tour.on ? pauseTour() : startTour(); });
-  $('tPrev').addEventListener('click', function () { selectStation((cur - 1 + N) % N, { fly: true }); });
-  $('tNext').addEventListener('click', function () { selectStation((cur + 1) % N, { fly: true }); });
   $('dPrev').addEventListener('click', function () {
     if (wSel >= 0 && WORKS.length) selectWork((wSel - 1 + WORKS.length) % WORKS.length, { fly: true });
     else selectStation((cur - 1 + N) % N, { fly: true });
@@ -1238,7 +1151,6 @@ return maplibregl$1;
   $('search').addEventListener('input', function () { query = this.value.trim(); renderList(); });
   document.addEventListener('keydown', function (e) {
     if (e.target.tagName === 'INPUT') return;
-    if (e.code === 'Space') { e.preventDefault(); tour.on ? pauseTour() : startTour(); }
     if (e.code === 'ArrowRight') { if (wSel >= 0 && WORKS.length) selectWork((wSel + 1) % WORKS.length, { fly: true }); else selectStation((cur + 1) % N, { fly: true }); }
     if (e.code === 'ArrowLeft') { if (wSel >= 0 && WORKS.length) selectWork((wSel - 1 + WORKS.length) % WORKS.length, { fly: true }); else selectStation((cur - 1 + N) % N, { fly: true }); }
     if (e.code === 'Escape') { $('modal').classList.remove('on'); $('lightbox').classList.remove('on'); }
@@ -1251,12 +1163,10 @@ return maplibregl$1;
   var totalPhotos = 0;
   ST.forEach(function (s, i) { totalPhotos += (PHOTOS[i] || []).length; });
   $('s2').textContent = totalPhotos;
-  $('s3').textContent = N;
-  $('tourCount').textContent = '0 / ' + N;
   renderList();
   document.body.classList.add('detail-off');
   $('dClose').textContent = '详情 ✕';
-  window.__TJ = { map: map, select: selectStation, tour: tour, ST: ST, PHOTOS: PHOTOS,
+  window.__TJ = { map: map, select: selectStation, ST: ST, PHOTOS: PHOTOS,
                    isIdle: function () { return mapIdle; },
                    isReady: function () { return mapReady; } };
 })();
