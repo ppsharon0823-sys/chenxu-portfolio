@@ -653,23 +653,27 @@ var HOME = { center: wgs2gcjPt([117.1985, 39.1400]), zoom: 11.1, pitch: 0, beari
     if (/[?&]sat=on/.test(location.search)) $('btnSat').click();
     // 官方 Dark 矢量底图（CARTO Dark Matter + OSM），加载失败则维持高德栅格+反相
     try {
+      window.__seq = '1-fetch';
       fetch('https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json')
-        .then(function (r) { return r.json(); })
+        .then(function (r) { window.__seq = '2-status' + r.status; return r.json(); })
         .then(function (j) {
+          window.__seq = '3-json-' + j.layers.length;
           j.sources['amap-sat'] = STYLE.sources['amap-sat'];
           j.sources['amap-label'] = STYLE.sources['amap-label'];
           j.layers.push({"id":"amap-sat","type":"raster","source":"amap-sat","layout":{"visibility":"none"},"paint":{"raster-opacity":1,"raster-fade-duration":0}});
           j.layers.push({"id":"amap-label","type":"raster","source":"amap-label","paint":{"raster-opacity":0.92,"raster-fade-duration":0}});
+          window.__seq = '4-pre-setStyle';
           map.setStyle(j);
+          window.__seq = '5-setStyle-called';
           map.once('style.load', function () {
-            try { console.log('DARK_OK'); } catch (e) { }
+            window.__seq = '6-style-load';
             document.getElementById('map').classList.remove('bootdark');
             setupMetro();
             applyDatum('wgs');
             reapplySat();
           });
-        }).catch(function (err) { try { console.log('DARK_FAIL', err && err.message); } catch (e) { } });
-    } catch (e) { try { console.log('DARK_THROW', e.message); } catch (e2) { } }
+        }).catch(function (err) { window.__seq = 'CATCH: ' + (err && err.message); });
+    } catch (e) { window.__seq = 'THROW: ' + e.message; }
 
     try { map.jumpTo({ center: HOME.center, zoom: HOME.zoom, pitch: HOME.pitch, bearing: HOME.bearing }); } catch (e) { }
     map.once('idle', function () {
