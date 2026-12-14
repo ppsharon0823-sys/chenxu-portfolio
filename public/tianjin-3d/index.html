@@ -21,7 +21,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 button{font-family:inherit;color:inherit;background:none;border:none;cursor:pointer}
 a{color:#8fd7ff;text-decoration:none}
 a:hover{text-decoration:underline}
-#map{position:absolute;inset:0;background:#eae8e2}
+#map{position:absolute;inset:0;background:
+  radial-gradient(1200px 700px at 70% 10%,#14293d 0%,#0a121b 55%,#070b10 100%)}
 .maplibregl-canvas{outline:none}
 .maplibregl-ctrl-group{background:rgba(13,19,27,.86)!important;border:1px solid var(--line)!important;
   box-shadow:var(--shadow)!important;backdrop-filter:blur(10px)}
@@ -257,7 +258,7 @@ body.rail-off #railHandle{display:grid}
   --shadow:0 10px 34px rgba(127,22,32,.16);
 }
 /* ---- 深色地图底：高德栅格反相 ---- */
-#map .maplibregl-canvas-container{filter:none /* 浅色底图：与商业选址分析同款高德样式 */}
+#map .maplibregl-canvas-container{filter:invert(0.9) hue-rotate(180deg) saturate(0.32) brightness(0.94) contrast(1.02)}
 .maplibregl-ctrl-attrib{background:rgba(24,17,18,.8)!important;color:#9c8d90}
 .maplibregl-ctrl-attrib a{color:#FBEAEC}
 /* ---- 取消图钉图例 ---- */
@@ -384,7 +385,8 @@ body.rail-off #railHandle{display:grid}
 #map{--zs:1}
 .pinIn{display:flex;flex-direction:column;align-items:center;transform:scale(var(--zs,1));transform-origin:center bottom;transition:transform .15s ease}
 #btnMetro.btn--on{background:#B8232F;color:#fff;border-color:transparent}
-.pin--w .pin__idx{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.pin--w .pin__idx{color:#3a2327;text-shadow:none}
+.pin--s{--c:#ff5a5f}.pin--a{--c:#ff8a93}.pin--b{--c:#a9bdd0}.p-wj{--c:#efe9e2}.pin--w .pin__idx{color:#3a2327}
 </style>
 </head>
 <body>
@@ -554,6 +556,7 @@ return maplibregl$1;
   WORKS.forEach(function (s) { var p = wgs2gcjPt([s.lon, s.lat]); s.lon = p[0]; s.lat = p[1]; });
   var wSel = -1, workMarkers = [];
   var WCATC = { edu: '#1E40AF', cul: '#6D28D9', off: '#0E7490', hot: '#B91C1C', res: '#15803D', med: '#BE185D', com: '#C2410C', urb: '#92400E' };
+  var WCATP = { edu: '#6FA8FF', cul: '#C99CFF', off: '#43E6C0', hot: '#FFD24A', res: '#93E65C', med: '#FF8F7D', com: '#FFA94D', urb: '#A9C4DC' };
   var WCATN = { edu: '教育建筑', cul: '文化建筑', off: '办公园区', hot: '酒店建筑', res: '住宅小区', med: '医疗建筑', com: '商业内装', urb: '城市设计' };
   var wCatOn = { edu: true, cul: true, off: true, hot: true, res: true, med: true, com: true, urb: true };
   var WC = '#7F1620';
@@ -689,7 +692,7 @@ var HOME = { center: wgs2gcjPt([117.1985, 39.1400]), zoom: 11.1, pitch: 0, beari
     WORKS.forEach(function (s, i) {
       var el = document.createElement('button');
       el.className = 'pin pin--w';
-      el.style.setProperty('--c', WCATC[s.wc] || WC);
+      el.style.setProperty('--c', WCATP[s.wc] || WC);
       el.setAttribute('aria-label', s.name);
       el.innerHTML = '<span class="pinIn"><span class="pin__beam"></span><span class="pin__label">' + esc(s.name) + '</span>' +
         '<span class="pin__head"><span class="pin__idx">' + esc(WCATN[s.wc] || '院').slice(0, 1) + '</span></span>' +
