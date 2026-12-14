@@ -382,10 +382,10 @@ body.rail-off #railHandle{display:grid}
 /* ================= 当间主题 v2.2：深色面板细节修正 ================= */
 #list .row .mt{color:#b8a6a9}
 .brand .ver{color:#e8565f;border-color:rgba(232,86,95,.6);background:rgba(184,35,47,.14)}
-#chips .chip.on[data-wcat="hot"],#chips .chip.on[data-wcat="com"],#chips .chip.on[data-wcat="res"]{color:#33201c;text-shadow:none}
 #map{--zs:1}
 .pinIn{display:flex;flex-direction:column;align-items:center;transform:scale(var(--zs,1));transform-origin:center bottom;transition:transform .15s ease}
 #btnMetro.btn--on{background:#B8232F;color:#fff;border-color:transparent}
+.pin--w .pin__idx{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4)}
 </style>
 </head>
 <body>
@@ -554,7 +554,7 @@ return maplibregl$1;
   try { WORKS = (JSON.parse(document.getElementById('tj-works').textContent) || {}).works || []; } catch (e) { }
   WORKS.forEach(function (s) { var p = wgs2gcjPt([s.lon, s.lat]); s.lon = p[0]; s.lat = p[1]; });
   var wSel = -1, workMarkers = [];
-  var WCATC = { edu: '#5aa2ff', cul: '#c98aff', off: '#3fd0b0', hot: '#f0c040', res: '#7ec850', med: '#ff7a6b', com: '#ff9f43', urb: '#9fb2c8' };
+  var WCATC = { edu: '#1E40AF', cul: '#6D28D9', off: '#0E7490', hot: '#B91C1C', res: '#15803D', med: '#BE185D', com: '#C2410C', urb: '#92400E' };
   var WCATN = { edu: '教育建筑', cul: '文化建筑', off: '办公园区', hot: '酒店建筑', res: '住宅小区', med: '医疗建筑', com: '商业内装', urb: '城市设计' };
   var wCatOn = { edu: true, cul: true, off: true, hot: true, res: true, med: true, com: true, urb: true };
   var WC = '#7F1620';
