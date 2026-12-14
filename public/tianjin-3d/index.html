@@ -662,13 +662,14 @@ var HOME = { center: wgs2gcjPt([117.1985, 39.1400]), zoom: 11.1, pitch: 0, beari
           j.layers.push({"id":"amap-label","type":"raster","source":"amap-label","paint":{"raster-opacity":0.92,"raster-fade-duration":0}});
           map.setStyle(j);
           map.once('style.load', function () {
+            try { console.log('DARK_OK'); } catch (e) { }
             document.getElementById('map').classList.remove('bootdark');
             setupMetro();
             applyDatum('wgs');
             reapplySat();
           });
-        }).catch(function () { });
-    } catch (e) { }
+        }).catch(function (err) { try { console.log('DARK_FAIL', err && err.message); } catch (e) { } });
+    } catch (e) { try { console.log('DARK_THROW', e.message); } catch (e2) { } }
 
     try { map.jumpTo({ center: HOME.center, zoom: HOME.zoom, pitch: HOME.pitch, bearing: HOME.bearing }); } catch (e) { }
     map.once('idle', function () {
