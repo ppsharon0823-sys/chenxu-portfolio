@@ -624,8 +624,8 @@ var HOME = { center: wgs2gcjPt([117.1985, 39.1400]), zoom: 11.1, pitch: 0, beari
     var setZs = function(){ var z=map.getZoom(); var s=Math.max(.45,Math.min(1.5,.5+(z-10)*.16)); document.getElementById('map').style.setProperty('--zs',(+s).toFixed(2)); };
     setZs(); map.on('zoom', setZs);
     // 地铁线路（默认隐藏，右上「地铁」按钮切换）
-    var mFC={type:'FeatureCollection',features:METRO.lines.map(function(L){return {type:'Feature',properties:{c:L.c},geometry:{type:'LineString',coordinates:L.g}};})};
-    var sFC={type:'FeatureCollection',features:METRO.stations.map(function(p){return {type:'Feature',properties:{},geometry:{type:'Point',coordinates:[p[0],p[1]]}};})};
+    var mFC={type:'FeatureCollection',features:METRO.lines.map(function(L){return {type:'Feature',properties:{c:L.c},geometry:{type:'LineString',coordinates:L.g.map(function(p){return wgs2gcjPt(p);})}};})};
+    var sFC={type:'FeatureCollection',features:METRO.stations.map(function(p){return {type:'Feature',properties:{},geometry:{type:'Point',coordinates:wgs2gcjPt(p)}};})};
     map.addSource('metroL',{type:'geojson',data:mFC});
     map.addSource('metroS',{type:'geojson',data:sFC});
     METRO.lines.forEach(function(L,i){ map.addLayer({id:'ml'+i,type:'line',source:'metroL',filter:['==',['get','c'],L.c],layout:{visibility:'none'},paint:{'line-color':L.c,'line-width':3,'line-opacity':.9}}); });
