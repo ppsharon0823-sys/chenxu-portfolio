@@ -714,7 +714,7 @@ return maplibregl$1;
   function updateChipCounts() {
     document.querySelectorAll('#chips .chip').forEach(function (c) {
       var n = 0, dc = c.getAttribute('data-cls'), dw = c.getAttribute('data-wcat');
-      if (dw) n = WORKS.filter(function (x) { return x.wcat === dw; }).length;
+      if (dw) n = WORKS.filter(function (x) { return x.wc === dw; }).length;
       else if (dc === 'all') n = ST.length + WORKS.length;
       else if (dc) n = ST.filter(function (x) { return x.cls === dc; }).length + WORKS.filter(function (x) { return x.cls === dc; }).length;
       var base = c.getAttribute('data-label') || c.textContent.replace(/\s*\d+$/, '');
