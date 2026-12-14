@@ -248,110 +248,109 @@ body.rail-off #railHandle{display:grid}
 .wCard .role b{color:#ff6b9d;font-weight:700}
 .wPhoto{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;border-bottom:1px solid var(--line);background:#151824}
 
-/* ================= 当间红白主题 v1 ================= */
+/* ================= 当间红白主题 v2（按用户色板 #B8232F/#7F1620/#FBEAEC/#FFFBF9/#2B2426/#EADBDD） ================= */
 :root{
-  --bg:#f6f1ee; --panel:rgba(255,255,255,.92); --panel-solid:#ffffff;
-  --line:rgba(168,33,34,.14); --line-2:rgba(168,33,34,.30);
-  --tx:#2b2220; --tx-2:#7a6d68; --tx-3:#a2938d;
-  --s:#e03126; --a:#a82122; --b:#c25b52;
-  --shadow:0 10px 34px rgba(120,20,20,.14);
+  --bg:#181114; --panel:rgba(255,251,249,.96); --panel-solid:#FFFBF9;
+  --line:rgba(127,22,32,.16); --line-2:rgba(127,22,32,.38);
+  --tx:#2B2426; --tx-2:#6b5d60; --tx-3:#9c8d90;
+  --s:#B8232F; --a:#7F1620; --b:#B8232F;
+  --hi:#FBEAEC;
+  --shadow:0 10px 34px rgba(127,22,32,.16);
 }
-.glass{background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow)}
-/* 品牌 */
-.brand h1{background:none;-webkit-text-fill-color:currentColor;color:#a82122}
-.brand .brandMark{font-style:normal;color:#e03126;letter-spacing:1px;margin-right:2px}
-.brand .ver{color:#c25b52;border:1px solid rgba(168,33,34,.35);border-radius:999px;padding:2px 8px}
-.sub{color:#a2938d}
-/* 统计卡 */
+/* ---- 深色地图底：高德栅格反相 ---- */
+#map .maplibregl-canvas-container{filter:invert(0.9) hue-rotate(180deg) saturate(0.32) brightness(0.94) contrast(1.02)}
+.maplibregl-ctrl-attrib{background:rgba(24,17,18,.8)!important;color:#9c8d90}
+.maplibregl-ctrl-attrib a{color:#FBEAEC}
+/* ---- 取消图钉图例 ---- */
+#legend{display:none!important}
+#railFoot .legendRow,#railFoot>div:first-child{display:none!important}
+#railFoot{padding:8px 14px;font-size:10.5px;color:#9c8d90}
+/* ---- 品牌 ---- */
+.brand h1{background:none;-webkit-text-fill-color:currentColor;color:#B8232F}
+.brand .brandMark{font-style:normal;color:#7F1620;letter-spacing:1px;margin-right:2px}
+.brand .ver{color:#7F1620;border:1px solid rgba(127,22,32,.4);border-radius:999px;padding:2px 8px}
+.sub{color:#9c8d90}
+/* ---- 统计 ---- */
 .stat{background:#fff;border:1px solid var(--line)}
-.stat b{color:#a82122}
-.stat span{color:#a2938d}
-/* 搜索 */
-#search{background:#fff;border-color:var(--line);color:var(--tx)}
-#search:focus{border-color:#e03126;box-shadow:0 0 0 3px rgba(224,49,38,.12)}
+.stat b{color:#B8232F}
+.stat span{color:#9c8d90}
+/* ---- 搜索 ---- */
+#search{background:#fff;border-color:var(--line);color:#2B2426}
+#search:focus{border-color:#B8232F;box-shadow:0 0 0 3px rgba(251,234,236,1)}
 #search::placeholder{color:#c4b6b0}
-/* chips：白底红字，激活实色 */
-.chip{background:#fff;border-color:var(--line-2);color:#7a6d68}
-.chip:hover{border-color:#e03126;color:#a82122}
-.chip.on{color:#fff;font-weight:700;background:var(--cc,var(--s));box-shadow:0 3px 12px rgba(168,33,34,.25)}
-/* 列表 */
-#railHead{border-bottom-color:var(--line)}
-#railTools{border-bottom-color:var(--line)}
-#list scrollbar-color:rgba(168,33,34,.25) transparent
-#list::-webkit-scrollbar-thumb{background:rgba(168,33,34,.22);border-radius:4px}
-.row:hover{background:rgba(224,49,38,.06)}
-.row.on{background:linear-gradient(90deg,rgba(224,49,38,.12),rgba(224,49,38,.02));border-color:rgba(224,49,38,.40)}
-.row .no{color:#fff;box-shadow:0 2px 6px rgba(168,33,34,.28)}
-.row .nm{color:#2b2220}
-.row .mt{color:#a2938d}
-.row .dot{opacity:.9}
-#list .wHeadRow b{color:#a82122}
-/* 底部图例 */
-#railFoot{border-top-color:var(--line);color:#a2938d}
-.legendBar.t-s{background:linear-gradient(180deg,#e03126,#a82122)}
-.legendBar.t-a{background:linear-gradient(180deg,#c25b52,#a82122)}
-.legendTxt b{color:#7a6d68}
-/* HUD 按钮 */
-.btn{background:#fff;border-color:var(--line-2);color:#7a6d68}
-.btn:hover{border-color:#e03126;color:#a82122}
-.btn--on{color:#fff;background:linear-gradient(135deg,#e03126,#a82122);border-color:transparent;box-shadow:0 4px 14px rgba(168,33,34,.35)}
-#hud .btn{background:rgba(255,255,255,.94);box-shadow:0 6px 20px rgba(120,20,20,.16)}
-/* 悬浮图例 */
-#legend{color:#7a6d68}
-#legend .hd{color:#c25b52}
-#legend .b.s{background:linear-gradient(180deg,#e03126,#a82122)}
-#legend .b.a{background:linear-gradient(180deg,#c25b52,#a82122)}
-#legend .b.b{background:#c25b52}
-#legend .dotc{box-shadow:none}
-/* 图钉激活光效改红金 */
-.pin.is-active .pin__head{box-shadow:0 0 0 5px rgba(224,49,38,.22),0 6px 18px rgba(168,33,34,.45)}
-.pin.is-active .pin__stem{background:linear-gradient(180deg,#e03126,rgba(224,49,38,0))}
-.pin.is-active .pin__label{color:#a82122;font-weight:700}
-.pin__beam{background:radial-gradient(circle,rgba(224,49,38,.30),transparent 70%)}
-.pin.is-active .pin__beam{background:radial-gradient(circle,rgba(224,49,38,.45),transparent 70%)}
-/* 作品钉：白底红圈红字 */
-.pin--w{--c:#a82122;--h:38px}
-.pin--w .pin__head{background:#fff;border-color:#a82122}
-.pin--w .pin__idx{color:#a82122;font-size:9px;font-weight:800}
-.pin--w.is-active .pin__head{box-shadow:0 0 0 5px rgba(168,33,34,.20),0 6px 18px rgba(168,33,34,.40)}
-/* 详情面板 */
-#detail .dBody,.dBody{background:#fff}
-.sec h4{color:#c25b52}
-.sec h4::before{background:#e03126}
-.addr{color:#a2938d}
-.infoGrid div{background:#fdf6f4;border-color:var(--line)}
-.infoGrid span{color:#a2938d}
-.infoGrid b{color:#2b2220}
-.srcNote{color:#a2938d;border-top-color:var(--line)}
-.srcNote a{color:#a82122}
-.shots figcaption{color:#a2938d}
-.dFoot .sp{color:#a2938d}
-.wCard{--cc:#a82122;background:radial-gradient(130% 110% at 0% 0%,rgba(224,49,38,.10),rgba(224,49,38,.02) 62%),#fff;border-bottom-color:var(--line)}
-.wCard .badge{color:#a82122;border-color:rgba(168,33,34,.5)}
-.wCard h2{color:#2b2220}
-.wCard .en{color:#a2938d}
-.wCard .role{color:#c25b52}
-.wPhoto{border:1px solid var(--line)}
-/* modal / lightbox */
-#modalBox{background:#fff}
-#modalHead{border-bottom-color:var(--line)}
-#modalHead h3{color:#a82122}
-#modalBody{color:#7a6d68}
-#modalBody h5{color:#2b2220}
-#modalBody td{border-bottom-color:var(--line)}
-#modalBody a{color:#a82122}
-#lightbox{background:rgba(30,8,8,.88)}
+/* ---- chips：未选中白底红描边，选中红底白字 ---- */
+.chip{background:#FFFBF9;border-color:rgba(127,22,32,.45);color:#7F1620}
+.chip:hover{border-color:#B8232F;color:#B8232F;background:#FBEAEC}
+.chip.on{color:#fff;font-weight:700;background:var(--cc,#B8232F);box-shadow:0 3px 12px rgba(127,22,32,.3)}
+/* ---- 列表 ---- */
+#list::-webkit-scrollbar-thumb{background:rgba(127,22,32,.25);border-radius:4px}
+.row:hover{background:rgba(251,234,236,.7)}
+.row.on{background:linear-gradient(90deg,#FBEAEC,rgba(255,251,249,0));border-color:rgba(184,35,47,.45)}
+.row .no{color:#fff;box-shadow:0 2px 6px rgba(127,22,32,.28)}
+.row .nm{color:#2B2426}
+.row .mt{color:#9c8d90}
+#list .wHeadRow b{color:#7F1620}
+/* ---- HUD ---- */
+.btn{background:#FFFBF9;border-color:var(--line-2);color:#7F1620}
+.btn:hover{border-color:#B8232F;color:#B8232F}
+.btn--on{color:#fff;background:linear-gradient(135deg,#B8232F,#7F1620);border-color:transparent;box-shadow:0 4px 14px rgba(127,22,32,.35)}
+#hud .btn{background:rgba(255,251,249,.96);box-shadow:0 6px 20px rgba(127,22,32,.18)}
+/* ---- 图钉：层级分形状 ---- */
+/* 精选地标：大号实心主红钉（--c 已由 JS 设 #B8232F） */
+.pin.is-active .pin__head{transform:rotate(-45deg) scale(1.22);box-shadow:0 0 0 3px #FFFBF9,0 0 24px rgba(184,35,47,.65)!important}
+.pin.is-active .pin__stem{background:linear-gradient(180deg,#B8232F,rgba(184,35,47,0))}
+.pin.is-active .pin__label{color:#B8232F;font-weight:800}
+.pin__beam{background:radial-gradient(circle,rgba(184,35,47,.30),transparent 70%)}
+.pin.is-active .pin__beam{background:radial-gradient(circle,rgba(184,35,47,.5),transparent 70%)}
+/* 文化经典：白底红边钉 */
+.p-wj .pin__head{background:#FFFBF9!important;border-color:#7F1620!important;box-shadow:0 4px 12px rgba(127,22,32,.35)}
+.p-wj .pin__idx{color:#7F1620}
+.p-wj.is-active .pin__head{box-shadow:0 0 0 3px #FFFBF9,0 0 24px rgba(127,22,32,.7)!important}
+/* 一院作品：较小圆钉嵌类别字 */
+.pin--w{--c:#7F1620;--h:30px}
+.pin--w .pin__head{width:23px;height:23px;border-radius:50%;background:#FFFBF9;border:1.5px solid #B8232F;box-shadow:0 3px 10px rgba(127,22,32,.3)}
+.pin--w .pin__idx{color:#7F1620;font-size:8.5px;font-weight:800}
+.pin--w .pin__foot{bottom:-3px;width:8px;height:8px;background:#FFFBF9;border:1.5px solid #B8232F}
+.pin--w.is-active .pin__head{box-shadow:0 0 0 3px #FFFBF9,0 0 20px rgba(184,35,47,.6)!important}
+/* ---- 详情面板 / 项目卡片：深色 ---- */
+#detail .glass,#detail.glass,.dBody,#detail{background:rgba(26,18,20,.97)!important;color:#f3e8e9;border-color:rgba(127,22,32,.5)}
+#detail .dBody{background:transparent!important}
+.sec h4{color:#d98a92}
+.sec h4::before{background:#B8232F}
+.addr{color:#9c8d90}
+.infoGrid div{background:rgba(255,251,249,.06);border-color:rgba(127,22,32,.5)}
+.infoGrid span{color:#9c8d90}
+.infoGrid b{color:#f3e8e9}
+.srcNote{color:#9c8d90;border-top-color:rgba(127,22,32,.4)}
+.srcNote a{color:#FBEAEC}
+.shots figcaption{color:#9c8d90}
+.dFoot .sp{color:#9c8d90}
+.heroNo{background:rgba(26,18,20,.72);border-color:rgba(255,251,249,.25)}
+/* 作品卡片深色 */
+.wCard{--cc:#B8232F;background:radial-gradient(130% 110% at 0% 0%,rgba(184,35,47,.18),rgba(184,35,47,.04) 62%),#1e1517;border-bottom-color:rgba(127,22,32,.5)}
+.wCard .badge{color:#FBEAEC;border-color:rgba(251,234,236,.5)}
+.wCard h2{color:#FFFBF9}
+.wCard .en{color:#9c8d90}
+.wCard .role{color:#d98a92}
+.wPhoto{border-color:rgba(127,22,32,.5)}
+#list .wHeadRow b{color:#FBEAEC}
+/* ---- modal / lightbox ---- */
+#modalBox{background:#1e1517}
+#modalHead{border-bottom-color:rgba(127,22,32,.5)}
+#modalHead h3{color:#FBEAEC}
+#modalBody{color:#cbb9bc}
+#modalBody h5{color:#FFFBF9}
+#modalBody td{border-bottom-color:rgba(127,22,32,.4)}
+#modalBody a{color:#FBEAEC}
+#lightbox{background:rgba(15,8,9,.92)}
 #lightbox .cap{color:#e8d5d3}
-/* toast / boot */
-#toast{background:#a82122;border-color:transparent;color:#fff;box-shadow:0 8px 24px rgba(120,20,20,.35)}
-#boot{background:#f6f1ee}
-#boot .ring{border-color:rgba(168,33,34,.18);border-top-color:#e03126}
-#boot p{color:#a2938d}
-/* 侧栏收起手柄 */
-#railHandle{background:#fff;border-color:var(--line);color:#a82122}
-/* 地图版权 */
-.maplibregl-ctrl-attrib{background:rgba(255,255,255,.85)!important;color:#a2938d}
-.maplibregl-ctrl-attrib a{color:#a82122}
+/* ---- toast / boot ---- */
+#toast{background:#B8232F;border-color:transparent;color:#fff;box-shadow:0 8px 24px rgba(127,22,32,.4)}
+#boot{background:#181114}
+#boot .ring{border-color:rgba(184,35,47,.2);border-top-color:#B8232F}
+#boot p{color:#9c8d90}
+/* ---- 其他 ---- */
+#railHandle{background:#FFFBF9;border-color:var(--line);color:#7F1620}
 </style>
 </head>
 <body>
@@ -360,7 +359,7 @@ body.rail-off #railHandle{display:grid}
 <aside id="rail" class="glass">
   <div id="railHead">
     <div class="brand"><h1><em class="brandMark">当间</em>项目地图</h1><span class="ver">v1.0</span></div>
-    <p class="sub">海河两岸的洋楼、老城与山海秘境 —— <b id="cnt">0</b> 站实拍导览，图钉高度与颜色代表景点层级。</p>
+    <p class="sub">天规总院建筑一院项目分类检索</p>
     <div class="stats">
       <div class="stat"><b id="s1">0</b><span>收录景点</span></div>
       <div class="stat"><b id="s2">0</b><span>实拍照片</span></div>
@@ -369,9 +368,9 @@ body.rail-off #railHandle{display:grid}
   <div id="railTools">
     <input id="search" type="search" placeholder="搜索景点：天津之眼 / 五大道 / 盘山…" autocomplete="off" />
     <div id="chips">
-      <button class="chip on" data-cls="all" style="--cc:#a82122">全部</button>
-      <button class="chip" data-cls="jm" style="--cc:#e03126">精选地标</button>
-      <button class="chip" data-cls="wj" style="--cc:#a82122">文化经典</button>
+      <button class="chip on" data-cls="all" style="--cc:#7F1620">全部</button>
+      <button class="chip" data-cls="jm" style="--cc:#B8232F">精选地标</button>
+      <button class="chip" data-cls="wj" style="--cc:#7F1620">文化经典</button>
       <button class="chip on" data-wcat="edu" id="chipW-edu" style="--cc:#5aa2ff">教育建筑</button>
       <button class="chip on" data-wcat="cul" id="chipW-cul" style="--cc:#c98aff">文化建筑</button>
       <button class="chip on" data-wcat="off" id="chipW-off" style="--cc:#3fd0b0">办公园区</button>
@@ -414,10 +413,10 @@ body.rail-off #railHandle{display:grid}
 
 <div id="legend" class="glass">
   <div class="hd">图钉图例</div>
-  <div class="lg"><span class="b s" style="--cc:#e03126"></span><span>精选地标</span></div>
-  <div class="lg"><span class="b a" style="--cc:#a82122"></span><span>文化经典</span></div>
-  <div class="lg"><span class="b b" style="--cc:#a82122"></span><span>一院作品（8 类）</span></div>
-  <div class="lg" style="margin-top:8px"><span class="dotc" style="--cc:#e03126"></span><span>当前选中发光</span></div>
+  <div class="lg"><span class="b s" style="--cc:#B8232F"></span><span>精选地标</span></div>
+  <div class="lg"><span class="b a" style="--cc:#7F1620"></span><span>文化经典</span></div>
+  <div class="lg"><span class="b b" style="--cc:#7F1620"></span><span>一院作品（8 类）</span></div>
+  <div class="lg" style="margin-top:8px"><span class="dotc" style="--cc:#B8232F"></span><span>当前选中发光</span></div>
 </div>
 
 <div id="modal"><div id="modalBox" class="glass">
@@ -511,7 +510,7 @@ return maplibregl$1;
     A: { c: '#49d6ea', label: 'A 级 · 经典地标', h: 32 },
     B: { c: '#b39bff', label: 'B 级 · 主题精选', h: 18 }
   };
-  var CLS = { jm: { c: '#e03126', label: '精选地标' }, wj: { c: '#a82122', label: '文化经典' } };
+  var CLS = { jm: { c: '#B8232F', label: '精选地标' }, wj: { c: '#7F1620', label: '文化经典' } };
   var JM_IDS = { tianjin_eye: 1, panshan: 1, tianjin_station: 1, jinwan: 1, maritime: 1, tian_tower: 1, shuishang: 1, teda: 1, binhai_lib: 1, dongjiang: 1 };
   var ST = DATA.stations;
   ST.forEach(function (s) { var p = wgs2gcjPt([s.lon, s.lat]); s.lon = p[0]; s.lat = p[1]; s.cls = JM_IDS[s.id] ? 'jm' : 'wj'; });
@@ -522,7 +521,7 @@ return maplibregl$1;
   var WCATC = { edu: '#5aa2ff', cul: '#c98aff', off: '#3fd0b0', hot: '#f0c040', res: '#7ec850', med: '#ff7a6b', com: '#ff9f43', urb: '#9fb2c8' };
   var WCATN = { edu: '教育建筑', cul: '文化建筑', off: '办公园区', hot: '酒店建筑', res: '住宅小区', med: '医疗建筑', com: '商业内装', urb: '城市设计' };
   var wCatOn = { edu: true, cul: true, off: true, hot: true, res: true, med: true, com: true, urb: true };
-  var WC = '#a82122';
+  var WC = '#7F1620';
   var N = ST.length;
   var cur = -1;
   var markers = [];
@@ -584,6 +583,7 @@ return maplibregl$1;
     } catch (e) { console.warn('fog off', e); }
     buildMarkers();
     buildWorkMarkers();
+    updateChipCounts();
     try { map.jumpTo({ center: HOME.center, zoom: HOME.zoom, pitch: HOME.pitch, bearing: HOME.bearing }); } catch (e) { }
     map.once('idle', function () {
       mapIdle = true;
@@ -612,7 +612,7 @@ return maplibregl$1;
     if (markers.length) return;
     ST.forEach(function (s, i) {
       var el = document.createElement('button');
-      el.className = 'pin pin--' + s.tier.toLowerCase();
+      el.className = 'pin pin--' + s.tier.toLowerCase() + (s.cls === 'wj' ? ' p-wj' : '');
       el.style.setProperty('--c', (CLS[s.cls] || CLS.wj).c);
       el.setAttribute('aria-label', s.name);
       el.innerHTML = '<span class="pin__beam"></span><span class="pin__label">' + esc(s.name) + '</span>' +
@@ -711,6 +711,17 @@ return maplibregl$1;
 
   /* ---------------- list ---------------- */
   var filterCls = 'all';
+  function updateChipCounts() {
+    document.querySelectorAll('#chips .chip').forEach(function (c) {
+      var n = 0, dc = c.getAttribute('data-cls'), dw = c.getAttribute('data-wcat');
+      if (dw) n = WORKS.filter(function (x) { return x.wcat === dw; }).length;
+      else if (dc === 'all') n = ST.length + WORKS.length;
+      else if (dc) n = ST.filter(function (x) { return x.cls === dc; }).length + WORKS.filter(function (x) { return x.cls === dc; }).length;
+      var base = c.getAttribute('data-label') || c.textContent.replace(/\s*\d+$/, '');
+      c.setAttribute('data-label', base);
+      c.textContent = base + ' ' + n;
+    });
+  }
   var query = '';
   function renderList() {
     var box = $('list');
