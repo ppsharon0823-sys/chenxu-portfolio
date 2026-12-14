@@ -733,13 +733,6 @@ var HOME = { center: wgs2gcjPt([117.1985, 39.1400]), zoom: 11.1, pitch: 0, beari
     paintStationMarkers();
     renderList();
   }
-  (cat) {
-    wCatOn[cat] = !wCatOn[cat];
-    var chip = $('chipW-' + cat);
-    if (chip) chip.classList.toggle('on', wCatOn[cat]);
-    paintWorkMarkers();
-    renderList();
-  }
   function selectWork(i, opts) {
     opts = opts || {};
     wSel = i;
