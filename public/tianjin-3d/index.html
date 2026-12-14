@@ -1062,6 +1062,7 @@ var HOME = { center: wgs2gcjPt([117.1985, 39.1400]), zoom: 11.1, pitch: 0, beari
     }
     $('btnSat').addEventListener('click', function () {
       satOn = this.classList.toggle('btn--on');
+      window.__satFired = (window.__satFired || 0) + 1;
       reapplySat();
       applyDatum(satOn ? 'gcj' : 'wgs');
     });
@@ -1097,6 +1098,7 @@ var HOME = { center: wgs2gcjPt([117.1985, 39.1400]), zoom: 11.1, pitch: 0, beari
   window.__TJ = { map: map, select: selectStation, ST: ST, PHOTOS: PHOTOS,
                    isIdle: function () { return mapIdle; },
                    isReady: function () { return mapReady; } };
+  window.__bndEnd = 1;
 } main();
 })();
 
