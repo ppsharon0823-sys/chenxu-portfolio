@@ -459,6 +459,9 @@ return maplibregl$1;
   map.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-left');
 
   map.on('load', function () {
+    if (styleInited) return;
+    styleInited = true;
+    mapReady = true;
     try {
       if (map.setSky && !skyApplied) {
         skyApplied = true;
