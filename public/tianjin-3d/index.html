@@ -665,6 +665,8 @@ var HOME = { center: wgs2gcjPt([117.1985, 39.1400]), zoom: 11.1, pitch: 0, beari
           window.__seq = '4-pre-setStyle';
           map.setStyle(j);
           window.__seq = '5-setStyle-called';
+          map.on('error', function (e2) { window.__seq += ' MAPERR:' + (e2 && e2.error && e2.error.message || 'x'); });
+          setTimeout(function () { try { var st = map.getStyle(); window.__seq += ' | t8s loaded=' + map.loaded() + ' layers=' + (st ? st.layers.length : -1); } catch (e3) { window.__seq += ' t8ERR:' + e3.message; } }, 8000);
           map.once('style.load', function () {
             window.__seq = '6-style-load';
             document.getElementById('map').classList.remove('bootdark');
