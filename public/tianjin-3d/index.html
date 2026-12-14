@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<script>window.__err="";window.addEventListener("error",function(e){window.__err+=(e.message||"res-err")+" @line"+(e.lineno||0)+"; ";},true);</script>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
 <title>当间项目地图</title>
@@ -392,7 +391,7 @@ body.rail-off #railHandle{display:grid}
 </style>
 </head>
 <body>
-<div id="map" class="bootdark"></div>
+<div id="map"></div>
 
 <aside id="rail" class="glass">
   <div id="railHead">
@@ -544,6 +543,23 @@ return maplibregl$1;
   var DATA = JSON.parse(document.getElementById('tj-data').textContent);
   var PHOTOS = JSON.parse(document.getElementById('tj-photos').textContent);
   var STYLE = JSON.parse(document.getElementById('tj-style').textContent);
+  var USE_GCJ = true;
+  var __booted = false;
+  function bootStyle(dark) {
+    if (__booted) return;
+    __booted = true;
+    if (dark) { STYLE = dark; USE_GCJ = false; }
+    else { document.getElementById('map').classList.add('bootdark'); }
+    main();
+  }
+  setTimeout(function () { bootStyle(null); }, 2500);
+  try {
+    fetch('dark-style.json', { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { bootStyle(j); })
+      .catch(function () { bootStyle(null); });
+  } catch (e) { bootStyle(null); }
+  function main() {
   var TIER = {
     S: { c: '#ffc857', label: 'S 级 · 城市地标', h: 46 },
     A: { c: '#49d6ea', label: 'A 级 · 经典地标', h: 32 },
@@ -552,10 +568,10 @@ return maplibregl$1;
   var CLS = { jm: { c: '#B8232F', label: '精选地标' }, wj: { c: '#7F1620', label: '文化经典' } };
   var JM_IDS = { tianjin_eye: 1, panshan: 1, tianjin_station: 1, jinwan: 1, maritime: 1, tian_tower: 1, shuishang: 1, teda: 1, binhai_lib: 1, dongjiang: 1 };
   var ST = DATA.stations;
-  ST.forEach(function (s) { s.lon0 = s.lon; s.lat0 = s.lat; var p = wgs2gcjPt([s.lon0, s.lat0]); s.lon = p[0]; s.lat = p[1]; s.cls = JM_IDS[s.id] ? 'jm' : 'wj'; });
+  ST.forEach(function (s) { s.lon0 = s.lon; s.lat0 = s.lat; var p = USE_GCJ ? wgs2gcjPt([s.lon0, s.lat0]) : [s.lon0, s.lat0]; s.lon = p[0]; s.lat = p[1]; s.cls = JM_IDS[s.id] ? 'jm' : 'wj'; });
   var WORKS = [];
   try { WORKS = (JSON.parse(document.getElementById('tj-works').textContent) || {}).works || []; } catch (e) { }
-  WORKS.forEach(function (s) { s.lon0 = s.lon; s.lat0 = s.lat; var p = wgs2gcjPt([s.lon0, s.lat0]); s.lon = p[0]; s.lat = p[1]; });
+  WORKS.forEach(function (s) { s.lon0 = s.lon; s.lat0 = s.lat; var p = USE_GCJ ? wgs2gcjPt([s.lon0, s.lat0]) : [s.lon0, s.lat0]; s.lon = p[0]; s.lat = p[1]; });
   var USE_GCJ = true;
   function applyDatum(gcj) {
     USE_GCJ = !!gcj;
@@ -652,31 +668,7 @@ var HOME = { center: wgs2gcjPt([117.1985, 39.1400]), zoom: 11.1, pitch: 0, beari
     setupMetro();
     if (/[?&]metro=on/.test(location.search)) $('btnMetro').click();
     if (/[?&]sat=on/.test(location.search)) $('btnSat').click();
-    // 官方 Dark 矢量底图（CARTO Dark Matter + OSM），加载失败则维持高德栅格+反相
-    try {
-      window.__seq = '1-fetch';
-      fetch('https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json')
-        .then(function (r) { window.__seq = '2-status' + r.status; return r.json(); })
-        .then(function (j) {
-          window.__seq = '3-json-' + j.layers.length;
-          j.sources['amap-sat'] = STYLE.sources['amap-sat'];
-          j.sources['amap-label'] = STYLE.sources['amap-label'];
-          j.layers.push({"id":"amap-sat","type":"raster","source":"amap-sat","layout":{"visibility":"none"},"paint":{"raster-opacity":1,"raster-fade-duration":0}});
-          j.layers.push({"id":"amap-label","type":"raster","source":"amap-label","paint":{"raster-opacity":0.92,"raster-fade-duration":0}});
-          window.__seq = '4-pre-setStyle';
-          map.setStyle(j);
-          window.__seq = '5-setStyle-called';
-          map.on('error', function (e2) { window.__seq += ' MAPERR:' + (e2 && e2.error && e2.error.message || 'x'); });
-          setTimeout(function () { try { var st = map.getStyle(); window.__seq += ' | t8s loaded=' + map.loaded() + ' layers=' + (st ? st.layers.length : -1); } catch (e3) { window.__seq += ' t8ERR:' + e3.message; } }, 8000);
-          map.once('style.load', function () {
-            window.__seq = '6-style-load';
-            document.getElementById('map').classList.remove('bootdark');
-            setupMetro();
-            applyDatum('wgs');
-            reapplySat();
-          });
-        }).catch(function (err) { window.__seq = 'CATCH: ' + (err && err.message); });
-    } catch (e) { window.__seq = 'THROW: ' + e.message; }
+
 
     try { map.jumpTo({ center: HOME.center, zoom: HOME.zoom, pitch: HOME.pitch, bearing: HOME.bearing }); } catch (e) { }
     map.once('idle', function () {
@@ -1105,6 +1097,7 @@ var HOME = { center: wgs2gcjPt([117.1985, 39.1400]), zoom: 11.1, pitch: 0, beari
   window.__TJ = { map: map, select: selectStation, ST: ST, PHOTOS: PHOTOS,
                    isIdle: function () { return mapIdle; },
                    isReady: function () { return mapReady; } };
+} main();
 })();
 
 </script>
