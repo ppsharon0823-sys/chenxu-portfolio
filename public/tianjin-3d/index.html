@@ -775,6 +775,7 @@ var HOME = { center: wgs2gcjPt([117.1985, 39.1400]), zoom: 11.1, pitch: 0, beari
     document.body.classList.remove('detail-off');
     paintWorkMarkers();
     if (opts.fly !== false) requestFly(s);
+    if (voiceOn) speakWork(s);
   }
   function renderWorkDetail(i) {
     var s = WORKS[i];
@@ -974,6 +975,17 @@ var HOME = { center: wgs2gcjPt([117.1985, 39.1400]), zoom: 11.1, pitch: 0, beari
       speechSynthesis.speak(u);
     } catch (e) { }
   }
+  function speakWork(s) {
+    if (!window.speechSynthesis) return;
+    try {
+      speechSynthesis.cancel();
+      var txt = s.name + '。' + (s.role ? s.role + '。' : '') + (s.year ? s.year + '。' : '') + (s.blurb || '');
+      var u = new SpeechSynthesisUtterance(txt);
+      u.lang = 'zh-CN'; u.rate = 1.02; u.pitch = 1;
+      var v = pickVoice(); if (v) u.voice = v;
+      speechSynthesis.speak(u);
+    } catch (e) { }
+  }
 
   /* ---------------- panels ---------------- */
   function toggleRail() {
@@ -1029,7 +1041,7 @@ var HOME = { center: wgs2gcjPt([117.1985, 39.1400]), zoom: 11.1, pitch: 0, beari
     if (!window.speechSynthesis) { toast('当前浏览器不支持语音导览'); return; }
     voiceOn = !voiceOn;
     this.classList.toggle('btn--on', voiceOn);
-    if (voiceOn) { toast('语音导览已开启'); if (cur >= 0) speak(ST[cur]); }
+    if (voiceOn) { toast('语音导览已开启'); if (wSel >= 0) speakWork(WORKS[wSel]); else if (cur >= 0) speak(ST[cur]); }
     else { speechSynthesis.cancel(); toast('语音导览已关闭'); }
   });
   $('btnMetro').addEventListener('click', function () {
