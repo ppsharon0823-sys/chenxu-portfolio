@@ -388,7 +388,7 @@ body.rail-off #railHandle{display:grid}
 #btnMetro.btn--on{background:#B8232F;color:#fff;border-color:transparent}
 .pin--w .pin__idx{color:#3a2327;text-shadow:none}
 .pin--s{--c:#ff5a5f}.pin--a{--c:#ff8a93}.pin--b{--c:#a9bdd0}.p-wj{--c:#efe9e2}.pin--w .pin__idx{color:#3a2327}
-#btnSat.btn--on{background:#B8232F;color:#fff;border-color:transparent}.pin.dim{opacity:.18;filter:saturate(.2)}.pin.lit .pinIn{transform:scale(calc(var(--zs,1)*1.22))}.pin.lit .pin__head{box-shadow:0 0 0 2px #fff,0 0 16px 3px var(--c)}.pin__head{transition:box-shadow .2s ease}.row.dim{opacity:.3}.row.lit{background:linear-gradient(90deg,color-mix(in srgb,var(--cc) 30%,transparent),transparent)}
+.pin.dim{opacity:.18;filter:saturate(.2)}.pin.lit .pinIn{transform:scale(calc(var(--zs,1)*1.22))}.pin.lit .pin__head{box-shadow:0 0 0 2px #fff,0 0 16px 3px var(--c)}.pin__head{transition:box-shadow .2s ease}.row.dim{opacity:.3}.row.lit{background:linear-gradient(90deg,color-mix(in srgb,var(--cc) 30%,transparent),transparent)}
 </style>
 </head>
 <body>
@@ -442,7 +442,7 @@ body.rail-off #railHandle{display:grid}
 <div id="hud">
   <button class="btn" id="btnVoice">语音</button>
   <button class="btn" id="btnFlat">俯瞰</button>
-  <button class="btn" id="btnMetro">地铁</button><button class="btn" id="btnSat">卫星</button>
+  <button class="btn" id="btnMetro">地铁</button>
   <button class="btn" id="btnSrc">图片来源</button>
   <button class="btn" id="btnIn" title="放大">＋</button>
   <button class="btn" id="btnOut" title="缩小">－</button>
@@ -666,7 +666,6 @@ var HOME = { center: wgs2gcjPt([117.1985, 39.1400]), zoom: 11.1, pitch: 0, beari
     }
     setupMetro();
     if (/[?&]metro=on/.test(location.search)) $('btnMetro').click();
-    if (/[?&]sat=on/.test(location.search)) $('btnSat').click();
 
 
     try { map.jumpTo({ center: HOME.center, zoom: HOME.zoom, pitch: HOME.pitch, bearing: HOME.bearing }); } catch (e) { }
@@ -1038,21 +1037,6 @@ var HOME = { center: wgs2gcjPt([117.1985, 39.1400]), zoom: 11.1, pitch: 0, beari
       var v = on ? 'visible' : 'none';
       for (var i = 0; i < METRO.lines.length; i++) map.setLayoutProperty('ml' + i, 'visibility', v);
       map.setLayoutProperty('mst', 'visibility', v);
-    });
-    var satOn = false;
-    function reapplySat() {
-      var st = map.getStyle(); if (!st) return;
-      st.layers.forEach(function (L) {
-        var isSat = (L.id === 'amap-sat'), isLab = (L.id === 'amap-label');
-        var isMine = /^ml\d+$/.test(L.id) || L.id === 'mst';
-        if (satOn) map.setLayoutProperty(L.id, 'visibility', (isSat || isLab || isMine) ? 'visible' : 'none');
-        else map.setLayoutProperty(L.id, 'visibility', isSat ? 'none' : 'visible');
-      });
-    }
-    $('btnSat').addEventListener('click', function () {
-      satOn = this.classList.toggle('btn--on');
-      reapplySat();
-      applyDatum(satOn ? 'gcj' : 'wgs');
     });
     $('btnSrc').addEventListener('click', function () { buildSources(); $('modal').classList.add('on'); });
   $('btnIn').addEventListener('click', function () { map.easeTo({ zoom: Math.min(18, map.getZoom() + 1), duration: 420 }); });
