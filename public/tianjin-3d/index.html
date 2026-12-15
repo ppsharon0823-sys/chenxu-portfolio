@@ -439,9 +439,7 @@ body.rail-off #railHandle{display:grid}
 </aside>
 
 <div id="hud">
-  <button class="btn" id="btn3d">3D</button>
   <button class="btn" id="btnVoice">语音</button>
-  <button class="btn" id="btnReset">全景3D</button>
   <button class="btn" id="btnFlat">俯瞰</button>
   <button class="btn" id="btnMetro">地铁</button><button class="btn" id="btnSat">卫星</button>
   <button class="btn" id="btnSrc">图片来源</button>
@@ -1024,16 +1022,6 @@ var HOME = { center: wgs2gcjPt([117.1985, 39.1400]), zoom: 11.1, pitch: 0, beari
   });
   $('dClose').addEventListener('click', function () { wSel = -1; paintWorkMarkers(); renderList(); toggleDetail(); });
   $('railHandle').addEventListener('click', toggleRail);
-  $('btn3d').addEventListener('click', function () {
-    var p = map.getPitch();
-    var to = p > 20 ? 0 : 60;
-    this.textContent = to > 20 ? '3D' : '2D';
-    this.classList.toggle('btn--on', to > 20);
-    map.easeTo({ pitch: to, duration: 900 });
-  });
-  $('btnReset').addEventListener('click', function () {
-    map.flyTo({ center: V3D.center, zoom: V3D.zoom, pitch: V3D.pitch, bearing: V3D.bearing, duration: 1800, curve: 1.3 });
-  });
   $('btnFlat').addEventListener('click', function () {
     map.flyTo({ center: HOME.center, zoom: HOME.zoom, pitch: 0, bearing: 0, duration: 1600 });
   });
