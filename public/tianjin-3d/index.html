@@ -687,6 +687,8 @@ var HOME = { center: wgs2gcjPt([117.1985, 39.1400]), zoom: 11.1, pitch: 0, beari
     if (cur >= 0) selectStation(cur, { fly: false });
   });
 
+  /* 加载兜底：矢量底图慢时先让用户看到渐进渲染的画面 */
+  setTimeout(function () { if (!mapReady) { var b = $('boot'); if (b) { b.classList.add('off'); setTimeout(function () { b.style.display = 'none'; }, 600); } } }, 12000);
   map.on('error', function (e) {
     var msg = (e && e.error && e.error.message) || '';
     if (!mapReady) { bootFallback('底图资源加载失败：' + msg.slice(0, 60)); return; }
