@@ -1,1470 +1,365 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>陈旭 | 城市规划与大型片区开发</title>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #00d4ff;
-            --primary-dark: #0099cc;
-            --accent: #ff6b6b;
-            --bg-dark: #0a0e17;
-            --bg-card: rgba(255, 255, 255, 0.03);
-            --bg-card-hover: rgba(255, 255, 255, 0.06);
-            --text-primary: #ffffff;
-            --text-secondary: rgba(255, 255, 255, 0.7);
-            --text-muted: rgba(255, 255, 255, 0.45);
-            --border: rgba(255, 255, 255, 0.08);
-            --gradient-1: linear-gradient(135deg, #00d4ff 0%, #7c3aed 50%, #ff6b6b 100%);
-            --gradient-2: linear-gradient(135deg, #1e3a5f 0%, #0f2847 100%);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Noto Sans SC', -apple-system, sans-serif;
-            background: var(--bg-dark);
-            color: var(--text-primary);
-            overflow-x: hidden;
-            line-height: 1.8;
-        }
-
-        /* Particle Canvas */
-        #particles-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 0;
-            pointer-events: none;
-        }
-
-        /* Scrollbar */
-        ::-webkit-scrollbar {
-            width: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: var(--bg-dark);
-        }
-        ::-webkit-scrollbar-thumb {
-            background: var(--primary);
-            border-radius: 3px;
-        }
-
-        /* Navigation */
-        .nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 1000;
-            padding: 15px 30px;
-            background: rgba(10, 14, 23, 0.85);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-bottom: 1px solid var(--border);
-            transition: all 0.3s ease;
-        }
-
-        .nav.hidden {
-            transform: translateY(-100%);
-        }
-
-        .nav-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .nav-logo {
-            font-size: 20px;
-            font-weight: 900;
-            background: var(--gradient-1);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 30px;
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 500;
-            transition: color 0.3s;
-            position: relative;
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--primary);
-            transition: width 0.3s;
-        }
-
-        .nav-links a:hover {
-            color: var(--primary);
-        }
-
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-
-        .nav-mobile-toggle {
-            display: none;
-            background: none;
-            border: none;
-            color: var(--text-primary);
-            font-size: 24px;
-            cursor: pointer;
-        }
-
-        /* Hero Section */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            z-index: 1;
-            padding: 100px 20px 60px;
-        }
-
-        .hero-content {
-            text-align: center;
-            max-width: 800px;
-        }
-
-        .hero-badge {
-            display: inline-block;
-            padding: 8px 24px;
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 50px;
-            font-size: 13px;
-            color: var(--primary);
-            margin-bottom: 30px;
-            animation: float 3s ease-in-out infinite;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
-        }
-
-        .hero h1 {
-            font-size: clamp(36px, 8vw, 72px);
-            font-weight: 900;
-            line-height: 1.1;
-            margin-bottom: 20px;
-        }
-
-        .hero h1 span {
-            background: var(--gradient-1);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .hero-subtitle {
-            font-size: clamp(16px, 3vw, 22px);
-            color: var(--text-secondary);
-            font-weight: 300;
-            margin-bottom: 40px;
-        }
-
-        .hero-stats {
-            display: flex;
-            justify-content: center;
-            gap: 50px;
-            flex-wrap: wrap;
-            margin-top: 50px;
-        }
-
-        .stat-item {
-            text-align: center;
-        }
-
-        .stat-number {
-            font-size: clamp(32px, 5vw, 48px);
-            font-weight: 900;
-            background: var(--gradient-1);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .stat-label {
-            font-size: 13px;
-            color: var(--text-muted);
-            margin-top: 5px;
-        }
-
-        .scroll-indicator {
-            position: absolute;
-            bottom: 30px;
-            left: 50%;
-            transform: translateX(-50%);
-            animation: bounce 2s infinite;
-        }
-
-        @keyframes bounce {
-            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
-            40% { transform: translateX(-50%) translateY(-15px); }
-            60% { transform: translateX(-50%) translateY(-8px); }
-        }
-
-        .scroll-indicator span {
-            display: block;
-            width: 24px;
-            height: 40px;
-            border: 2px solid var(--primary);
-            border-radius: 12px;
-            position: relative;
-        }
-
-        .scroll-indicator span::after {
-            content: '';
-            position: absolute;
-            top: 8px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 4px;
-            height: 8px;
-            background: var(--primary);
-            border-radius: 2px;
-            animation: scrollWheel 2s infinite;
-        }
-
-        @keyframes scrollWheel {
-            0% { opacity: 1; top: 8px; }
-            100% { opacity: 0; top: 22px; }
-        }
-
-        /* Section */
-        .section {
-            padding: 100px 20px;
-            position: relative;
-            z-index: 1;
-        }
-
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-        }
-
-        .section-header {
-            text-align: center;
-            margin-bottom: 60px;
-        }
-
-        .section-tag {
-            display: inline-block;
-            padding: 6px 16px;
-            background: rgba(0, 212, 255, 0.1);
-            border: 1px solid rgba(0, 212, 255, 0.3);
-            border-radius: 50px;
-            font-size: 12px;
-            color: var(--primary);
-            margin-bottom: 15px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-        }
-
-        .section-title {
-            font-size: clamp(28px, 5vw, 40px);
-            font-weight: 900;
-            margin-bottom: 15px;
-        }
-
-        .section-desc {
-            color: var(--text-secondary);
-            font-size: 16px;
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        /* Glass Card */
-        .glass-card {
-            background: var(--bg-card);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 40px;
-            transition: all 0.4s ease;
-        }
-
-        .glass-card:hover {
-            background: var(--bg-card-hover);
-            border-color: rgba(0, 212, 255, 0.2);
-            transform: translateY(-5px);
-            box-shadow: 0 20px 60px rgba(0, 212, 255, 0.1);
-        }
-
-        /* About */
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 30px;
-        }
-
-        .about-text {
-            font-size: 15px;
-            color: var(--text-secondary);
-            line-height: 2;
-        }
-
-        .about-text strong {
-            color: var(--text-primary);
-        }
-
-        .highlight-stats {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-        }
-
-        .hstat {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 25px;
-            text-align: center;
-            transition: all 0.3s;
-        }
-
-        .hstat:hover {
-            border-color: var(--primary);
-            transform: scale(1.02);
-        }
-
-        .hstat-num {
-            font-size: 32px;
-            font-weight: 900;
-            background: var(--gradient-1);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .hstat-label {
-            font-size: 13px;
-            color: var(--text-muted);
-            margin-top: 8px;
-        }
-
-        /* Skills */
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 25px;
-        }
-
-        .skill-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 35px;
-            transition: all 0.4s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .skill-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 3px;
-            background: var(--gradient-1);
-            transform: scaleX(0);
-            transform-origin: left;
-            transition: transform 0.4s;
-        }
-
-        .skill-card:hover {
-            background: var(--bg-card-hover);
-            transform: translateY(-8px);
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
-        }
-
-        .skill-card:hover::before {
-            transform: scaleX(1);
-        }
-
-        .skill-icon {
-            width: 56px;
-            height: 56px;
-            background: var(--gradient-2);
-            border-radius: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 24px;
-            margin-bottom: 20px;
-            border: 1px solid var(--border);
-        }
-
-        .skill-title {
-            font-size: 18px;
-            font-weight: 700;
-            margin-bottom: 10px;
-        }
-
-        .skill-desc {
-            font-size: 14px;
-            color: var(--text-secondary);
-            line-height: 1.8;
-        }
-
-        /* Timeline */
-        .timeline {
-            position: relative;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .timeline::before {
-            content: '';
-            position: absolute;
-            left: 50%;
-            transform: translateX(-50%);
-            top: 0;
-            bottom: 0;
-            width: 2px;
-            background: var(--gradient-1);
-            opacity: 0.3;
-        }
-
-        .timeline-item {
-            position: relative;
-            margin-bottom: 50px;
-            width: 50%;
-            padding: 0 40px;
-        }
-
-        .timeline-item:nth-child(odd) {
-            left: 0;
-            text-align: right;
-        }
-
-        .timeline-item:nth-child(even) {
-            left: 50%;
-            text-align: left;
-        }
-
-        .timeline-dot {
-            position: absolute;
-            width: 20px;
-            height: 20px;
-            background: var(--bg-dark);
-            border: 3px solid var(--primary);
-            border-radius: 50%;
-            top: 5px;
-            z-index: 2;
-        }
-
-        .timeline-item:nth-child(odd) .timeline-dot {
-            right: -10px;
-        }
-
-        .timeline-item:nth-child(even) .timeline-dot {
-            left: -10px;
-        }
-
-        .timeline-content {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 30px;
-            transition: all 0.3s;
-        }
-
-        .timeline-content:hover {
-            border-color: rgba(0, 212, 255, 0.3);
-            box-shadow: 0 10px 40px rgba(0, 212, 255, 0.1);
-        }
-
-        .timeline-title {
-            font-size: 18px;
-            font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 5px;
-        }
-
-        .timeline-company {
-            font-size: 14px;
-            color: var(--text-secondary);
-            margin-bottom: 5px;
-        }
-
-        .timeline-date {
-            font-size: 12px;
-            color: var(--text-muted);
-            margin-bottom: 15px;
-        }
-
-        .timeline-list {
-            list-style: none;
-        }
-
-        .timeline-list li {
-            font-size: 13px;
-            color: var(--text-secondary);
-            margin-bottom: 8px;
-            line-height: 1.7;
-        }
-
-        .timeline-item:nth-child(odd) .timeline-list li {
-            padding-right: 0;
-        }
-
-        /* Projects */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 25px;
-        }
-
-        .project-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 30px;
-            transition: all 0.4s;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .project-card::after {
-            content: '';
-            position: absolute;
-            top: -100px;
-            right: -100px;
-            width: 200px;
-            height: 200px;
-            background: radial-gradient(circle, rgba(0, 212, 255, 0.1) 0%, transparent 70%);
-            transition: all 0.4s;
-        }
-
-        .project-card:hover {
-            transform: translateY(-5px);
-            border-color: rgba(0, 212, 255, 0.2);
-        }
-
-        .project-card:hover::after {
-            top: -50px;
-            right: -50px;
-        }
-
-        .project-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 15px;
-        }
-
-        .project-name {
-            font-size: 17px;
-            font-weight: 700;
-        }
-
-        .project-scale {
-            background: rgba(0, 212, 255, 0.1);
-            color: var(--primary);
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: 600;
-            white-space: nowrap;
-        }
-
-        .project-meta {
-            display: flex;
-            gap: 15px;
-            margin-bottom: 15px;
-            flex-wrap: wrap;
-        }
-
-        .project-tag {
-            font-size: 12px;
-            color: var(--text-muted);
-            background: var(--bg-card-hover);
-            padding: 3px 10px;
-            border-radius: 8px;
-        }
-
-        .project-role {
-            display: inline-block;
-            background: var(--gradient-1);
-            padding: 4px 14px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: 600;
-            color: white;
-        }
-
-        /* Academic & Social */
-        .info-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 30px;
-        }
-
-        .info-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 35px;
-        }
-
-        .info-card h3 {
-            font-size: 20px;
-            font-weight: 700;
-            margin-bottom: 25px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .info-card h3 .icon {
-            font-size: 24px;
-        }
-
-        .info-list {
-            list-style: none;
-        }
-
-        .info-list li {
-            padding: 10px 0;
-            border-bottom: 1px solid var(--border);
-            font-size: 14px;
-            color: var(--text-secondary);
-            transition: color 0.3s;
-        }
-
-        .info-list li:hover {
-            color: var(--text-primary);
-        }
-
-        .info-list li:last-child {
-            border-bottom: none;
-        }
-
-        /* Awards */
-        .awards-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-        }
-
-        .award-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 30px;
-            text-align: center;
-            transition: all 0.3s;
-        }
-
-        .award-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--primary);
-        }
-
-        .award-icon {
-            font-size: 40px;
-            margin-bottom: 15px;
-        }
-
-        .award-number {
-            font-size: 36px;
-            font-weight: 900;
-            background: var(--gradient-1);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .award-label {
-            font-size: 14px;
-            color: var(--text-secondary);
-            margin-top: 5px;
-        }
-
-        .award-detail {
-            margin-top: 8px;
-            font-size: 12px;
-            color: var(--text-muted);
-        }
-
-        /* Contact */
-        .contact-section {
-            text-align: center;
-            padding: 100px 20px;
-        }
-
-        .contact-title {
-            font-size: clamp(28px, 5vw, 40px);
-            font-weight: 900;
-            margin-bottom: 20px;
-        }
-
-        .contact-desc {
-            color: var(--text-secondary);
-            margin-bottom: 40px;
-        }
-
-        .contact-links {
-            display: flex;
-            justify-content: center;
-            gap: 30px;
-            flex-wrap: wrap;
-        }
-
-        .contact-item {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 15px 30px;
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 50px;
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-size: 14px;
-            transition: all 0.3s;
-        }
-
-        .contact-item:hover {
-            border-color: var(--primary);
-            color: var(--primary);
-            transform: translateY(-3px);
-        }
-
-        /* Footer */
-        .footer {
-            text-align: center;
-            padding: 40px 20px;
-            border-top: 1px solid var(--border);
-            color: var(--text-muted);
-            font-size: 13px;
-        }
-
-        /* Animations */
-        .fade-in {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.8s ease, transform 0.8s ease;
-        }
-
-        .fade-in.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-                position: absolute;
-                top: 60px;
-                left: 0;
-                right: 0;
-                background: rgba(10, 14, 23, 0.98);
-                flex-direction: column;
-                padding: 20px;
-                gap: 15px;
-            }
-
-            .nav-links.active {
-                display: flex;
-            }
-
-            .nav-mobile-toggle {
-                display: block;
-            }
-
-            .about-grid,
-            .info-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .highlight-stats {
-                grid-template-columns: 1fr 1fr;
-            }
-
-            .timeline::before {
-                left: 20px;
-            }
-
-            .timeline-item {
-                width: 100%;
-                left: 0 !important;
-                padding-left: 50px;
-                padding-right: 0;
-                text-align: left !important;
-            }
-
-            .timeline-item:nth-child(even) {
-                left: 0;
-            }
-
-            .timeline-dot {
-                left: 11px !important;
-                right: auto !important;
-            }
-
-            .hero-stats {
-                gap: 25px;
-            }
-
-            .projects-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .section {
-                padding: 60px 15px;
-            }
-
-            .glass-card,
-            .skill-card,
-            .project-card,
-            .info-card {
-                padding: 25px;
-            }
-
-            .hero-badge {
-                font-size: 11px;
-                padding: 6px 16px;
-            }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>陈旭 | 城市规划与大型片区开发</title>
+<meta name="claude:search" content="城市规划师陈旭的个人网站，科技感规划图纸风格。首页是会随鼠标起伏的线框地形、文字解码动画和实时坐标读数，向下依次是简介、能力、经历、同比例尺项目对比、数字产品、荣誉与联系方式。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;500;900&family=Noto+Sans+SC:wght@300;400&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#E5E2DB; --ink:#3A3E44; --line:#5E7268; --faint:rgba(94,114,104,.22); --red:#A26E6B; --blue:#7E94A6; --mute:#77746E;
+  --serif:"Noto Serif SC","Songti SC",SimSun,serif; --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif; --hud:"Space Grotesk","Noto Sans SC",sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px); color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#26292D;--ink:#E6E2DA;--line:#A5B9AE;--faint:rgba(165,185,174,.2);--red:#D1A8A3;--blue:#93A8BC;--mute:#A09E99;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#26292D;--ink:#E6E2DA;--line:#A5B9AE;--faint:rgba(165,185,174,.2);--red:#D1A8A3;--blue:#93A8BC;--mute:#A09E99;color-scheme:dark}
+:root[data-theme="light"]{--bg:#E5E2DB;--ink:#3A3E44;--line:#5E7268;--faint:rgba(94,114,104,.22);--red:#A26E6B;--blue:#7E94A6;--mute:#77746E;color-scheme:light}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 1.05rem/1.95 var(--serif);overflow-x:hidden}
+
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+::selection{background:var(--red);color:var(--bg)}
+#bar{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:3px;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:60;opacity:.8}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;border-bottom:1px solid var(--line)}
+#cv{position:absolute;inset:0;width:100%;height:100%}
+.hero::before,.hero::after{content:"";position:absolute;z-index:2;width:34px;height:34px;border:2px solid var(--line);pointer-events:none}
+.hero::before{left:14px;top:14px;border-right:0;border-bottom:0}
+.hero::after{right:14px;bottom:14px;border-left:0;border-top:0}
+.xh{position:absolute;z-index:1;background:var(--red);opacity:.4;pointer-events:none;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+#xh1{left:0;right:0;height:1px;top:0}#xh2{top:0;bottom:0;width:1px;left:0}
+nav{position:relative;z-index:3;display:flex;gap:1.6rem;padding:1.6rem clamp(1.4rem,4vw,3.5rem) 0;overflow-x:auto;font:400 .85rem var(--hud);letter-spacing:.18em;scrollbar-width:none}
+nav a{white-space:nowrap;padding-bottom:3px;border-bottom:1px solid transparent;transition:border-color .2s,color .2s}
+nav a:hover{border-color:var(--red);color:var(--red)}
+.hud{position:relative;z-index:3;display:flex;justify-content:space-between;gap:1rem;padding:1rem clamp(1.4rem,4vw,3.5rem) 0;font:400 .78rem/1.6 var(--hud);color:var(--mute);letter-spacing:.08em}
+.hud b{color:var(--line);font-weight:400}
+.name{position:relative;z-index:3;padding:0 clamp(1.4rem,4vw,3.5rem)}
+h1{animation:soft 2.2s cubic-bezier(.22,.8,.3,1) both;position:relative;margin:0;font:900 clamp(7.5rem,29vw,24rem)/.85 var(--serif);letter-spacing:-.04em;margin-left:-.04em;text-shadow:0 0 40px var(--faint)}
+h1::before,h1::after{content:attr(data-t);position:absolute;left:0;top:0;opacity:0;pointer-events:none}
+h1::before{color:var(--red);mix-blend-mode:screen}h1::after{color:var(--line);mix-blend-mode:screen}
+h1.g::before{opacity:.9;animation:gl1 .4s steps(2) both}h1.g::after{opacity:.9;animation:gl2 .4s steps(2) both}
+@keyframes soft{from{opacity:0;filter:blur(18px);transform:translateY(18px)}to{opacity:1;filter:none;transform:none}}
+@keyframes gl1{0%{transform:translate(-7px,2px);clip-path:inset(10% 0 60% 0)}50%{transform:translate(6px,-2px);clip-path:inset(55% 0 12% 0)}100%{transform:translate(-3px,0);clip-path:inset(30% 0 40% 0)}}
+@keyframes gl2{0%{transform:translate(7px,-2px);clip-path:inset(60% 0 8% 0)}50%{transform:translate(-6px,2px);clip-path:inset(8% 0 62% 0)}100%{transform:translate(3px,0);clip-path:inset(42% 0 28% 0)}}
+.sub{margin:1.4rem 0 0;font:400 clamp(1.05rem,2vw,1.6rem)/1.6 var(--sans);letter-spacing:.1em;min-height:1.7em}
+.sub b{font-weight:400;color:var(--line)}
+.sub i{display:inline-block;width:.6ch;height:1.1em;background:var(--red);vertical-align:-.15em;margin-left:.3ch;animation:bl 1.8s ease-in-out infinite}
+@keyframes bl{50%{opacity:0}}
+.tb{position:relative;z-index:3;align-self:flex-end;margin:1.5rem clamp(1.4rem,4vw,3.5rem) clamp(1.6rem,3vw,2.6rem);background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(8px);border:1px solid var(--line);font:400 .8rem/1.5 var(--sans);display:grid;grid-template-columns:auto 1fr;min-width:min(100%,21rem)}
+.tb span{padding:.4rem .9rem;border-bottom:1px solid var(--faint)}
+.tb span:nth-child(odd){color:var(--mute);border-right:1px solid var(--faint)}
+.tb span:nth-last-child(-n+2){border-bottom:0}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#8FAF9A;margin-right:.5rem;animation:pu 3.4s ease-in-out infinite}
+@keyframes pu{50%{opacity:.35;box-shadow:0 0 8px #8FAF9A}}
+
+/* ticker */
+.tk{overflow:hidden;border-bottom:1px solid var(--line);background:var(--faint);padding:.7rem 0;white-space:nowrap}
+.tk div{display:inline-block;animation:mq 80s linear infinite;font:700 1.1rem var(--hud);letter-spacing:.12em}
+.tk span{margin:0 1.6rem}.tk s{color:var(--red);text-decoration:none}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* sections */
+section{display:grid;grid-template-columns:minmax(7rem,16vw) 1fr;gap:0 clamp(1rem,4vw,4rem);padding:clamp(4rem,9vw,8rem) clamp(1.4rem,4vw,3.5rem);border-bottom:1px solid var(--faint)}
+section>h2{margin:0;font:900 clamp(3.6rem,8.5vw,7rem)/1.05 var(--serif);writing-mode:vertical-rl;letter-spacing:.1em;align-self:start;position:sticky;top:2rem;color:transparent;-webkit-text-stroke:1.5px var(--line);transition:color 1.8s .2s ease,text-shadow 1.8s .2s ease}
+.in>h2,section>h2.in{color:var(--ink);text-shadow:0 0 30px var(--faint)}
+.body{max-width:46rem}
+h3{font:500 1.25rem/1.5 var(--serif);margin:0 0 .3rem}
+.lede{font-size:clamp(1.25rem,2.4vw,1.7rem);line-height:1.8;font-weight:500;margin:0 0 1.6rem}
+.lede em{font-style:normal;color:var(--line)}
+.small{font:400 .9rem/1.8 var(--sans);color:var(--mute)}
+.ruled>div,.job,.award,.plist div{position:relative}
+.ruled>div,.job{padding:1.3rem 0}
+.ruled>div::before,.job::before,.award::before,.plist div::before,.prod a::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--line);transform-origin:0 0}
+.ruled p{margin:0}
+.nums{display:flex;gap:2.4rem;flex-wrap:wrap;margin:2rem 0 0}
+.nums div{font:400 .85rem var(--sans);color:var(--mute)}
+.nums b{display:block;font:700 clamp(2.4rem,5vw,3.4rem)/1.1 var(--hud);color:var(--ink)}
+.nums b::after{content:attr(data-u);font-size:.45em;color:var(--line);margin-left:.15em}
+.job{display:grid;grid-template-columns:7.5rem 1fr;gap:.4rem 1.6rem}
+.job .yr{font:700 1.4rem/1.3 var(--hud);color:var(--line)}
+.job ul{margin:.6rem 0 0;padding-left:1.1rem}.job li{margin:.15rem 0}.job li::marker{color:var(--red)}
+
+/* scale figure */
+.scale{display:flex;flex-wrap:wrap;align-items:flex-end;gap:1.6rem;--u:clamp(26px,6.2vw,42px);margin:0 0 .8rem}
+.plot{position:relative;width:calc(var(--k)*var(--u));height:calc(var(--k)*var(--u));padding:.6rem .7rem;font:400 .8rem/1.4 var(--sans);background:linear-gradient(var(--faint) 1px,transparent 1px) 0 0/var(--u) var(--u),linear-gradient(90deg,var(--faint) 1px,transparent 1px) 0 0/var(--u) var(--u);transform:scale(.05);opacity:0;transform-origin:0 100%;transition:transform 2s cubic-bezier(.22,.8,.3,1),opacity 1.2s}
+.in .plot{transform:none;opacity:1}.in .plot:nth-child(2){transition-delay:.25s}.in .plot:nth-child(3){transition-delay:.5s}
+.plot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.plot rect{fill:none;stroke:var(--red);stroke-width:2;stroke-dasharray:9 6;animation:ants 6s linear infinite}
+@keyframes ants{to{stroke-dashoffset:-15}}
+.plot b{display:block;font:500 .95rem/1.3 var(--serif);position:relative}
+.plot i{position:absolute;right:.6rem;bottom:.4rem;font:700 .95rem var(--hud);font-style:normal;color:var(--red)}
+.plist{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:0 2rem;margin-top:2rem}
+.plist div{padding:.9rem 0}.plist b{font-weight:500;display:block}
+
+/* products */
+.prod{border-bottom:1px solid var(--line);margin-bottom:2.5rem}
+.prod a{position:relative;overflow:hidden;display:grid;grid-template-columns:1fr auto;gap:.2rem 1.5rem;padding:1rem .5rem;transition:padding .25s}
+.prod a::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,var(--faint),transparent);transform:translateX(-101%);transition:transform 1.2s ease}
+.prod a:hover::after{transform:translateX(101%)}
+.prod a:hover{padding-left:1.2rem}
+.prod strong{font-weight:500;font-size:1.1rem}
+.prod span{font:400 .84rem/1.7 var(--sans);color:var(--mute);grid-column:1}
+.prod em{grid-row:1/3;grid-column:2;align-self:center;font:700 .85rem var(--hud);font-style:normal;color:var(--red);transition:transform .25s}
+.prod a:hover em{transform:translateX(6px)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:2rem}
+.two ul{margin:0;padding:0;list-style:none}.two li{padding:.35rem 0;font:400 .92rem/1.7 var(--sans)}
+.award{display:grid;grid-template-columns:5.5rem 1fr;padding:.9rem 0}
+.award b{font:700 1.2rem var(--hud);color:var(--line)}
+.contact a.big{display:block;width:max-content;max-width:100%;font:700 clamp(1.5rem,5.2vw,3.6rem)/1.35 var(--hud);background:linear-gradient(var(--red),var(--red)) 0 100%/0 3px no-repeat;transition:background-size .5s,color .3s;overflow-wrap:anywhere}
+.contact a.big:hover{background-size:100% 3px;color:var(--line)}
+footer{padding:2rem clamp(1.4rem,4vw,3.5rem);font:400 .8rem var(--sans);color:var(--mute)}
+
+/* reveal: only hidden when JS is running */
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity 1.5s ease,transform 1.5s cubic-bezier(.22,.8,.3,1)}
+.js .in .rv,.js .rv.in{opacity:1;transform:none}
+.js .ruled>div::before,.js .job::before,.js .award::before,.js .plist div::before,.js .prod a::before{transform:scaleX(0);transition:transform 1s .1s}
+.js .in .ruled>div::before,.js .in .job::before,.js .in .award::before,.js .in .plist div::before,.js .in .prod a::before{transform:none}
+@media (max-width:700px){
+  section{grid-template-columns:1fr}
+  section>h2{writing-mode:horizontal-tb;position:static;margin-bottom:1.4rem}
+  .job{grid-template-columns:1fr}.tb{align-self:stretch}.hud span:last-child{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}.tk div,.plot rect,.dot,.sub i{animation:none}
+  .js .rv,.plot{opacity:1;transform:none;transition:none}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-    <canvas id="particles-canvas"></canvas>
+<div id="bar"></div>
 
-    <!-- Navigation -->
-    <nav class="nav" id="nav">
-        <div class="nav-content">
-            <div class="nav-logo">陈旭</div>
-            <button class="nav-mobile-toggle" onclick="toggleNav()">☰</button>
-            <ul class="nav-links" id="navLinks">
-                <li><a href="#about">关于</a></li>
-                <li><a href="#skills">能力</a></li>
-                <li><a href="#experience">经历</a></li>
-                <li><a href="#projects">项目</a></li>
-                <li><a href="#products">产品</a></li>
-                <li><a href="#awards">荣誉</a></li>
-                <li><a href="#contact">联系</a></li>
-            </ul>
-        </div>
-    </nav>
+<header class="hero" id="top">
+  <canvas id="cv" aria-hidden="true"></canvas>
+  <div class="xh" id="xh1"></div><div class="xh" id="xh2"></div>
+  <nav><a href="#about">简介</a><a href="#skills">能力</a><a href="#experience">经历</a><a href="#projects">项目</a><a href="#products">产品</a><a href="#awards">荣誉</a><a href="#contact">联系</a></nav>
+  <div class="hud"><span><b>N 39.0842°　E 117.2009°</b>　天津</span><span>光标 <b id="cur">——</b></span></div>
+  <div class="name">
+    <h1 id="nm" data-t="陈旭">陈旭</h1>
+    <p class="sub"><span id="ty"></span><i></i></p>
+  </div>
+  <div class="tb">
+    <span>设计</span><span>陈旭</span>
+    <span>资质</span><span>注册城乡规划师　正高级工程师</span>
+    <span>单位</span><span>天津市城市规划设计研究总院</span>
+    <span>状态</span><span><i class="dot"></i>在线　<b id="clk" style="font:400 .8rem var(--hud);font-weight:400"></b></span>
+  </div>
+</header>
 
-    <!-- Hero -->
-    <section class="hero">
-        <div class="hero-content">
-            <div class="hero-badge">✦ 注册城乡规划师 · 正高级工程师</div>
-            <h1>陈 <span>旭</span></h1>
-            <p class="hero-subtitle">城市规划 / 土地一级整理与二级开发 / 大型片区规划落地</p>
-            <div class="hero-stats">
-                <div class="stat-item">
-                    <div class="stat-number">20<span style="font-size:24px">+</span></div>
-                    <div class="stat-label">年从业经验</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number">60<span style="font-size:24px">+</span></div>
-                    <div class="stat-label">平方公里级项目</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number">30<span style="font-size:24px">+</span></div>
-                    <div class="stat-label">项荣誉奖项</div>
-                </div>
-            </div>
-        </div>
-        <div class="scroll-indicator">
-            <span></span>
-        </div>
-    </section>
+<div class="tk"><div id="tkc"></div></div>
 
-    <!-- About -->
-    <section class="section" id="about">
-        <div class="container">
-            <div class="section-header fade-in">
-                <div class="section-tag">ABOUT</div>
-                <h2 class="section-title">个人简介</h2>
-            </div>
-            <div class="about-grid">
-                <div class="glass-card fade-in">
-                    <p class="about-text">
-                        近<strong>20年</strong>城市规划与大型片区开发全流程管理经验，现任天津市城市规划设计研究总院有限公司建筑设计一院<strong>副院长</strong>，<strong>正高级工程师</strong>。履历覆盖外资设计院（AECOM）、大型国企投资平台（天津滨海投资，类市城投职能）及头部规划设计院，具备从一级土地整理到二级开发建设的完整实践链条。
-                    </p>
-                    <p class="about-text" style="margin-top: 20px;">
-                        专注于一级整理与二级开发之间的工程时序整体协调，擅长将规划意图转化为可实施的建设方案。具备丰富的政府对接经验（市级/区级常态化沟通），英文流利。
-                    </p>
-                </div>
-                <div class="highlight-stats fade-in">
-                    <div class="hstat">
-                        <div class="hstat-num">30</div>
-                        <div class="hstat-label">平方公里 ×2</div>
-                    </div>
-                    <div class="hstat">
-                        <div class="hstat-num">650</div>
-                        <div class="hstat-label">万㎡ 雄安建设量</div>
-                    </div>
-                    <div class="hstat">
-                        <div class="hstat-num">20</div>
-                        <div class="hstat-label">余篇论文</div>
-                    </div>
-                    <div class="hstat">
-                        <div class="hstat-num">8</div>
-                        <div class="hstat-label">册参编著作</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<section id="about">
+  <h2>简介</h2>
+  <div class="body">
+    <p class="lede rv">近<em>二十年</em>，从一级土地整理做到二级开发建设，专注两者之间的工程时序。</p>
+    <p class="rv">现任天津市城市规划设计研究总院有限公司建筑设计一院副院长、正高级工程师。履历覆盖外资设计院（AECOM）、大型国企投资平台（天津滨海投资，职能类似市城投）与头部规划设计院，走完了从土地整理到建成落地的完整链条。</p>
+    <p class="rv">擅长把规划意图转化为可实施的建设方案；与市级、区级政府保持常态化沟通；英文流利。</p>
+    <div class="nums rv">
+      <div><b data-n="20" data-u="+">0</b>年从业经验</div>
+      <div><b data-n="60" data-u="+">0</b>平方公里级项目</div>
+      <div><b data-n="650" data-u="万">0</b>㎡ 雄安建设量</div>
+      <div><b data-n="20" data-u="余">0</b>篇论文，8册著作</div>
+    </div>
+  </div>
+</section>
 
-    <!-- Skills -->
-    <section class="section" id="skills">
-        <div class="container">
-            <div class="section-header fade-in">
-                <div class="section-tag">SKILLS</div>
-                <h2 class="section-title">核心能力</h2>
-            </div>
-            <div class="skills-grid">
-                <div class="skill-card fade-in">
-                    <div class="skill-icon">🗺️</div>
-                    <h3 class="skill-title">大型片区规划落地</h3>
-                    <p class="skill-desc">主导/参与多个数十平方公里级片区的一级土地整理与二级开发，擅长总体规划、控规修编、工程时序统筹及建设实施协调</p>
-                </div>
-                <div class="skill-card fade-in">
-                    <div class="skill-icon">🔗</div>
-                    <h3 class="skill-title">一二级开发协同</h3>
-                    <p class="skill-desc">精通土地一级整理（征地、拆迁、市政配套）与二级开发（建筑、产业导入）之间的衔接逻辑，确保规划意图落地</p>
-                </div>
-                <div class="skill-card fade-in">
-                    <div class="skill-icon">🏛️</div>
-                    <h3 class="skill-title">政府关系与跨部门协调</h3>
-                    <p class="skill-desc">8年以上与天津市政府、雄安新区管委会及各区政府常态化对接经验，擅长土地获取、规划审批、建设许可等关键环节的推动</p>
-                </div>
-                <div class="skill-card fade-in">
-                    <div class="skill-icon">🌐</div>
-                    <h3 class="skill-title">多类型项目经验</h3>
-                    <p class="skill-desc">覆盖外资设计院（AECOM国际项目）、大型国企投资平台（天津滨海投资）、头部规划设计院（天规院）三类组织形态</p>
-                </div>
-                <div class="skill-card fade-in">
-                    <div class="skill-icon">📐</div>
-                    <h3 class="skill-title">技术标准与学术研究</h3>
-                    <p class="skill-desc">参编天津市地方标准，参与自然资源部课题；发表论文20余篇，参编著作8册</p>
-                </div>
-            </div>
-        </div>
-    </section>
+<section id="skills">
+  <h2>能力</h2>
+  <div class="body ruled">
+    <div class="rv"><h3>大型片区规划落地</h3><p class="small">主导、参与多个数十平方公里级片区的一级土地整理与二级开发，覆盖总体规划、控规修编、工程时序统筹与建设实施协调。</p></div>
+    <div class="rv"><h3>一二级开发协同</h3><p class="small">熟悉征地、拆迁、市政配套与建筑、产业导入之间的衔接逻辑，确保规划意图不在中途走样。</p></div>
+    <div class="rv"><h3>政府关系与跨部门协调</h3><p class="small">8年以上与天津市政府、雄安新区管委会及各区政府对接，推动土地获取、规划审批、建设许可等关键环节。</p></div>
+    <div class="rv"><h3>多类型项目经验</h3><p class="small">外资设计院的国际项目、国企投资平台的开发管理、规划设计院的技术主持，三种视角都做过。</p></div>
+    <div class="rv"><h3>技术标准与学术研究</h3><p class="small">参编天津市地方标准，参与自然资源部课题；发表论文20余篇，参编著作8册。</p></div>
+  </div>
+</section>
 
-    <!-- Experience -->
-    <section class="section" id="experience">
-        <div class="container">
-            <div class="section-header fade-in">
-                <div class="section-tag">EXPERIENCE</div>
-                <h2 class="section-title">工作经历</h2>
-            </div>
-            <div class="timeline">
-                <div class="timeline-item fade-in">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-title">建筑设计一院 副院长</div>
-                        <div class="timeline-company">天津市城市规划设计研究总院有限公司</div>
-                        <div class="timeline-date">2010 — 至今</div>
-                        <ul class="timeline-list">
-                            <li>主导雄安新区容西片区（7.8km²，650万㎡）规划落地</li>
-                            <li>350万㎡还迁安置房 + 300万㎡商业工服配套</li>
-                            <li>天津文化中心、解放南路片区、泰安道街区</li>
-                            <li>参编天津市地方标准 DB2/T 1040-2021</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="timeline-item fade-in">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-title">前期设计部负责人</div>
-                        <div class="timeline-company">天津滨海投资有限公司</div>
-                        <div class="timeline-date">2004 — 2006</div>
-                        <ul class="timeline-list">
-                            <li>呼和浩特东河新城一级整理（30km²）</li>
-                            <li>团泊新城一级整理（30km²）</li>
-                            <li>成吉思汗大街沿线开发整理（8km）</li>
-                            <li>北京顺义新城、阿联酋萨蒂亚岛</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="timeline-item fade-in">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-title">城市设计师</div>
-                        <div class="timeline-company">AECOM（香港/上海/墨尔本）</div>
-                        <div class="timeline-date">2006 — 2007</div>
-                        <ul class="timeline-list">
-                            <li>阿联酋萨蒂亚岛整体开发</li>
-                            <li>北京副中心城市设计</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<section id="experience">
+  <h2>经历</h2>
+  <div class="body">
+    <div class="job rv"><div class="yr">2010<br>至今</div><div><h3>建筑设计一院 副院长</h3><div class="small">天津市城市规划设计研究总院有限公司</div>
+      <ul><li>主导雄安新区容西片区（7.8km²，650万㎡）规划落地</li><li>350万㎡还迁安置房，300万㎡商业工服配套</li><li>天津文化中心、解放南路片区、泰安道街区</li><li>参编天津市地方标准 DB2/T 1040-2021</li></ul></div></div>
+    <div class="job rv"><div class="yr">2006<br>2007</div><div><h3>城市设计师</h3><div class="small">AECOM（香港、上海、墨尔本）</div>
+      <ul><li>阿联酋萨蒂亚岛整体开发</li><li>北京副中心城市设计</li></ul></div></div>
+    <div class="job rv"><div class="yr">2004<br>2006</div><div><h3>前期设计部负责人</h3><div class="small">天津滨海投资有限公司</div>
+      <ul><li>呼和浩特东河新城一级整理（30km²）</li><li>团泊新城一级整理（30km²）</li><li>成吉思汗大街沿线开发整理（8km）</li><li>北京顺义新城</li></ul></div></div>
+    <div class="job rv"><div class="yr">学历</div><div><h3>哥伦比亚大学　城市规划理学硕士</h3><div class="small">哈尔滨工业大学　土木工程工学学士</div></div></div>
+  </div>
+</section>
 
-    <!-- Education -->
-    <section class="section" style="padding-top: 0;">
-        <div class="container">
-            <div class="info-grid">
-                <div class="info-card fade-in">
-                    <h3><span class="icon">🎓</span> 教育背景</h3>
-                    <ul class="info-list">
-                        <li><strong>哥伦比亚大学</strong> — 城市规划 理学硕士</li>
-                        <li><strong>哈尔滨工业大学</strong> — 土木工程 工学学士</li>
-                    </ul>
-                </div>
-                <div class="info-card fade-in">
-                    <h3><span class="icon">📜</span> 专业资质</h3>
-                    <ul class="info-list">
-                        <li>注册城乡规划师</li>
-                        <li>正高级工程师（2023年）</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
+<section id="projects">
+  <h2>项目</h2>
+  <div class="body" style="max-width:56rem">
+    <p class="lede rv">三个片区，同一比例尺。</p>
+    <div class="scale">
+      <div class="plot" style="--k:5.48"><svg><rect x="1" y="1" width="99%" height="99%"/></svg><b>呼和浩特东河新城</b>一级土地整理<i>30km²</i></div>
+      <div class="plot" style="--k:5.48"><svg><rect x="1" y="1" width="99%" height="99%"/></svg><b>团泊新城</b>一级整理，市政配套<i>30km²</i></div>
+      <div class="plot" style="--k:2.79"><svg><rect x="1" y="1" width="99%" height="99%"/></svg><b>雄安容西</b>规划落地<i>7.8km²</i></div>
+    </div>
+    <p class="small rv">方框面积与用地规模成正比。雄安容西片区建设量650万㎡。</p>
+    <div class="plist">
+      <div class="rv"><b>成吉思汗大街沿线</b><span class="small">8km，沿线开发，一二级协同</span></div>
+      <div class="rv"><b>阿联酋萨蒂亚岛</b><span class="small">国际项目，整体开发，AECOM</span></div>
+      <div class="rv"><b>天津文化中心</b><span class="small">城市名片，大型公建总图规划</span></div>
+    </div>
+  </div>
+</section>
 
-    <!-- Projects -->
-    <section class="section" id="projects">
-        <div class="container">
-            <div class="section-header fade-in">
-                <div class="section-tag">PROJECTS</div>
-                <h2 class="section-title">代表性项目</h2>
-            </div>
-            <div class="projects-grid">
-                <div class="project-card fade-in">
-                    <div class="project-header">
-                        <div class="project-name">雄安新区容西片区</div>
-                        <div class="project-scale">7.8km² / 650万㎡</div>
-                    </div>
-                    <div class="project-meta">
-                        <span class="project-tag">国家级新区</span>
-                        <span class="project-tag">规划落地</span>
-                    </div>
-                    <span class="project-role">主导</span>
-                </div>
-                <div class="project-card fade-in">
-                    <div class="project-header">
-                        <div class="project-name">呼和浩特东河新城</div>
-                        <div class="project-scale">30km²</div>
-                    </div>
-                    <div class="project-meta">
-                        <span class="project-tag">一级土地整理</span>
-                        <span class="project-tag">整体开发</span>
-                    </div>
-                    <span class="project-role">主导</span>
-                </div>
-                <div class="project-card fade-in">
-                    <div class="project-header">
-                        <div class="project-name">团泊新城</div>
-                        <div class="project-scale">30km²</div>
-                    </div>
-                    <div class="project-meta">
-                        <span class="project-tag">一级土地整理</span>
-                        <span class="project-tag">市政配套</span>
-                    </div>
-                    <span class="project-role">主导</span>
-                </div>
-                <div class="project-card fade-in">
-                    <div class="project-header">
-                        <div class="project-name">成吉思汗大街沿线</div>
-                        <div class="project-scale">8km</div>
-                    </div>
-                    <div class="project-meta">
-                        <span class="project-tag">沿线开发</span>
-                        <span class="project-tag">一二级协同</span>
-                    </div>
-                    <span class="project-role">主导</span>
-                </div>
-                <div class="project-card fade-in">
-                    <div class="project-header">
-                        <div class="project-name">阿联酋萨蒂亚岛</div>
-                        <div class="project-scale">国际项目</div>
-                    </div>
-                    <div class="project-meta">
-                        <span class="project-tag">整体开发</span>
-                        <span class="project-tag">AECOM</span>
-                    </div>
-                    <span class="project-role">参与</span>
-                </div>
-                <div class="project-card fade-in">
-                    <div class="project-header">
-                        <div class="project-name">天津文化中心</div>
-                        <div class="project-scale">城市名片</div>
-                    </div>
-                    <div class="project-meta">
-                        <span class="project-tag">大型公建</span>
-                        <span class="project-tag">总图规划</span>
-                    </div>
-                    <span class="project-role">核心成员</span>
-                </div>
-            </div>
-        </div>
-    </section>
+<section id="products">
+  <h2>产品</h2>
+  <div class="body" style="max-width:56rem">
+    <p class="lede rv">规划之外，自己写工具。</p>
+    <div class="prod">
+      <a class="rv" href="https://shipcleaning.ppsharon.top" target="_blank" rel="noopener"><strong>海卫一号 智能洗船机器人</strong><span>乐农科技，工业智能，创始人</span><em>打开</em></a>
+      <a class="rv" href="https://citystyle.ppsharon.top" target="_blank" rel="noopener"><strong>城市建筑风貌管控平台 V1.0</strong><span>GIS可视化，风貌管控</span><em>打开</em></a>
+      <a class="rv" href="https://toolkit.ppsharon.top" target="_blank" rel="noopener"><strong>城市更新工具箱</strong><span>天津政策智能检索（RAG）</span><em>打开</em></a>
+      <a class="rv" href="https://siteanalyzer.ppsharon.top" target="_blank" rel="noopener"><strong>商业选址智能分析</strong><span>GIS选址，POI分析，多方案对比</span><em>打开</em></a>
+      <a class="rv" href="https://www.ppsharon.top/aiib-map/" target="_blank" rel="noopener"><strong>AIIB 投资项目地图</strong><span>亚投行重点投资项目统计与交互地图</span><em>打开</em></a>
+      <a class="rv" href="https://www.ppsharon.top/global-map/" target="_blank" rel="noopener"><strong>全球择校地图</strong><span>北美、欧洲、东南亚及澳洲、中国，家庭升学工具</span><em>打开</em></a>
+      <a class="rv" href="https://www.ppsharon.top/museum-map/" target="_blank" rel="noopener"><strong>中国博物馆旅游地图</strong><span>全国博物馆分布，镇馆之宝导览，亲子出行</span><em>打开</em></a>
+      <a class="rv" href="https://www.ppsharon.top/aranya-map/" target="_blank" rel="noopener"><strong>阿那亚 3D 旅行导览</strong><span>333站实拍，10大业态，滨海度假</span><em>打开</em></a>
+      <a class="rv" href="https://www.ppsharon.top/kb/" target="_blank" rel="noopener"><strong>个人知识库</strong><span>多格式资料联动大模型，检索与写作、填表助手</span><em>打开</em></a>
+      <a class="rv" href="https://www.ppsharon.top/family-kb/" target="_blank" rel="noopener"><strong>家庭资料库</strong><span>家人资料独立口令，相互隔离，按需共享</span><em>打开</em></a>
+    </div>
+    <div class="two rv">
+      <div><h3>学术成果</h3><ul><li>论文20余篇（一作或通讯15篇）</li><li>著作8册（副主编3册）</li><li>天津市地方标准 DB2/T 1040-2021</li><li>自然资源部课题</li></ul></div>
+      <div><h3>社会职务</h3><ul><li>天津规划学会城市设计委员会委员</li><li>雄安新区管委会咨询专家</li><li>天津城建大学校外导师</li><li>天津131人才，达沃斯市民代表</li><li>国兴欧美同学会副会长</li></ul></div>
+    </div>
+  </div>
+</section>
 
-    <!-- Digital Products -->
-    <section class="section" id="products">
-        <div class="container">
-            <div class="section-header fade-in">
-                <div class="section-tag">DIGITAL PRODUCTS</div>
-                <h2 class="section-title">数字化产品</h2>
-                <p class="section-desc">自主开发的城市规划与工业智能工具</p>
-            </div>
-            <div class="projects-grid">
-                <a href="https://shipcleaning.ppsharon.top" target="_blank" class="project-card fade-in" style="text-decoration: none; display: block;">
-                    <div class="project-header">
-                        <div class="project-name">海卫一号</div>
-                        <div class="project-scale">智能洗船机器人</div>
-                    </div>
-                    <div class="project-meta">
-                        <span class="project-tag">乐农科技</span>
-                        <span class="project-tag">工业智能</span>
-                    </div>
-                    <span class="project-role">创始人</span>
-                </a>
-                <a href="https://citystyle.ppsharon.top" target="_blank" class="project-card fade-in" style="text-decoration: none; display: block;">
-                    <div class="project-header">
-                        <div class="project-name">城市建筑风貌管控平台</div>
-                        <div class="project-scale">V1.0</div>
-                    </div>
-                    <div class="project-meta">
-                        <span class="project-tag">GIS可视化</span>
-                        <span class="project-tag">风貌管控</span>
-                    </div>
-                </a>
-                <a href="https://toolkit.ppsharon.top" target="_blank" class="project-card fade-in" style="text-decoration: none; display: block;">
-                    <div class="project-header">
-                        <div class="project-name">城市更新工具箱</div>
-                        <div class="project-scale">政策智能检索</div>
-                    </div>
-                    <div class="project-meta">
-                        <span class="project-tag">RAG检索</span>
-                        <span class="project-tag">天津政策</span>
-                    </div>
-                </a>
-                <a href="https://siteanalyzer.ppsharon.top" target="_blank" class="project-card fade-in" style="text-decoration: none; display: block;">
-                    <div class="project-header">
-                        <div class="project-name">商业选址智能分析</div>
-                        <div class="project-scale">GIS选址分析</div>
-                    </div>
-                    <div class="project-meta">
-                        <span class="project-tag">POI分析</span>
-                        <span class="project-tag">多方案对比</span>
-                    </div>
-                </a>
-                <a href="https://www.ppsharon.top/aiib-map/" target="_blank" class="project-card fade-in" style="text-decoration: none; display: block;">
-                    <div class="project-header">
-                        <div class="project-name">AIIB 投资项目地图</div>
-                        <div class="project-scale">亚投行重点投资项目统计仪表盘</div>
-                    </div>
-                    <div class="project-meta">
-                        <span class="project-tag">交互地图</span>
-                        <span class="project-tag">MDB投资</span>
-                    </div>
-                    <span class="project-role">国际基建投资</span>
-                </a>
-                <a href="https://www.ppsharon.top/global-map/" target="_blank" class="project-card fade-in" style="text-decoration: none; display: block;">
-                    <div class="project-header">
-                        <div class="project-name">全球择校</div>
-                        <div class="project-scale">北美 · 欧洲 · 东南亚及澳洲 · 中国</div>
-                    </div>
-                    <div class="project-meta">
-                        <span class="project-tag">交互地图</span>
-                        <span class="project-tag">留学选校</span>
-                    </div>
-                    <span class="project-role">家庭升学工具</span>
-                </a>
-                <a href="https://www.ppsharon.top/museum-map/" target="_blank" class="project-card fade-in" style="text-decoration: none; display: block;">
-                    <div class="project-header">
-                        <div class="project-name">中国博物馆旅游地图</div>
-                        <div class="project-scale">全国博物馆分布 · 镇馆之宝导览</div>
-                    </div>
-                    <div class="project-meta">
-                        <span class="project-tag">交互地图</span>
-                        <span class="project-tag">亲子旅行</span>
-                    </div>
-                    <span class="project-role">家庭出行工具</span>
-                </a>
-            </div>
-        </div>
-    </section>
+<section id="awards">
+  <h2>荣誉</h2>
+  <div class="body">
+    <div class="nums rv" style="margin:0 0 2rem">
+      <div><b data-n="9" data-u="">0</b>国际奖项</div><div><b data-n="2" data-u="">0</b>国家级奖项</div><div><b data-n="20" data-u="+">0</b>省部级奖项</div>
+    </div>
+    <div class="award rv"><b>2025</b><span>数字中国创新大赛 数字城市百景奖</span></div>
+    <div class="award rv"><b>2025</b><span>京津冀协同发展最佳作品（一等奖）</span></div>
+    <div class="award rv"><b>2024</b><span>天津市“好房子”设计大赛一等奖</span></div>
+    <div class="award rv"><b>历年</b><span>海河杯一等成果、勘察设计一等成果等多项省部级奖项</span></div>
+  </div>
+</section>
 
-    <!-- Academic & Social -->
-    <section class="section" style="padding-top: 0;">
-        <div class="container">
-            <div class="info-grid">
-                <div class="info-card fade-in">
-                    <h3><span class="icon">📚</span> 学术成果</h3>
-                    <ul class="info-list">
-                        <li>发表论文 <strong>20余篇</strong>（一作/通讯15篇）</li>
-                        <li>参编著作 <strong>8册</strong>（副主编3册）</li>
-                        <li>参编天津市地方标准 DB2/T 1040-2021</li>
-                        <li>参与自然资源部课题研究</li>
-                    </ul>
-                </div>
-                <div class="info-card fade-in">
-                    <h3><span class="icon">🏅</span> 社会职务</h3>
-                    <ul class="info-list">
-                        <li>天津规划学会城市设计委员会委员</li>
-                        <li>雄安新区管委会咨询专家</li>
-                        <li>天津城建大学校外导师</li>
-                        <li>天津131人才 · 达沃斯市民代表</li>
-                        <li>国兴欧美同学会副会长</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
+<section id="contact" style="border-bottom:0">
+  <h2>联系</h2>
+  <div class="body contact">
+    <p class="lede rv">城市规划、片区开发与合作，欢迎来聊。</p>
+    <a class="big rv" href="mailto:18602698996@126.com">18602698996@126.com</a>
+    <a class="big rv" href="tel:18602698996" style="margin-top:.6rem">18602698996</a>
+  </div>
+</section>
 
-    <!-- Awards -->
-    <section class="section" id="awards">
-        <div class="container">
-            <div class="section-header fade-in">
-                <div class="section-tag">AWARDS</div>
-                <h2 class="section-title">荣誉奖项</h2>
-            </div>
-            <div class="awards-grid">
-                <div class="award-card fade-in">
-                    <div class="award-icon">🌍</div>
-                    <div class="award-number">9</div>
-                    <div class="award-label">国际奖项</div>
-                </div>
-                <div class="award-card fade-in">
-                    <div class="award-icon">🇨🇳</div>
-                    <div class="award-number">2</div>
-                    <div class="award-label">国家级奖项</div>
-                </div>
-                <div class="award-card fade-in">
-                    <div class="award-icon">🏆</div>
-                    <div class="award-number">20+</div>
-                    <div class="award-label">省部级奖项</div>
-                </div>
-            </div>
-            <div style="margin-top: 30px;">
-                <div class="glass-card fade-in" style="text-align: center;">
-                    <p style="color: var(--text-secondary); font-size: 15px; line-height: 2.2;">
-                        2025年 数字中国创新大赛 数字城市百景奖<br>
-                        2025年 京津冀协同发展最佳作品（一等奖）<br>
-                        2024年 天津市"好房子"设计大赛一等奖<br>
-                        海河杯一等成果、勘察设计一等成果等多项省部级奖项
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
+<footer>© 2026 陈旭　注册城乡规划师　正高级工程师</footer>
 
-    <!-- Contact -->
-    <section class="contact-section" id="contact">
-        <div class="container">
-            <h2 class="contact-title fade-in">联系陈旭</h2>
-            <p class="contact-desc fade-in">期待与您探讨城市规划、片区开发及合作机会</p>
-            <div class="contact-links fade-in">
-                <a href="tel:18602698996" class="contact-item">
-                    <span>📱</span> 18602698996
-                </a>
-                <a href="mailto:18602698996@126.com" class="contact-item">
-                    <span>✉️</span> 18602698996@126.com
-                </a>
-            </div>
-        </div>
-    </section>
+<script>
+(function(){
+var RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var $=function(i){return document.getElementById(i)};
 
-    <!-- Footer -->
-    <footer class="footer">
-        <p>© 2026 陈旭 · 注册城乡规划师 · 正高级工程师</p>
-    </footer>
+/* ticker */
+var words=['大型片区规划落地','一级土地整理','二级开发','雄安新区容西','工程时序统筹','城市更新','GIS 与 AI 工具'];
+var tk='';words.forEach(function(w){tk+='<span>'+w+'</span><span><s>✦</s></span>'});
+$('tkc').innerHTML=tk+tk;
 
-    <script>
-        // Particle System
-        const canvas = document.getElementById('particles-canvas');
-        const ctx = canvas.getContext('2d');
-        let particles = [];
-        let mouseX = 0;
-        let mouseY = 0;
+/* scramble title */
+var nm=$('nm'),pool='城市规划土地片区陈旭设计开发建设雄安天津0123456789';
+function scramble(){
+  if(RM)return;
+  var f=nm.getAttribute('data-t'),n=0,iv=setInterval(function(){
+    n++;var s='';
+    for(var i=0;i<f.length;i++)s+=(n>8+i*8)?f[i]:pool[Math.floor(Math.random()*pool.length)];
+    nm.textContent=s;if(n>8+f.length*8){clearInterval(iv);nm.textContent=f}
+  },45);
+}
 
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
-        resizeCanvas();
-        window.addEventListener('resize', resizeCanvas);
 
-        class Particle {
-            constructor() {
-                this.reset();
-            }
 
-            reset() {
-                this.x = Math.random() * canvas.width;
-                this.y = Math.random() * canvas.height;
-                this.size = Math.random() * 2 + 0.5;
-                this.speedX = (Math.random() - 0.5) * 0.5;
-                this.speedY = (Math.random() - 0.5) * 0.5;
-                this.opacity = Math.random() * 0.5 + 0.1;
-            }
+/* typewriter */
+var ph=['把规划意图，落到可以建设的土地上','城市规划　土地一级整理与二级开发','六十平方公里级片区，从图纸到建成','规划之外，也自己写工具'],pi=0,ci=0,del=false,ty=$('ty');
+function tick(){
+  var t=ph[pi];ty.textContent=t.slice(0,ci);
+  if(!del&&ci<t.length){ci++;return setTimeout(tick,90)}
+  if(!del){del=true;return setTimeout(tick,1800)}
+  if(ci>0){ci--;return setTimeout(tick,30)}
+  del=false;pi=(pi+1)%ph.length;setTimeout(tick,300);
+}
+if(RM)ty.textContent=ph[0];else tick();
 
-            update() {
-                this.x += this.speedX;
-                this.y += this.speedY;
+/* clock */
+function clk(){var d=new Date(),p=function(x){return('0'+x).slice(-2)};$('clk').textContent=d.getFullYear()+'.'+p(d.getMonth()+1)+'.'+p(d.getDate())+'　'+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())}
+clk();setInterval(clk,1000);
 
-                // Mouse interaction
-                const dx = mouseX - this.x;
-                const dy = mouseY - this.y;
-                const dist = Math.sqrt(dx * dx + dy * dy);
-                if (dist < 100) {
-                    this.x -= dx * 0.02;
-                    this.y -= dy * 0.02;
-                }
+/* crosshair + coords */
+var hero=document.querySelector('.hero'),mx=.5,my=.5,act=0;
+hero.addEventListener('pointermove',function(e){
+  var r=hero.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  mx=x/r.width;my=y/r.height;act=1;
+  $('xh1').style.transform='translateY('+y+'px)';$('xh2').style.transform='translateX('+x+'px)';
+  $('cur').textContent='N '+(39.0842+(.5-my)*.2).toFixed(4)+'  E '+(117.2009+(mx-.5)*.3).toFixed(4);
+});
 
-                if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) {
-                    this.reset();
-                }
-            }
+/* wireframe terrain */
+var cv=$('cv'),cx=cv.getContext('2d'),W,H,dpr,C=64,R=44,col={};
+function h2r(h){h=h.replace('#','');return[parseInt(h.substr(0,2),16),parseInt(h.substr(2,2),16),parseInt(h.substr(4,2),16)]}
+function mix(a,b,k){return'rgb('+a.map(function(v,i){return Math.round(v+(b[i]-v)*k)}).join(',')+')'}
+function colors(){var s=getComputedStyle(document.documentElement),g=function(n){return s.getPropertyValue(n).trim()};col.bg=g('--bg');col.line=g('--line');col.red=g('--red');col.B=h2r(col.bg);col.L=h2r(col.line);col.R=h2r(col.red);col.M=h2r(g('--blue'))}
+function size(){dpr=Math.min(devicePixelRatio||1,2);W=hero.clientWidth;H=hero.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);colors()}
+addEventListener('resize',size);matchMedia('(prefers-color-scheme:dark)').addEventListener('change',colors);size();
+function draw(t){
+  cx.clearRect(0,0,W,H);
+  [[.2,.25,'L'],[.82,.3,'R'],[.55,.7,'M']].forEach(function(b,k){var x=W*(b[0]+Math.sin(t*.12+k*2)*.06),y=H*(b[1]+Math.cos(t*.1+k)*.05),r=Math.max(W,H)*.5,g=cx.createRadialGradient(x,y,0,x,y,r),c=col[b[2]].join(',');g.addColorStop(0,'rgba('+c+',.3)');g.addColorStop(1,'rgba('+c+',0)');cx.fillStyle=g;cx.fillRect(0,0,W,H)});
+  var y0=H*.45,span=H*.58,sr=Math.floor((t*1.6)%R),mc=mx*(C-1),mr=(my)*R;
+  for(var i=0;i<R;i++){
+    var p=i/(R-1),sy=y0+span*Math.pow(p,1.7),sc=.35+p*1.5,pts=[];
+    for(var c=0;c<C;c++){
+      var u=c/(C-1)-.5,n=Math.sin(c*.23+t*.25+i*.17)*.5+Math.sin(c*.11-i*.21-t*.17)*.8+Math.sin(c*.5+i*.3+t*.3)*.15;
+      var b=act?Math.exp(-(Math.pow(c-mc,2)/34+Math.pow(i-mr,2)/60))*2.6:0;
+      var h=(Math.max(n+.9,0)*.9+b)*(12+p*46);
+      pts.push([W/2+u*W*sc,sy-h]);
+    }
+    cx.beginPath();cx.moveTo(pts[0][0],H);
+    for(c=0;c<C;c++)cx.lineTo(pts[c][0],pts[c][1]);
+    cx.lineTo(pts[C-1][0],H);cx.closePath();
+    var tint=(i%15==7)?col.R:col.L.map(function(v,j){return v+(col.M[j]-v)*(.5+.5*Math.sin(i*.35))});cx.globalAlpha=1;cx.fillStyle=mix(col.B,tint,.07+.24*p);cx.fill();
+    cx.beginPath();cx.moveTo(pts[0][0],pts[0][1]);
+    for(c=1;c<C;c++)cx.lineTo(pts[c][0],pts[c][1]);
+    var hot=(i==sr);
+    cx.globalAlpha=hot?.75:.12+.5*p;cx.lineWidth=hot?1.8:1;cx.strokeStyle=hot?col.red:col.line;cx.stroke();
+  }
+  cx.globalAlpha=1;
+}
+function loop(ms){draw(ms/1000);requestAnimationFrame(loop)}
+if(RM)draw(2);else requestAnimationFrame(loop);
 
-            draw() {
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(0, 212, 255, ${this.opacity})`;
-                ctx.fill();
-            }
-        }
-
-        // Create particles
-        for (let i = 0; i < 80; i++) {
-            particles.push(new Particle());
-        }
-
-        function drawConnections() {
-            for (let i = 0; i < particles.length; i++) {
-                for (let j = i + 1; j < particles.length; j++) {
-                    const dx = particles[i].x - particles[j].x;
-                    const dy = particles[i].y - particles[j].y;
-                    const dist = Math.sqrt(dx * dx + dy * dy);
-
-                    if (dist < 150) {
-                        ctx.beginPath();
-                        ctx.moveTo(particles[i].x, particles[i].y);
-                        ctx.lineTo(particles[j].x, particles[j].y);
-                        ctx.strokeStyle = `rgba(0, 212, 255, ${0.1 * (1 - dist / 150)})`;
-                        ctx.lineWidth = 0.5;
-                        ctx.stroke();
-                    }
-                }
-            }
-        }
-
-        function animate() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            
-            particles.forEach(p => {
-                p.update();
-                p.draw();
-            });
-            
-            drawConnections();
-            requestAnimationFrame(animate);
-        }
-        animate();
-
-        document.addEventListener('mousemove', (e) => {
-            mouseX = e.clientX;
-            mouseY = e.clientY;
-        });
-
-        // Scroll animations
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.fade-in').forEach(el => {
-            observer.observe(el);
-        });
-
-        // Navigation scroll effect
-        let lastScroll = 0;
-        const nav = document.getElementById('nav');
-
-        window.addEventListener('scroll', () => {
-            const currentScroll = window.pageYOffset;
-            
-            if (currentScroll > 100) {
-                nav.style.background = 'rgba(10, 14, 23, 0.95)';
-            } else {
-                nav.style.background = 'rgba(10, 14, 23, 0.85)';
-            }
-
-            if (currentScroll > lastScroll && currentScroll > 300) {
-                nav.classList.add('hidden');
-            } else {
-                nav.classList.remove('hidden');
-            }
-            lastScroll = currentScroll;
-        });
-
-        // Mobile nav toggle
-        function toggleNav() {
-            document.getElementById('navLinks').classList.toggle('active');
-        }
-
-        // Smooth scroll
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    document.getElementById('navLinks').classList.remove('active');
-                }
-            });
-        });
-    </script>
+/* reveal, counters, progress */
+var bar=$('bar');
+function prog(){var m=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(m>0?scrollY/m:0)+')'}
+addEventListener('scroll',prog,{passive:true});prog();
+function count(el){
+  var to=+el.dataset.n,u=el.dataset.u||'',t0=performance.now(),d=1400;
+  if(RM){el.textContent=to;el.setAttribute('data-u',u);return}
+  el.setAttribute('data-u',u);
+  (function s(now){var k=Math.min((now-t0)/d,1);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(s)})(t0);
+}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting)return;var el=e.target;el.classList.add('in');
+  el.querySelectorAll('[data-n]').forEach(count);io.unobserve(el);
+})},{threshold:.15});
+document.querySelectorAll('section,.rv').forEach(function(el,i){
+  if(el.classList.contains('rv')){el.style.transitionDelay=(Math.min([].indexOf.call(el.parentNode.children,el),6)*.08)+'s'}
+  io.observe(el);
+});
+document.querySelectorAll('section>h2').forEach(function(h){io.observe(h)});
+document.querySelectorAll('.nums b[data-n]').forEach(function(b){b.setAttribute('data-u',b.dataset.u)});
+})();
+</script>
 </body>
 </html>
-
