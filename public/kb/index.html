@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>个人知识库 · 陈旭</title>
+<link rel="stylesheet" href="style.a76a245e.css">
+</head><body>
+<div id="gate" class="gate">
+  <div class="gatebox">
+    <h1>个人知识库</h1><a href="https://www.ppsharon.top/" style="font-size:12.5px;color:#8b949e;text-decoration:none;border:1px solid #242c37;padding:3px 10px;border-radius:20px;">← 返回主页</a>
+    <p class="sub">输入访问口令</p>
+    <input type="password" id="pwd" placeholder="口令" autocomplete="current-password">
+    <button class="primary" id="go" onclick="kbLogin()">进入</button>
+    <div class="err" id="gerr"></div>
+  </div>
+</div>
+
+<header>
+  <h1>个人知识库</h1><a href="https://www.ppsharon.top/" style="font-size:12.5px;color:#8b949e;text-decoration:none;border:1px solid #242c37;padding:3px 10px;border-radius:20px;">← 返回主页</a>
+  <span class="pill" id="stat">…</span>
+  <span style="flex:1"></span>
+  <button class="ghost" id="logout">退出</button>
+</header>
+<nav>
+  <button class="on" data-t="search">检索</button>
+  <button data-t="ask">问答</button>
+  <button data-t="doc">写材料</button>
+  <button data-t="fill">填表</button>
+  <button data-t="files">文件</button>
+</nav>
+<main>
+  <section class="on" id="s-search">
+    <div class="bar"><input type="text" id="q1" placeholder="关键词，如：合同总金额 / 3路巴士 首班"><button class="primary" id="b1">检索</button></div>
+    <div class="hint">中文按「单字+双字」切分排序，命中越多越靠前分越高。</div>
+    <div id="r1"></div>
+  </section>
+  <section id="s-ask">
+    <div class="bar"><input type="text" id="q2" placeholder="向知识库提问"><button class="primary" id="b2">提问</button></div>
+    <div class="hint">只依据库内资料作答，并标注出处。</div>
+    <div id="r2"></div>
+  </section>
+  <section id="s-doc">
+    <label>主题 / 要求</label>
+    <input type="text" id="topic" placeholder="如：园区导览系统现状汇报，1200字，面向甲方">
+    <div style="margin-top:14px"><button class="primary" id="b3">生成</button></div>
+    <div id="r3"></div>
+  </section>
+  <section id="s-fill">
+    <div class="bar">
+      <select id="tpl"></select>
+      <input type="text" id="fquery" placeholder="检索关键词（可空，如：星野文旅 合同）">
+      <button class="primary" id="b4">自动填表</button>
+    </div>
+    <div class="hint">按模板字段从库内资料自动抽取，抽不到的手填。导出 CSV 用 Excel 直接打开。</div>
+    <div id="r4"></div>
+  </section>
+  <section id="s-files">
+    <div class="uploadbox" id="drop">
+      <label class="primary filebtn" id="pick" for="fileInput">选择文件上传</label>
+      <span class="droptext">或者把资料直接拖到这里</span>
+      <input type="file" id="fileInput" multiple class="fileinput">
+    </div>
+    <div class="bar" style="margin:10px 0 4px">
+      <input type="text" id="cat" list="catlist" placeholder="分类（可留空；支持多级，如 个人资料/证件）">
+      <datalist id="catlist"></datalist>
+      <span class="hint" id="syncinfo" style="margin:0;white-space:nowrap"></span>
+    </div>
+    <div class="hint">支持 docx / xlsx / pdf / pptx / 图片 / txt / md / csv，单个不超过 25MB。上传后自动入库（一般 10 分钟内），之后可被检索、问答和填表引用。</div>
+    <div id="upmsg"></div>
+    <div id="r5"></div>
+    <div id="r6"></div>
+  </section>
+</main>
+<script src="kb-config.09f2faaf.js"></script>
+<script src="shared/kb-core.global.bdf30e02.js"></script>
+<script src="app.50f64f31.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"001ac3ebcb174c8c937af01a36c371e0","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"001ac3ebcb174c8c937af01a36c371e0","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body></html>

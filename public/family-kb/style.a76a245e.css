@@ -1,0 +1,60 @@
+:root{--bg:#0f1216;--panel:#161b22;--line:#242c37;--tx:#e6edf3;--dim:#8b949e;--ac:#4f9cf9;--ok:#3fb950;--err:#f85149}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.65 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+header{padding:14px 22px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}
+h1{font-size:16px;margin:0;font-weight:600}
+.pill{font-size:12px;color:var(--dim);border:1px solid var(--line);padding:2px 9px;border-radius:20px}
+nav{display:flex;gap:4px;padding:10px 18px;border-bottom:1px solid var(--line)}
+nav button{background:transparent;border:1px solid transparent;color:var(--dim);padding:7px 14px;border-radius:7px;cursor:pointer;font-size:13px}
+nav button.on{background:var(--panel);color:var(--tx);border-color:var(--line)}
+main{padding:20px 22px;max-width:1000px}
+section{display:none}.on{display:block}
+.bar{display:flex;gap:8px;margin-bottom:14px}
+input,textarea,button{font:inherit}
+input[type=text],input[type=password],textarea{background:#0b0e13;border:1px solid var(--line);color:var(--tx);padding:9px 12px;border-radius:8px;outline:none;flex:1}
+input:focus,textarea:focus{border-color:var(--ac)}
+button.primary{background:var(--ac);color:#04101f;border:0;padding:9px 18px;border-radius:8px;cursor:pointer;font-weight:600}
+button.ghost{background:var(--panel);border:1px solid var(--line);color:var(--tx);padding:7px 14px;border-radius:8px;cursor:pointer}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:13px 16px;margin-bottom:9px}
+.meta{font-size:12px;color:var(--dim);margin-bottom:5px}
+.tag{font-size:11px;background:#1b2430;color:#9fd0ff;padding:1px 7px;border-radius:5px;margin-right:6px}
+pre{background:#0b0e13;border:1px solid var(--line);border-radius:10px;padding:14px;overflow:auto;white-space:pre-wrap;font:12.5px/1.7 ui-monospace,Menlo,Consolas,monospace}
+label{display:block;font-size:12px;color:var(--dim);margin:12px 0 5px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left}
+.hint{color:var(--dim);font-size:12.5px;margin:6px 0 14px}
+.md h1{font-size:19px;margin:18px 0 8px}.md h2{font-size:16px;margin:16px 0 6px}
+.md table{margin:8px 0}.md th,.md td{border:1px solid var(--line);padding:6px 9px}
+.gate{position:fixed;inset:0;background:rgba(8,10,14,.96);display:flex;align-items:center;justify-content:center;z-index:99}
+.gate.off{display:none}
+.gatebox{width:320px;text-align:center}
+.gatebox h1{margin-bottom:4px}
+.sub{color:var(--dim);font-size:13px;margin:0 0 16px}
+.gatebox input{width:100%;margin-bottom:10px;text-align:center}
+.gatebox button{width:100%}
+.err{color:var(--err);font-size:12.5px;margin-top:10px;min-height:18px}
+a.dl{color:var(--ac)}
+
+select{background:#0b0e13;border:1px solid var(--line);color:var(--tx);padding:9px 12px;border-radius:8px;outline:none}
+select:focus{border-color:var(--ac)}
+.notice{background:#2a2410;border:1px solid #6b5a1d;color:#f0d68a;font-size:12.5px;padding:10px 13px;border-radius:9px;margin-bottom:12px}
+.notice.ok{background:#122a18;border-color:#2c5c39;color:#8fdcab}
+table.fill td{padding:6px 8px;vertical-align:top}
+table.fill input{width:100%;background:#0b0e13;border:1px solid var(--line);color:var(--tx);padding:7px 10px;border-radius:7px;outline:none}
+table.fill input:focus{border-color:var(--ac)}
+table.fill input.miss{border-color:#6b5a1d;background:#1d1a10}
+.src{font-size:11.5px;color:var(--dim);line-height:1.5}
+.conf{font-size:10.5px;border:1px solid var(--line);border-radius:5px;padding:0 5px;margin-left:5px}
+.conf.high{color:#8fdcab;border-color:#2c5c39}
+.conf.mid{color:#f0d68a;border-color:#6b5a1d}
+.conf.low{color:#ffa198;border-color:#6b2b2b}
+.actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+
+.uploadbox{border:1.5px dashed #2c3542;border-radius:12px;padding:26px 18px;text-align:center;background:#12171e;transition:.15s;margin-bottom:10px}
+.uploadbox.over{border-color:var(--ac);background:#142031}
+.droptext{color:var(--dim);font-size:12.5px;margin-left:10px}
+h3{font-size:14px;color:var(--tx);margin:22px 0 8px;font-weight:600}
+
+.uploadbox{position:relative}
+.filebtn{display:inline-block;cursor:pointer}
+.fileinput{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;overflow:hidden}
