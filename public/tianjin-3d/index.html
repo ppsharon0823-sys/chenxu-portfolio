@@ -81,6 +81,20 @@ body:not(.detail-off) .pin{z-index:0!important;pointer-events:none}
 @keyframes stemPulse{0%,100%{opacity:.55}50%{opacity:1}}
 @keyframes beam{0%,100%{transform:translateX(-50%) scaleY(.72);opacity:.4}50%{transform:translateX(-50%) scaleY(1.08);opacity:.9}}
 
+/* ---------- 科技感点位动效（仅动效，配色不变） ---------- */
+.pin::after{content:'';position:absolute;bottom:-4px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;
+  border:1.5px solid color-mix(in srgb,var(--c) 80%,transparent);animation:tjSonar 2.6s ease-out infinite;pointer-events:none}
+@keyframes tjSonar{0%{transform:scale(.5);opacity:.85}75%{opacity:.18}100%{transform:scale(3.4);opacity:0}}
+.pin__head::before{content:'';position:absolute;inset:-6px;border-radius:50%;
+  border:1.5px dashed color-mix(in srgb,var(--c) 85%,transparent);opacity:0;pointer-events:none}
+.pin:hover .pin__head::before,.pin.is-active .pin__head::before{opacity:1;animation:tjSpin 5.5s linear infinite}
+.pin.is-active .pin__head::before{inset:-8px}
+@keyframes tjSpin{to{transform:rotate(1turn)}}
+.pin.is-hit::after{animation:tjHit .62s ease-out 1}
+@keyframes tjHit{0%{transform:scale(.5);opacity:1}100%{transform:scale(6);opacity:0}}
+.pin.is-hit .pin__head{animation:tjPop .48s cubic-bezier(.34,1.56,.64,1)}
+@keyframes tjPop{0%{transform:rotate(-45deg) scale(1)}45%{transform:rotate(-45deg) scale(1.38)}100%{transform:rotate(-45deg) scale(1.12)}}
+
 /* ---------- 面板通用 ---------- */
 .glass{background:var(--panel);border:1px solid var(--line);border-radius:18px;
   backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);
@@ -753,6 +767,8 @@ var HOME = { center: wgs2gcjPt([117.1985, 39.1400]), zoom: 11.1, pitch: 0, beari
         '<span class="pin__stem"></span><span class="pin__foot"></span></span>';
       el.addEventListener('click', function (ev) {
         ev.stopPropagation();
+        el.classList.remove('is-hit'); void el.offsetWidth; el.classList.add('is-hit');
+        setTimeout(function () { el.classList.remove('is-hit'); }, 660);
         selectStation(i, { fly: true, user: true });
       });
       var m = new maplibregl.Marker({ element: el, anchor: 'bottom', offset: [0, -2], pitchAlignment: 'viewport' })
@@ -782,6 +798,8 @@ var HOME = { center: wgs2gcjPt([117.1985, 39.1400]), zoom: 11.1, pitch: 0, beari
         '<span class="pin__stem"></span><span class="pin__foot"></span></span>';
       el.addEventListener('click', function (ev) {
         ev.stopPropagation();
+        el.classList.remove('is-hit'); void el.offsetWidth; el.classList.add('is-hit');
+        setTimeout(function () { el.classList.remove('is-hit'); }, 660);
         selectWork(i, { fly: true });
       });
       var m = new maplibregl.Marker({ element: el, anchor: 'bottom', offset: [0, -2], pitchAlignment: 'viewport' })
@@ -1111,6 +1129,12 @@ var HOME = { center: wgs2gcjPt([117.1985, 39.1400]), zoom: 11.1, pitch: 0, beari
   $('railHandle').addEventListener('click', toggleRail);
   $('btnFlat').addEventListener('click', function () {
     map.flyTo({ center: HOME.center, zoom: HOME.zoom, pitch: 0, bearing: 0, duration: 1600 });
+    var bm = $('btnMetro');
+    if (bm.classList.contains('btn--on')) {
+      bm.classList.remove('btn--on');
+      for (var i = 0; i < METRO.lines.length; i++) { try { map.setLayoutProperty('ml' + i, 'visibility', 'none'); } catch (e) { } }
+      try { map.setLayoutProperty('mst', 'visibility', 'none'); } catch (e) { }
+    }
   });
   $('btnVoice').addEventListener('click', function () {
     if (!window.speechSynthesis) { toast('当前浏览器不支持语音导览'); return; }
