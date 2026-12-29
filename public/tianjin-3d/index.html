@@ -421,6 +421,7 @@ body.rail-off #railHandle{display:grid}
       <button class="chip" data-tag="tag_award" style="--cc:#A16207">🏆 获奖作品</button>
       <button class="chip" data-tag="tag_renewal" style="--cc:#0369A1">🔄 城市更新·改造</button>
       <button class="chip" data-tag="tag_outtj" style="--cc:#4D7C0F">🗺️ 省域外项目</button>
+      <button class="chip" data-tag="tag_yiyuan" style="--cc:#B8232F">🏛️ 天规总院建筑一院作品</button>
       <button class="chip" data-tag="tag_tupd" style="--cc:#701A75">🏢 天规总院作品</button>
       <button class="chip" data-cls="jm" style="--cc:#B8232F">精选地标</button>
       <button class="chip" data-cls="wj" style="--cc:#7F1620">文化经典</button>
@@ -772,6 +773,7 @@ var HOME = { center: wgs2gcjPt([117.1985, 39.1400]), zoom: 11.1, pitch: 0, beari
     if (k === 'tag_renewal') return /更新|改造|复建|再生|搬迁|迁建/.test(s.name + (s.blurb || ''));
     if (k === 'tag_outtj') return /山东|浙江|河北|上海|广东|雄安/.test(s.addr || '');
     if (k === 'tag_tupd') return s.role === '天规总院作品';
+    if (k === 'tag_yiyuan') return s.role !== '天规总院作品';
     return false;
   }
   function isSpotTag(k) { return k === 'jm' || k === 'wj'; }
