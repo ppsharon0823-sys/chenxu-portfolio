@@ -395,6 +395,30 @@ body.rail-off #railHandle{display:grid}
 .pin--w .pin__idx{color:#3a2327;text-shadow:none}
 .pin--s{--c:#ff5a5f}.pin--a{--c:#ff8a93}.pin--b{--c:#a9bdd0}.p-wj{--c:#efe9e2}.pin--w .pin__idx{color:#3a2327}
 .pin.dim{opacity:.18;filter:saturate(.2)}.pin.lit .pinIn{transform:scale(calc(var(--zs,1)*1.22))}.pin.lit .pin__head{box-shadow:0 0 0 2px #fff,0 0 16px 3px var(--c)}.pin__head{transition:box-shadow .2s ease}.row.dim{opacity:.3}.row.lit{background:linear-gradient(90deg,color-mix(in srgb,var(--cc) 30%,transparent),transparent)}
+<style>
+/* ================= 科技感增强 v1（不改配色） ================= */
+@keyframes tjRowIn{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+#list .row{animation:tjRowIn .32s cubic-bezier(.2,.7,.3,1) both;animation-delay:calc(var(--d,0)*16ms)}
+@keyframes tjChipPulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--cc) 0%,transparent)}50%{box-shadow:0 0 12px 2px color-mix(in srgb,var(--cc) 55%,transparent)}}
+#chips .chip.on{animation:tjChipPulse 2.4s ease-in-out infinite}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:'';position:absolute;top:0;left:-90%;width:45%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:left .55s ease;pointer-events:none}
+.btn:hover::after{left:140%}
+@keyframes tjSecIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+#detail .dBody>*{animation:tjSecIn .45s cubic-bezier(.2,.7,.3,1) both}
+#detail .dBody>*:nth-child(2){animation-delay:.05s}
+#detail .dBody>*:nth-child(3){animation-delay:.1s}
+#detail .dBody>*:nth-child(4){animation-delay:.15s}
+#detail .dBody>*:nth-child(5){animation-delay:.2s}
+#detail .dBody>*:nth-child(6){animation-delay:.25s}
+#detail .dBody>*:nth-child(7){animation-delay:.3s}
+#detail .hero img{transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+#detail .hero:hover img{transform:scale(1.045)}
+@keyframes tjLineBreath{0%,100%{opacity:.3}50%{opacity:1}}
+#rail::before,#detail::before{content:'';position:absolute;top:0;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,#e8565f,transparent);animation:tjLineBreath 3.2s ease-in-out infinite;pointer-events:none}
+@keyframes tjBrandGlow{0%,100%{opacity:.7}50%{opacity:1}}
+#railHead .brandMark{text-shadow:0 0 14px color-mix(in srgb,#e8565f 65%,transparent);animation:tjBrandGlow 3.6s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){#list .row,#chips .chip.on,#detail .dBody>*,#rail::before,#detail::before,#railHead .brandMark{animation:none!important}}
 </style>
 </head>
 <body>
@@ -871,7 +895,7 @@ var HOME = { center: wgs2gcjPt([117.1985, 39.1400]), zoom: 11.1, pitch: 0, beari
         if (!wShown) html += '<div class="wHeadRow"><b>天规院建筑一院作品</b></div>';
         wShown++;
         shown++;
-        html += '<div class="row wRow' + (i === wSel ? ' on' : '') + (HL ? ' lit' : '') + '" data-wi="' + i + '" style="--cc:' + (WCATC[s.wc] || WC) + '">' +
+        html += '<div class="row wRow' + (i === wSel ? ' on' : '') + (HL ? ' lit' : '') + '" data-wi="' + i + '" style="--cc:' + (WCATC[s.wc] || WC) + ';--d:' + (wShown - 1) + '">' +
           '<span class="no">设</span>' +
           '<span class="tx"><span class="nm">' + esc(s.name) + '</span>' +
           '<span class="mt">' + esc(s.role || '') + '</span></span>' +
@@ -887,7 +911,7 @@ var HOME = { center: wgs2gcjPt([117.1985, 39.1400]), zoom: 11.1, pitch: 0, beari
         if (HL && s.cls !== HL) return;
         shown++;
         var on = (i === cur ? ' on' : '') + (HL ? ' lit' : '');
-        html += '<div class="row' + on + '" data-i="' + i + '" style="--cc:' + (CLS[s.cls] || CLS.wj).c + '">' +
+        html += '<div class="row' + on + '" data-i="' + i + '" style="--cc:' + (CLS[s.cls] || CLS.wj).c + ';--d:' + (shown - 1) + '">' +
           '<span class="no">' + (i + 1) + '</span>' +
           '<span class="tx"><span class="nm">' + esc(s.name) + '</span>' +
           '<span class="mt">' + esc(s.cat || '') + ' · ' + esc((s.addr || '').split(' ')[0]) + '</span></span>' +
