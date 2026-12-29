@@ -404,10 +404,6 @@ body.rail-off #railHandle{display:grid}
   <div id="railHead">
     <div class="brand"><h1><em class="brandMark">当间</em>项目地图</h1><span class="ver">v1.0</span></div>
     <p class="sub">天规总院建筑一院项目分类检索</p>
-    <div class="stats">
-      <div class="stat"><b id="s1">0</b><span>收录景点</span></div>
-      <div class="stat"><b id="s2">0</b><span>实拍照片</span></div>
-    </div>
   </div>
   <div id="railTools">
     <input id="search" type="search" placeholder="搜索项目 / 景点…" autocomplete="off" />
@@ -1103,10 +1099,10 @@ var HOME = { center: wgs2gcjPt([117.1985, 39.1400]), zoom: 11.1, pitch: 0, beari
   window.addEventListener('resize', function () { try { map.resize(); } catch (e) { } });
 
   /* ---------------- init ---------------- */
-  $('s1').textContent = N;
+  var s1El = $('s1'); if (s1El) s1El.textContent = N;
   var totalPhotos = 0;
   ST.forEach(function (s, i) { totalPhotos += (PHOTOS[i] || []).length; });
-  $('s2').textContent = totalPhotos;
+  var s2El = $('s2'); if (s2El) s2El.textContent = totalPhotos;
   renderList();
   document.body.classList.add('detail-off');
   $('dClose').textContent = '详情 ✕';
