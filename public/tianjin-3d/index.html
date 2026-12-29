@@ -418,6 +418,10 @@ body.rail-off #railHandle{display:grid}
       <button class="chip" data-wcat="com" id="chipW-com" style="--cc:#C2410C">商业内装</button>
       <button class="chip" data-wcat="urb" id="chipW-urb" style="--cc:#92400E">城市设计</button>
       <button class="chip" data-wcat="blk" id="chipW-blk" style="--cc:#3730A3">特色街区</button>
+      <button class="chip" data-tag="tag_award" style="--cc:#A16207">🏆 获奖作品</button>
+      <button class="chip" data-tag="tag_renewal" style="--cc:#0369A1">🔄 城市更新·改造</button>
+      <button class="chip" data-tag="tag_outtj" style="--cc:#4D7C0F">🗺️ 省域外项目</button>
+      <button class="chip" data-tag="tag_tupd" style="--cc:#701A75">🏢 天规总院作品</button>
       <button class="chip" data-cls="jm" style="--cc:#B8232F">精选地标</button>
       <button class="chip" data-cls="wj" style="--cc:#7F1620">文化经典</button>
     </div>
@@ -761,24 +765,34 @@ var HOME = { center: wgs2gcjPt([117.1985, 39.1400]), zoom: 11.1, pitch: 0, beari
     });
     paintWorkMarkers();
   }
+  function matchTag(s, k) {
+    if (WCATN[k]) return s.wc === k;
+    if (k === 'jm' || k === 'wj') return s.cls === k;
+    if (k === 'tag_award') return !!(s.awards && s.awards.length);
+    if (k === 'tag_renewal') return /更新|改造|复建|再生|搬迁|迁建/.test(s.name + (s.blurb || ''));
+    if (k === 'tag_outtj') return /山东|浙江|河北|上海|广东|雄安/.test(s.addr || '');
+    if (k === 'tag_tupd') return s.role === '天规总院作品';
+    return false;
+  }
+  function isSpotTag(k) { return k === 'jm' || k === 'wj'; }
   function paintWorkMarkers() {
     workMarkers.forEach(function (m, i) {
       m.el.classList.toggle('is-active', i === wSel);
       if (!m.mk._map) m.mk.addTo(map);
-      m.el.classList.toggle('dim', !!HL && m.s.wc !== HL);
-      m.el.classList.toggle('lit', !!HL && m.s.wc === HL);
+      m.el.classList.toggle('dim', !!HL && !matchTag(m.s, HL));
+      m.el.classList.toggle('lit', !!HL && matchTag(m.s, HL));
     });
   }
   function paintStationMarkers() {
     markers.forEach(function (m) {
-      m.el.classList.toggle('dim', !!HL && m.s.cls !== HL);
-      m.el.classList.toggle('lit', !!HL && m.s.cls === HL);
+      m.el.classList.toggle('dim', !!HL && !(isSpotTag(HL) && m.s.cls === HL));
+      m.el.classList.toggle('lit', !!HL && isSpotTag(HL) && m.s.cls === HL);
     });
   }
   function setHL(k) {
     HL = (HL === k) ? null : k;
     Array.prototype.forEach.call(document.querySelectorAll('#chips .chip'), function (x) {
-      var key = x.getAttribute('data-wcat') || x.getAttribute('data-cls');
+      var key = x.getAttribute('data-wcat') || x.getAttribute('data-cls') || x.getAttribute('data-tag');
       x.classList.toggle('on', key === 'all' ? HL === null : HL === key);
     });
     paintWorkMarkers();
@@ -828,8 +842,9 @@ var HOME = { center: wgs2gcjPt([117.1985, 39.1400]), zoom: 11.1, pitch: 0, beari
   /* filterCls 已由 HL 点亮逻辑取代 */
   function updateChipCounts() {
     document.querySelectorAll('#chips .chip').forEach(function (c) {
-      var n = 0, dc = c.getAttribute('data-cls'), dw = c.getAttribute('data-wcat');
+      var n = 0, dc = c.getAttribute('data-cls'), dw = c.getAttribute('data-wcat'), dt = c.getAttribute('data-tag');
       if (dw) n = WORKS.filter(function (x) { return x.wc === dw; }).length;
+      else if (dt) n = WORKS.filter(function (x) { return matchTag(x, dt); }).length;
       else if (dc === 'all') n = ST.length + WORKS.length;
       else if (dc) n = ST.filter(function (x) { return x.cls === dc; }).length + WORKS.filter(function (x) { return x.cls === dc; }).length;
       var base = c.getAttribute('data-label') || c.textContent.replace(/\s*\d+$/, '');
@@ -842,15 +857,15 @@ var HOME = { center: wgs2gcjPt([117.1985, 39.1400]), zoom: 11.1, pitch: 0, beari
     var box = $('list');
     var html = '';
     var shown = 0, wShown = 0;
-    var isW = !!(HL && WCATN[HL]);
+    var spotOnly = isSpotTag(HL);
     // 一院作品排最前；点击分类标签时列表只显示匹配项目
-    if (WORKS.length && !(HL && !isW)) {
+    if (WORKS.length && !spotOnly) {
       WORKS.forEach(function (s, i) {
         if (query) {
           var q2 = query.toLowerCase();
           if ((s.name + (s.en || '') + (s.addr || '')).toLowerCase().indexOf(q2) < 0) return;
         }
-        if (isW && s.wc !== HL) return;
+        if (HL && !matchTag(s, HL)) return;
         if (!wShown) html += '<div class="wHeadRow"><b>天规院建筑一院作品</b></div>';
         wShown++;
         shown++;
@@ -861,13 +876,13 @@ var HOME = { center: wgs2gcjPt([117.1985, 39.1400]), zoom: 11.1, pitch: 0, beari
           '<span class="dot"></span></div>';
       });
     }
-    if (!(HL && isW)) {
+    if (!HL || spotOnly) {
       ST.forEach(function (s, i) {
         if (query) {
           var q = query.toLowerCase();
           if ((s.name + s.en + (s.cat || '') + (s.addr || '')).toLowerCase().indexOf(q) < 0) return;
         }
-        if (HL && !isW && s.cls !== HL) return;
+        if (HL && s.cls !== HL) return;
         shown++;
         var on = (i === cur ? ' on' : '') + (HL ? ' lit' : '');
         html += '<div class="row' + on + '" data-i="' + i + '" style="--cc:' + (CLS[s.cls] || CLS.wj).c + '">' +
@@ -1085,7 +1100,7 @@ var HOME = { center: wgs2gcjPt([117.1985, 39.1400]), zoom: 11.1, pitch: 0, beari
   $('lightbox').addEventListener('click', function () { $('lightbox').classList.remove('on'); });
   Array.prototype.forEach.call(document.querySelectorAll('#chips .chip'), function (c) {
     c.addEventListener('click', function () {
-      var k = c.getAttribute('data-wcat') || c.getAttribute('data-cls');
+      var k = c.getAttribute('data-wcat') || c.getAttribute('data-cls') || c.getAttribute('data-tag');
       setHL(k === 'all' ? null : k);
     });
   });
