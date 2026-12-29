@@ -22,8 +22,12 @@ git push
 echo "==> 部署到 chenxu-portfolio (www.ppsharon.top/tianjin-3d/)"
 CLOUDFLARE_API_TOKEN="$CLOUDFLARE_API_TOKEN" npx wrangler pages deploy public --project-name=chenxu-portfolio
 
-echo "==> 部署到 tianjin-3d (dangjian.work)"
-CLOUDFLARE_API_TOKEN="$CLOUDFLARE_API_TOKEN" npx wrangler pages deploy public/tianjin-3d --project-name=tianjin-3d
+echo "==> 部署到 tianjin-3d (dangjian.work, functions 在静态目录外)"
+TMPD=$(mktemp -d)
+cp -r public/tianjin-3d "$TMPD/dist"
+cp -r tianjin-3d/functions "$TMPD/functions"
+(cd "$TMPD" && CLOUDFLARE_API_TOKEN="$CLOUDFLARE_API_TOKEN" npx wrangler pages deploy dist --project-name=tianjin-3d)
+rm -rf "$TMPD"
 
 echo "==> 验证"
 curl -s https://www.ppsharon.top/tianjin-3d/ | grep -c "天规总院建筑设计一院" || true
